@@ -1,0 +1,96 @@
+{
+  "model": {
+    "type": "mantle:overrides",
+    "cases": [
+      {
+        "predicate": {
+          "tconstruct:charging": 2
+        },
+        "model": {
+          "type": "tconstruct:tool",
+          "base": "tconstruct:item/tool/pickaxe/blocking",
+          "textures": {
+            "head": "tconstruct:item/tool/pickaxe/head",
+            "handle": "tconstruct:item/tool/pickaxe/handle",
+            "binding": "tconstruct:item/tool/pickaxe/binding"
+          },
+          "parts": [
+            {
+              "name": "handle",
+              "index": 1
+            },
+            {
+              "name": "head",
+              "index": 0
+            },
+            {
+              "name": "binding",
+              "index": 2
+            }
+          ],
+          "modifier_maps": [
+            "tconstruct:pickaxe"
+          ]
+        }
+      },
+      {
+        "predicate": {
+          "tconstruct:broken": 1
+        },
+        "model": {
+          "type": "tconstruct:tool",
+          "base": "tconstruct:item/tool/pickaxe/broken",
+          "textures": {
+            "head": "tconstruct:item/tool/pickaxe/head_broken",
+            "handle": "tconstruct:item/tool/pickaxe/handle",
+            "binding": "tconstruct:item/tool/pickaxe/binding"
+          },
+          "parts": [
+            {
+              "name": "handle",
+              "index": 1
+            },
+            {
+              "name": "head",
+              "index": 0
+            },
+            {
+              "name": "binding",
+              "index": 2
+            }
+          ],
+          "modifier_maps": [
+            "tconstruct:pickaxe_broken",
+            "tconstruct:pickaxe"
+          ]
+        }
+      }
+    ],
+    "fallback": {
+      "type": "tconstruct:tool",
+      "base": "tconstruct:item/pickaxe",
+      "textures": {
+        "head": "tconstruct:item/tool/pickaxe/head",
+        "handle": "tconstruct:item/tool/pickaxe/handle",
+        "binding": "tconstruct:item/tool/pickaxe/binding"
+      },
+      "parts": [
+        {
+          "name": "handle",
+          "index": 1
+        },
+        {
+          "name": "head",
+          "index": 0
+        },
+        {
+          "name": "binding",
+          "index": 2
+        }
+      ],
+      "modifier_maps": [
+        "tconstruct:pickaxe"
+      ]
+    }
+  }
+}

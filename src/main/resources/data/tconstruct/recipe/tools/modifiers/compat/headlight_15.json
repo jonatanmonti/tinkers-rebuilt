@@ -1,0 +1,29 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "mantle:conditions",
+   "values": [
+    {
+     "type": "forge:mod_loaded",
+     "modid": "headlight"
+    }
+   ]
+  }
+ ],
+ "type": "tconstruct:swappable_modifier",
+ "allow_crystal": false,
+ "inputs": [
+  "minecraft:leather",
+  "minecraft:lantern",
+  "minecraft:leather"
+ ],
+ "result": {
+  "name": "tconstruct:headlight",
+  "value": "15"
+ },
+ "slots": {
+  "upgrades": 1
+ },
+ "tools": "#tconstruct:modifiable/armor/helmets",
+ "variant_formatter": "tconstruct:parameter"
+}

@@ -1,0 +1,24 @@
+{
+ "type": "tconstruct:modifier",
+ "allow_crystal": true,
+ "inputs": [
+  "#c:wither_bones",
+  "tconstruct:ichor_congealed_slime",
+  "minecraft:ghast_tear"
+ ],
+ "level": {
+  "max": 5
+ },
+ "result": "tconstruct:necrotic",
+ "slots": {
+  "upgrades": 1
+ },
+ "tools": {
+  "fabric:type": "fabric:any",
+  "ingredients": [
+   "#tconstruct:modifiable/melee",
+   "#tconstruct:modifiable/ranged/bows",
+   "#tconstruct:modifiable/fishing_rods"
+  ]
+ }
+}

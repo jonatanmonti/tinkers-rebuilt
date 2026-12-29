@@ -1,0 +1,34 @@
+{
+ "type": "tconstruct:modifier",
+ "allow_crystal": true,
+ "check_trait_level": true,
+ "inputs": [
+  {
+   "fabric:type": "tconstruct:material",
+   "match": "tconstruct:small_blade"
+  },
+  "#c:ingots/steel",
+  {
+   "fabric:type": "tconstruct:material",
+   "match": "tconstruct:tool_binding"
+  }
+ ],
+ "level": 1,
+ "result": "tconstruct:tilling",
+ "slots": {
+  "abilities": 1
+ },
+ "tools": {
+  "fabric:type": "fabric:all",
+  "ingredients": [
+   "#tconstruct:modifiable/durability",
+   {
+    "fabric:type": "fabric:any",
+    "ingredients": [
+     "#tconstruct:modifiable/interactable",
+     "#tconstruct:modifiable/armor/boots"
+    ]
+   }
+  ]
+ }
+}

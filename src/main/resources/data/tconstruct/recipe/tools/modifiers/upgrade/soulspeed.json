@@ -1,0 +1,17 @@
+{
+ "type": "tconstruct:modifier",
+ "allow_crystal": true,
+ "inputs": [
+  "minecraft:magma_block",
+  "minecraft:crying_obsidian",
+  "minecraft:magma_block"
+ ],
+ "level": {
+  "max": 3
+ },
+ "result": "tconstruct:soulspeed",
+ "slots": {
+  "upgrades": 1
+ },
+ "tools": "#tconstruct:modifiable/armor/boots"
+}

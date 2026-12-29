@@ -1,0 +1,20 @@
+{
+  "required": true,
+  "package": "slimeknights.tconstruct.common.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "SwimSpeedMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "client": [
+    "client.AbstractClientPlayerMixin",
+    "client.EquipmentLayerRendererMixin",
+    "client.FirstPersonHandsMixin",
+    "client.FishingHookRendererMixin",
+    "client.LocalPlayerMixin",
+    "client.MinecraftMixin",
+    "client.SkullBlockRendererMixin"
+  ]
+}

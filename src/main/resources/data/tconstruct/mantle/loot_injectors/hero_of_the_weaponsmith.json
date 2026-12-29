@@ -1,0 +1,30 @@
+{
+ "name": "minecraft:gameplay/hero_of_the_village/weaponsmith_gift",
+ "pools": [
+  {
+   "pool": 0,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "modifier": [
+      {
+       "type": "tconstruct:add_tool_data",
+       "materials": [
+        {
+         "type": "tconstruct:ancient"
+        },
+        {
+         "type": "tconstruct:ancient"
+        },
+        {
+         "type": "tconstruct:ancient"
+        }
+       ]
+      }
+     ],
+     "name": "tconstruct:war_pick"
+    }
+   ]
+  }
+ ]
+}

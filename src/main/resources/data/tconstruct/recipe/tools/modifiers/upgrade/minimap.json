@@ -1,0 +1,14 @@
+{
+ "type": "tconstruct:modifier",
+ "allow_crystal": true,
+ "inputs": [
+  "minecraft:compass",
+  "#c:slime_balls",
+  "minecraft:paper"
+ ],
+ "result": "tconstruct:minimap",
+ "slots": {
+  "upgrades": 1
+ },
+ "tools": "#tconstruct:modifiable/armor/helmets"
+}

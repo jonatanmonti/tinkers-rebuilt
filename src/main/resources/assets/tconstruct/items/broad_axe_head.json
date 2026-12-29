@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "tconstruct:material",
+    "base": "tconstruct:item/broad_axe_head",
+    "texture": "tconstruct:item/tool/broad_axe/blade",
+    "offset_x": 0,
+    "offset_y": 3
+  }
+}

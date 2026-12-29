@@ -1,0 +1,12 @@
+{
+ "type": "tconstruct:modifier",
+ "allow_crystal": true,
+ "inputs": [
+  "#c:strings",
+  "#c:rods/wooden",
+  "#c:strings"
+ ],
+ "level": 1,
+ "result": "tconstruct:barebow",
+ "tools": "#tconstruct:modifiable/ranged/bows"
+}

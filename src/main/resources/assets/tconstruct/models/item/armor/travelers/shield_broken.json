@@ -1,0 +1,6 @@
+{
+  "parent": "tconstruct:item/base/shield",
+  "textures": {
+    "particle": "tconstruct:item/tool/armor/travelers/shield/cuirass_broken"
+  }
+}

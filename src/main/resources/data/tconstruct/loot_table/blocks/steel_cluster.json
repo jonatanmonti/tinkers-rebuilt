@@ -1,0 +1,60 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "entries": [
+    {
+     "type": "minecraft:alternatives",
+     "children": [
+      {
+       "type": "minecraft:item",
+       "condition": "minecraft:tool/can_silk_touch",
+       "name": "tconstruct:steel_cluster"
+      },
+      {
+       "type": "minecraft:alternatives",
+       "children": [
+        {
+         "type": "minecraft:item",
+         "condition": {
+          "type": "minecraft:match_tool",
+          "predicate": {
+           "items": "#minecraft:cluster_max_harvestables"
+          }
+         },
+         "modifier": [
+          {
+           "count": 4.0,
+           "type": "minecraft:set_count"
+          },
+          {
+           "enchantment": "minecraft:fortune",
+           "formula": "minecraft:ore_drops",
+           "type": "minecraft:apply_bonus"
+          }
+         ],
+         "name": "tconstruct:steel_shard"
+        },
+        {
+         "type": "minecraft:item",
+         "modifier": [
+          {
+           "count": 2.0,
+           "type": "minecraft:set_count"
+          },
+          {
+           "type": "minecraft:explosion_decay"
+          }
+         ],
+         "name": "tconstruct:steel_shard"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "rolls": 1.0
+  }
+ ],
+ "random_sequence": "tconstruct:blocks/steel_cluster"
+}

@@ -1,0 +1,16 @@
+{
+ "type": "tconstruct:modifier",
+ "allow_crystal": true,
+ "inputs": [
+  "minecraft:piston",
+  "#c:ingots/steel",
+  "minecraft:piston",
+  "#c:slimeball/ichor",
+  "#c:slimeball/ichor"
+ ],
+ "result": "tconstruct:multishot",
+ "slots": {
+  "abilities": 1
+ },
+ "tools": "#tconstruct:modifiable/ranged/crossbows"
+}

@@ -1,0 +1,21 @@
+{
+ "type": "tconstruct:modifier",
+ "allow_crystal": true,
+ "inputs": [
+  "minecraft:campfire"
+ ],
+ "level": {
+  "max": 4
+ },
+ "result": "tconstruct:smelting",
+ "slots": {
+  "upgrades": 1
+ },
+ "tools": {
+  "fabric:type": "fabric:any",
+  "ingredients": [
+   "#tconstruct:modifiable/interactable",
+   "#tconstruct:modifiable/armor/worn"
+  ]
+ }
+}

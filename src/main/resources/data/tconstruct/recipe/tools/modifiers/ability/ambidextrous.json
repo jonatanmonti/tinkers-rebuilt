@@ -1,0 +1,18 @@
+{
+ "type": "tconstruct:modifier",
+ "allow_crystal": true,
+ "check_trait_level": true,
+ "inputs": [
+  "minecraft:leather",
+  "#c:gems/diamond",
+  "minecraft:leather",
+  "#c:strings",
+  "#c:strings"
+ ],
+ "level": 1,
+ "result": "tconstruct:ambidextrous",
+ "slots": {
+  "abilities": 1
+ },
+ "tools": "#tconstruct:modifiable/melee/unarmed"
+}

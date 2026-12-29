@@ -1,0 +1,21 @@
+{
+ "type": "tconstruct:modifier",
+ "allow_crystal": false,
+ "inputs": [
+  "#c:ingots/rose_gold",
+  "minecraft:rabbit_foot",
+  "#c:ingots/rose_gold",
+  "#c:gems/diamond",
+  "minecraft:name_tag"
+ ],
+ "level": 3,
+ "result": "tconstruct:luck",
+ "tools": {
+  "fabric:type": "fabric:any",
+  "ingredients": [
+   "#tconstruct:modifiable/melee/weapon",
+   "#tconstruct:modifiable/harvest",
+   "#tconstruct:modifiable/ranged/launcher"
+  ]
+ }
+}

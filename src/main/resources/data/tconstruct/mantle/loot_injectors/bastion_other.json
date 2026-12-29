@@ -1,0 +1,36 @@
+{
+ "name": "minecraft:chests/bastion_other",
+ "pools": [
+  {
+   "pool": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "modifier": [
+      {
+       "type": "tconstruct:add_tool_data",
+       "materials": [
+        {
+         "type": "tconstruct:ancient"
+        },
+        {
+         "type": "tconstruct:ancient"
+        }
+       ]
+      },
+      {
+       "damage": {
+        "type": "minecraft:uniform",
+        "max": 0.9,
+        "min": 0.1
+       },
+       "type": "minecraft:set_damage"
+      }
+     ],
+     "name": "tconstruct:battlesign",
+     "weight": 3
+    }
+   ]
+  }
+ ]
+}

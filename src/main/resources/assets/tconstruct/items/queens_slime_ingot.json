@@ -1,0 +1,12 @@
+{
+  "model": {
+    "type": "mantle:sprites",
+    "base": "tconstruct:item/queens_slime_ingot",
+    "layers": [
+      {
+        "texture": "tconstruct:item/materials/queens_slime_ingot",
+        "luminosity": 9
+      }
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+ "type": "tconstruct:modifier",
+ "allow_crystal": true,
+ "inputs": [
+  "minecraft:cactus",
+  {
+   "fabric:type": "tconstruct:no_container",
+   "match": "#tconstruct:tanks"
+  },
+  "minecraft:cactus",
+  "#c:ingots/copper",
+  "#c:ingots/copper"
+ ],
+ "result": "tconstruct:bursting",
+ "slots": {
+  "abilities": 1
+ },
+ "tools": {
+  "fabric:type": "fabric:any",
+  "ingredients": [
+   "#tconstruct:modifiable/armor/chestplate",
+   "#tconstruct:modifiable/shields"
+  ]
+ }
+}

@@ -1,0 +1,57 @@
+{
+  "model": {
+    "type": "mantle:overrides",
+    "cases": [
+      {
+        "predicate": {
+          "tconstruct:broken": 1
+        },
+        "model": {
+          "type": "tconstruct:tool",
+          "base": "tconstruct:item/armor/slime/boots_broken",
+          "textures": {
+            "slime": "tconstruct:item/tool/armor/slime/boots/slime_broken",
+            "laces": "tconstruct:item/tool/armor/slime/boots/laces"
+          },
+          "parts": [
+            {
+              "name": "slime",
+              "index": 1
+            },
+            {
+              "name": "laces",
+              "index": 0
+            }
+          ],
+          "modifier_maps": [
+            "tconstruct:slime/boots_broken",
+            "tconstruct:slime/boots",
+            "tconstruct:armor/boots"
+          ]
+        }
+      }
+    ],
+    "fallback": {
+      "type": "tconstruct:tool",
+      "base": "tconstruct:item/slime_boots",
+      "textures": {
+        "slime": "tconstruct:item/tool/armor/slime/boots/slime",
+        "laces": "tconstruct:item/tool/armor/slime/boots/laces"
+      },
+      "parts": [
+        {
+          "name": "slime",
+          "index": 1
+        },
+        {
+          "name": "laces",
+          "index": 0
+        }
+      ],
+      "modifier_maps": [
+        "tconstruct:slime/boots",
+        "tconstruct:armor/boots"
+      ]
+    }
+  }
+}

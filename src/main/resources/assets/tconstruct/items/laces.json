@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "tconstruct:material",
+    "base": "tconstruct:item/laces",
+    "texture": "tconstruct:item/tool/armor/slime/boots/laces",
+    "offset_x": 0,
+    "offset_y": -1
+  }
+}

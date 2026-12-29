@@ -1,0 +1,81 @@
+{
+  "model": {
+    "type": "mantle:overrides",
+    "cases": [
+      {
+        "predicate": {
+          "tconstruct:charging": 2
+        },
+        "model": {
+          "type": "tconstruct:tool",
+          "base": "tconstruct:item/armor/travelers/shield_blocking",
+          "textures": {
+            "cuirass": "tconstruct:item/tool/armor/travelers/shield/cuirass",
+            "wood": "tconstruct:item/tool/armor/travelers/shield/wood"
+          },
+          "parts": [
+            {
+              "name": "wood",
+              "index": 0
+            },
+            {
+              "name": "cuirass",
+              "index": 1
+            }
+          ],
+          "modifier_maps": [
+            "tconstruct:travelers/shield"
+          ]
+        }
+      },
+      {
+        "predicate": {
+          "tconstruct:broken": 1
+        },
+        "model": {
+          "type": "tconstruct:tool",
+          "base": "tconstruct:item/armor/travelers/shield_broken",
+          "textures": {
+            "cuirass": "tconstruct:item/tool/armor/travelers/shield/cuirass_broken",
+            "wood": "tconstruct:item/tool/armor/travelers/shield/wood_broken"
+          },
+          "parts": [
+            {
+              "name": "wood",
+              "index": 0
+            },
+            {
+              "name": "cuirass",
+              "index": 1
+            }
+          ],
+          "modifier_maps": [
+            "tconstruct:travelers/shield_broken",
+            "tconstruct:travelers/shield"
+          ]
+        }
+      }
+    ],
+    "fallback": {
+      "type": "tconstruct:tool",
+      "base": "tconstruct:item/travelers_shield",
+      "textures": {
+        "cuirass": "tconstruct:item/tool/armor/travelers/shield/cuirass",
+        "wood": "tconstruct:item/tool/armor/travelers/shield/wood"
+      },
+      "parts": [
+        {
+          "name": "wood",
+          "index": 0
+        },
+        {
+          "name": "cuirass",
+          "index": 1
+        }
+      ],
+      "modifier_maps": [
+        "tconstruct:travelers/shield"
+      ]
+    }
+  }
+}

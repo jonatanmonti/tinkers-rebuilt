@@ -1,0 +1,163 @@
+{
+ "type": "minecraft:entity",
+ "pools": [
+  {
+   "condition": {
+    "type": "minecraft:all_of",
+    "terms": [
+     {
+      "type": "minecraft:inverted",
+      "term": {
+       "type": "minecraft:damage_source_properties",
+       "predicate": {
+        "source_entity": {
+         "minecraft:entity_type": "minecraft:frog"
+        }
+       }
+      }
+     },
+     {
+      "type": "minecraft:entity_properties",
+      "entity": "this",
+      "predicate": {
+       "minecraft:type_specific/cube_mob": {
+        "size": 1
+       }
+      }
+     }
+    ]
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "condition": {
+      "type": "minecraft:inverted",
+      "term": {
+       "type": "minecraft:entity_properties",
+       "entity": "this",
+       "predicate": {
+        "minecraft:nbt": "{metal:1b}"
+       }
+      }
+     },
+     "modifier": [
+      {
+       "count": {
+        "type": "minecraft:uniform",
+        "max": 2.0,
+        "min": 0.0
+       },
+       "type": "minecraft:set_count"
+      },
+      {
+       "count": {
+        "type": "minecraft:uniform",
+        "max": 1.0,
+        "min": 0.0
+       },
+       "type": "minecraft:enchanted_count_increase",
+       "enchantment": "minecraft:looting"
+      }
+     ],
+     "name": "tconstruct:ender_slime_ball"
+    },
+    {
+     "type": "minecraft:item",
+     "condition": {
+      "type": "minecraft:entity_properties",
+      "entity": "this",
+      "predicate": {
+       "minecraft:nbt": "{metal:1b}"
+      }
+     },
+     "modifier": [
+      {
+       "count": {
+        "type": "minecraft:uniform",
+        "max": 2.0,
+        "min": 0.0
+       },
+       "type": "minecraft:set_count"
+      },
+      {
+       "count": {
+        "type": "minecraft:uniform",
+        "max": 1.0,
+        "min": 0.0
+       },
+       "type": "minecraft:enchanted_count_increase",
+       "enchantment": "minecraft:looting"
+      }
+     ],
+     "name": "tconstruct:knightmetal_shard"
+    }
+   ],
+   "rolls": 1.0
+  },
+  {
+   "condition": {
+    "type": "minecraft:all_of",
+    "terms": [
+     {
+      "type": "minecraft:damage_source_properties",
+      "predicate": {
+       "source_entity": {
+        "minecraft:entity_type": "minecraft:frog"
+       }
+      }
+     },
+     {
+      "type": "minecraft:entity_properties",
+      "entity": "this",
+      "predicate": {
+       "minecraft:type_specific/cube_mob": {
+        "size": 1
+       }
+      }
+     }
+    ]
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "condition": {
+      "type": "minecraft:inverted",
+      "term": {
+       "type": "minecraft:entity_properties",
+       "entity": "this",
+       "predicate": {
+        "minecraft:nbt": "{metal:1b}"
+       }
+      }
+     },
+     "modifier": [
+      {
+       "count": 1.0,
+       "type": "minecraft:set_count"
+      }
+     ],
+     "name": "tconstruct:ender_slime_ball"
+    },
+    {
+     "type": "minecraft:item",
+     "condition": {
+      "type": "minecraft:entity_properties",
+      "entity": "this",
+      "predicate": {
+       "minecraft:nbt": "{metal:1b}"
+      }
+     },
+     "modifier": [
+      {
+       "count": 1.0,
+       "type": "minecraft:set_count"
+      }
+     ],
+     "name": "tconstruct:knightmetal_shard"
+    }
+   ],
+   "rolls": 1.0
+  }
+ ],
+ "random_sequence": "tconstruct:entities/ender_slime"
+}

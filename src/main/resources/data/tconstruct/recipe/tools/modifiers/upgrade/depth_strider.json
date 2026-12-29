@@ -1,0 +1,17 @@
+{
+ "type": "tconstruct:modifier",
+ "allow_crystal": true,
+ "inputs": [
+  "#minecraft:fishes",
+  "minecraft:prismarine_bricks",
+  "#minecraft:fishes"
+ ],
+ "level": {
+  "max": 3
+ },
+ "result": "tconstruct:depth_strider",
+ "slots": {
+  "upgrades": 1
+ },
+ "tools": "#tconstruct:modifiable/armor/boots"
+}

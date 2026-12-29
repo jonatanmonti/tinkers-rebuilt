@@ -1,0 +1,24 @@
+{
+ "type": "tconstruct:modifier",
+ "allow_crystal": true,
+ "inputs": [
+  "#c:wither_bones",
+  "minecraft:lightning_rod",
+  "#c:wither_bones",
+  "minecraft:tnt"
+ ],
+ "level": {
+  "max": 3
+ },
+ "result": "tconstruct:severing",
+ "slots": {
+  "upgrades": 1
+ },
+ "tools": {
+  "fabric:type": "fabric:any",
+  "ingredients": [
+   "#tconstruct:modifiable/melee",
+   "#tconstruct:modifiable/ranged/launcher"
+  ]
+ }
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "tconstruct-test",
+  "version": "1.0.0",
+  "name": "Tinkers tests",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-gametest": [
+      "slimeknights.test.MantleTests",
+      "slimeknights.test.LegacyTests",
+      "slimeknights.test.TinkersTests",
+      "slimeknights.test.DataTests",
+      "slimeknights.test.CompatTests",
+      "slimeknights.test.LevelTests"
+    ],
+    "fabric-client-gametest": [
+      "slimeknights.test.ClientTests"
+    ]
+  },
+  "depends": {
+    "tconstruct": "*"
+  }
+}

@@ -1,0 +1,17 @@
+{
+ "type": "tconstruct:modifier",
+ "allow_crystal": true,
+ "inputs": [
+  "tconstruct:silky_cloth",
+  "#c:ingots/cinderslime",
+  "tconstruct:silky_cloth"
+ ],
+ "level": {
+  "max": 3
+ },
+ "result": "tconstruct:sleeves",
+ "slots": {
+  "upgrades": 1
+ },
+ "tools": "#tconstruct:modifiable/armor/chestplate"
+}

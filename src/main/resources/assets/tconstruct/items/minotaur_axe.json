@@ -1,0 +1,96 @@
+{
+  "model": {
+    "type": "mantle:overrides",
+    "cases": [
+      {
+        "predicate": {
+          "tconstruct:charging": 2
+        },
+        "model": {
+          "type": "tconstruct:tool",
+          "base": "tconstruct:item/tool/minotaur_axe/blocking",
+          "textures": {
+            "front": "tconstruct:item/tool/minotaur_axe/front",
+            "back": "tconstruct:item/tool/minotaur_axe/back",
+            "handle": "tconstruct:item/tool/pickaxe/handle"
+          },
+          "parts": [
+            {
+              "name": "handle",
+              "index": 2
+            },
+            {
+              "name": "front",
+              "index": 0
+            },
+            {
+              "name": "back",
+              "index": 1
+            }
+          ],
+          "modifier_maps": [
+            "tconstruct:minotaur_axe"
+          ]
+        }
+      },
+      {
+        "predicate": {
+          "tconstruct:broken": 1
+        },
+        "model": {
+          "type": "tconstruct:tool",
+          "base": "tconstruct:item/tool/minotaur_axe/broken",
+          "textures": {
+            "front": "tconstruct:item/tool/minotaur_axe/front_broken",
+            "back": "tconstruct:item/tool/minotaur_axe/back",
+            "handle": "tconstruct:item/tool/pickaxe/handle"
+          },
+          "parts": [
+            {
+              "name": "handle",
+              "index": 2
+            },
+            {
+              "name": "front",
+              "index": 0
+            },
+            {
+              "name": "back",
+              "index": 1
+            }
+          ],
+          "modifier_maps": [
+            "tconstruct:minotaur_axe_broken",
+            "tconstruct:minotaur_axe"
+          ]
+        }
+      }
+    ],
+    "fallback": {
+      "type": "tconstruct:tool",
+      "base": "tconstruct:item/minotaur_axe",
+      "textures": {
+        "front": "tconstruct:item/tool/minotaur_axe/front",
+        "back": "tconstruct:item/tool/minotaur_axe/back",
+        "handle": "tconstruct:item/tool/pickaxe/handle"
+      },
+      "parts": [
+        {
+          "name": "handle",
+          "index": 2
+        },
+        {
+          "name": "front",
+          "index": 0
+        },
+        {
+          "name": "back",
+          "index": 1
+        }
+      ],
+      "modifier_maps": [
+        "tconstruct:minotaur_axe"
+      ]
+    }
+  }
+}

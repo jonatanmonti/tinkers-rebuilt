@@ -1,0 +1,26 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "mantle:conditions",
+   "values": [
+    {
+     "type": "mantle:tag_filled",
+     "tag": "c:ingots/ironwood"
+    }
+   ]
+  }
+ ],
+ "type": "tconstruct:swappable_modifier",
+ "allow_crystal": false,
+ "inputs": [
+  "#c:ingots/ironwood",
+  "tconstruct:pattern",
+  "#c:ingots/ironwood"
+ ],
+ "result": {
+  "name": "tconstruct:embellishment",
+  "value": "tconstruct:ironwood"
+ },
+ "tools": "#tconstruct:modifiable/embellishment/wood",
+ "variant_formatter": "tconstruct:material"
+}

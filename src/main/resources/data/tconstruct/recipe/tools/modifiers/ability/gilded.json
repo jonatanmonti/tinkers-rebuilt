@@ -1,0 +1,12 @@
+{
+ "type": "tconstruct:modifier",
+ "allow_crystal": true,
+ "inputs": [
+  "minecraft:gilded_blackstone"
+ ],
+ "result": "tconstruct:gilded",
+ "slots": {
+  "abilities": 1
+ },
+ "tools": "#tconstruct:modifiable/bonus_slots"
+}

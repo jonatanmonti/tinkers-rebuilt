@@ -1,0 +1,20 @@
+{
+ "name": "minecraft:chests/ruined_portal",
+ "pools": [
+  {
+   "pool": 0,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "modifier": [
+      {
+       "type": "tconstruct:add_tool_data"
+      }
+     ],
+     "name": "tconstruct:flint_and_brick",
+     "weight": 30
+    }
+   ]
+  }
+ ]
+}

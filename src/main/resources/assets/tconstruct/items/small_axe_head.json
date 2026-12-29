@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "tconstruct:material",
+    "base": "tconstruct:item/small_axe_head",
+    "texture": "tconstruct:item/tool/hand_axe/head",
+    "offset_x": -2,
+    "offset_y": 3
+  }
+}

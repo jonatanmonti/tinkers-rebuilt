@@ -1,0 +1,25 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "mantle:conditions",
+   "values": [
+    {
+     "type": "forge:mod_loaded",
+     "modid": "theoneprobe"
+    }
+   ]
+  }
+ ],
+ "type": "tconstruct:modifier_salvage",
+ "modifier": "tconstruct:the_one_probe",
+ "slots": {
+  "upgrades": 1
+ },
+ "tools": {
+  "fabric:type": "fabric:any",
+  "ingredients": [
+   "#tconstruct:modifiable/armor/helmets",
+   "#tconstruct:modifiable/held"
+  ]
+ }
+}

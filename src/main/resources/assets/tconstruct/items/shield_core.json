@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "tconstruct:material",
+    "base": "tconstruct:item/shield_core",
+    "texture": "tconstruct:item/tool/armor/plate/shield/core",
+    "offset_x": 0,
+    "offset_y": 0
+  }
+}

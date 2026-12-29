@@ -1,0 +1,19 @@
+{
+ "type": "tconstruct:modifier",
+ "allow_crystal": true,
+ "inputs": [
+  "minecraft:shulker_shell",
+  "#c:ingots/iron",
+  "minecraft:shulker_shell",
+  "minecraft:leather",
+  "minecraft:leather"
+ ],
+ "level": {
+  "max": 2
+ },
+ "result": "tconstruct:pockets",
+ "slots": {
+  "abilities": 1
+ },
+ "tools": "#tconstruct:modifiable/armor/leggings"
+}

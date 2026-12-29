@@ -1,0 +1,81 @@
+{
+  "model": {
+    "type": "mantle:overrides",
+    "cases": [
+      {
+        "predicate": {
+          "tconstruct:charging": 2
+        },
+        "model": {
+          "type": "tconstruct:tool",
+          "base": "tconstruct:item/tool/battlesign/blocking",
+          "textures": {
+            "head": "tconstruct:item/tool/battlesign/head",
+            "handle": "tconstruct:item/tool/battlesign/handle"
+          },
+          "parts": [
+            {
+              "name": "head",
+              "index": 0
+            },
+            {
+              "name": "handle",
+              "index": 1
+            }
+          ],
+          "modifier_maps": [
+            "tconstruct:battlesign"
+          ]
+        }
+      },
+      {
+        "predicate": {
+          "tconstruct:broken": 1
+        },
+        "model": {
+          "type": "tconstruct:tool",
+          "base": "tconstruct:item/tool/battlesign/broken",
+          "textures": {
+            "head": "tconstruct:item/tool/battlesign/head_broken",
+            "handle": "tconstruct:item/tool/battlesign/handle"
+          },
+          "parts": [
+            {
+              "name": "head",
+              "index": 0
+            },
+            {
+              "name": "handle",
+              "index": 1
+            }
+          ],
+          "modifier_maps": [
+            "tconstruct:battlesign_broken",
+            "tconstruct:battlesign"
+          ]
+        }
+      }
+    ],
+    "fallback": {
+      "type": "tconstruct:tool",
+      "base": "tconstruct:item/battlesign",
+      "textures": {
+        "head": "tconstruct:item/tool/battlesign/head",
+        "handle": "tconstruct:item/tool/battlesign/handle"
+      },
+      "parts": [
+        {
+          "name": "head",
+          "index": 0
+        },
+        {
+          "name": "handle",
+          "index": 1
+        }
+      ],
+      "modifier_maps": [
+        "tconstruct:battlesign"
+      ]
+    }
+  }
+}

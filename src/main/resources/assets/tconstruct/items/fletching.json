@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "tconstruct:material",
+    "base": "tconstruct:item/fletching",
+    "texture": "tconstruct:item/tool/ammo/arrow_feather",
+    "offset_x": 4,
+    "offset_y": -5
+  }
+}

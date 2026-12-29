@@ -1,0 +1,6 @@
+{
+  "parent": "tconstruct:item/base/staff_charging",
+  "textures": {
+    "particle": "tconstruct:item/tool/staff/ender_5"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "mantle:item/base/default",
+  "textures": {
+    "particle": "tconstruct:item/tool/armor/travelers/vest/cuirass_broken"
+  }
+}

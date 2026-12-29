@@ -1,0 +1,17 @@
+{
+ "type": "tconstruct:modifier",
+ "allow_crystal": true,
+ "inputs": [
+  "tconstruct:gold_reinforcement",
+  "tconstruct:seared_reinforcement",
+  "tconstruct:obsidian_reinforcement",
+  "tconstruct:iron_reinforcement",
+  "tconstruct:cobalt_reinforcement"
+ ],
+ "level": 1,
+ "result": "tconstruct:protection",
+ "slots": {
+  "abilities": 1
+ },
+ "tools": "#tconstruct:modifiable/armor"
+}

@@ -1,0 +1,57 @@
+{
+  "model": {
+    "type": "mantle:overrides",
+    "cases": [
+      {
+        "predicate": {
+          "tconstruct:broken": 1
+        },
+        "model": {
+          "type": "tconstruct:tool",
+          "base": "tconstruct:item/armor/plate/helmet_broken",
+          "textures": {
+            "plating": "tconstruct:item/tool/armor/plate/helmet/plating_broken",
+            "maille": "tconstruct:item/tool/armor/plate/helmet/maille_broken"
+          },
+          "parts": [
+            {
+              "name": "plating",
+              "index": 0
+            },
+            {
+              "name": "maille",
+              "index": 1
+            }
+          ],
+          "modifier_maps": [
+            "tconstruct:plate/helmet_broken",
+            "tconstruct:plate/helmet",
+            "tconstruct:armor/helmet"
+          ]
+        }
+      }
+    ],
+    "fallback": {
+      "type": "tconstruct:tool",
+      "base": "tconstruct:item/plate_helmet",
+      "textures": {
+        "plating": "tconstruct:item/tool/armor/plate/helmet/plating",
+        "maille": "tconstruct:item/tool/armor/plate/helmet/maille"
+      },
+      "parts": [
+        {
+          "name": "plating",
+          "index": 0
+        },
+        {
+          "name": "maille",
+          "index": 1
+        }
+      ],
+      "modifier_maps": [
+        "tconstruct:plate/helmet",
+        "tconstruct:armor/helmet"
+      ]
+    }
+  }
+}

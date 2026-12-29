@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "mantle:fluid_container",
+    "base": "tconstruct:item/liquid_soul_bucket",
+    "container": "minecraft:item/bucket",
+    "fluid": "mantle:item/mask/bucket_fluid",
+    "default_fluid": "tconstruct:liquid_soul"
+  }
+}

@@ -1,0 +1,14 @@
+{
+ "type": "tconstruct:modifier",
+ "allow_crystal": false,
+ "inputs": [
+  "minecraft:dragon_breath",
+  "tconstruct:dragon_scale",
+  "minecraft:dragon_breath",
+  "tconstruct:dragon_scale",
+  "tconstruct:dragon_scale"
+ ],
+ "level": 1,
+ "result": "tconstruct:draconic",
+ "tools": "#tconstruct:modifiable/bonus_slots"
+}

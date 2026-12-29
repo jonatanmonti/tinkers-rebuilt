@@ -1,0 +1,15 @@
+{
+  "model": {
+    "type": "mantle:nbt_key",
+    "base": "tconstruct:item/creative_slot",
+    "key": "slot",
+    "fallback": "tconstruct:item/slot/default",
+    "textures": {
+      "slotless": "tconstruct:item/slot/slotless",
+      "upgrades": "tconstruct:item/slot/upgrade",
+      "abilities": "tconstruct:item/slot/ability",
+      "souls": "tconstruct:item/materials/hollow_gem",
+      "defense": "tconstruct:item/slot/defense"
+    }
+  }
+}

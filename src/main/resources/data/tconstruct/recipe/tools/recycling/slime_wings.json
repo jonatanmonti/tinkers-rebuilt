@@ -1,0 +1,8 @@
+{
+ "type": "tconstruct:part_builder_tool_recycling",
+ "parts": [
+  "tconstruct:repair_kit"
+ ],
+ "pattern": "tconstruct:venom_bottle",
+ "tools": "tconstruct:slime_wings"
+}

@@ -1,0 +1,175 @@
+{
+  "model": {
+    "type": "mantle:overrides",
+    "cases": [
+      {
+        "predicate": {
+          "tconstruct:charging": 1.75
+        },
+        "model": {
+          "type": "tconstruct:tool",
+          "base": "tconstruct:item/tool/javelin/throwing",
+          "textures": {
+            "head": "tconstruct:item/tool/javelin/head",
+            "guard": "tconstruct:item/tool/javelin/guard",
+            "handle": "tconstruct:item/tool/javelin/handle",
+            "grip": "tconstruct:item/tool/javelin/grip",
+            "large_head": "tconstruct:item/tool/javelin/large/head",
+            "large_guard": "tconstruct:item/tool/javelin/large/guard",
+            "large_handle": "tconstruct:item/tool/javelin/large/handle",
+            "large_grip": "tconstruct:item/tool/javelin/large/grip"
+          },
+          "parts": [
+            {
+              "name": "handle",
+              "index": 1
+            },
+            {
+              "name": "grip",
+              "index": 3
+            },
+            {
+              "name": "head",
+              "index": 0
+            },
+            {
+              "name": "guard",
+              "index": 2
+            }
+          ],
+          "modifier_maps": [
+            "tconstruct:javelin"
+          ],
+          "large": true,
+          "offset_x": -2,
+          "offset_y": 2
+        }
+      },
+      {
+        "predicate": {
+          "tconstruct:charging": 2
+        },
+        "model": {
+          "type": "tconstruct:tool",
+          "base": "tconstruct:item/tool/javelin/blocking",
+          "textures": {
+            "head": "tconstruct:item/tool/javelin/head",
+            "guard": "tconstruct:item/tool/javelin/guard",
+            "handle": "tconstruct:item/tool/javelin/handle",
+            "grip": "tconstruct:item/tool/javelin/grip",
+            "large_head": "tconstruct:item/tool/javelin/large/head",
+            "large_guard": "tconstruct:item/tool/javelin/large/guard",
+            "large_handle": "tconstruct:item/tool/javelin/large/handle",
+            "large_grip": "tconstruct:item/tool/javelin/large/grip"
+          },
+          "parts": [
+            {
+              "name": "handle",
+              "index": 1
+            },
+            {
+              "name": "grip",
+              "index": 3
+            },
+            {
+              "name": "head",
+              "index": 0
+            },
+            {
+              "name": "guard",
+              "index": 2
+            }
+          ],
+          "modifier_maps": [
+            "tconstruct:javelin"
+          ],
+          "large": true,
+          "offset_x": -2,
+          "offset_y": 2
+        }
+      },
+      {
+        "predicate": {
+          "tconstruct:broken": 1
+        },
+        "model": {
+          "type": "tconstruct:tool",
+          "base": "tconstruct:item/tool/javelin/broken",
+          "textures": {
+            "head": "tconstruct:item/tool/javelin/head_broken",
+            "guard": "tconstruct:item/tool/javelin/guard",
+            "handle": "tconstruct:item/tool/javelin/handle",
+            "grip": "tconstruct:item/tool/javelin/grip",
+            "large_head": "tconstruct:item/tool/javelin/large/head_broken",
+            "large_guard": "tconstruct:item/tool/javelin/large/guard",
+            "large_handle": "tconstruct:item/tool/javelin/large/handle",
+            "large_grip": "tconstruct:item/tool/javelin/large/grip"
+          },
+          "parts": [
+            {
+              "name": "handle",
+              "index": 1
+            },
+            {
+              "name": "grip",
+              "index": 3
+            },
+            {
+              "name": "head",
+              "index": 0
+            },
+            {
+              "name": "guard",
+              "index": 2
+            }
+          ],
+          "modifier_maps": [
+            "tconstruct:javelin_broken",
+            "tconstruct:javelin"
+          ],
+          "large": true,
+          "offset_x": -2,
+          "offset_y": 2
+        }
+      }
+    ],
+    "fallback": {
+      "type": "tconstruct:tool",
+      "base": "tconstruct:item/javelin",
+      "textures": {
+        "head": "tconstruct:item/tool/javelin/head",
+        "guard": "tconstruct:item/tool/javelin/guard",
+        "handle": "tconstruct:item/tool/javelin/handle",
+        "grip": "tconstruct:item/tool/javelin/grip",
+        "large_head": "tconstruct:item/tool/javelin/large/head",
+        "large_guard": "tconstruct:item/tool/javelin/large/guard",
+        "large_handle": "tconstruct:item/tool/javelin/large/handle",
+        "large_grip": "tconstruct:item/tool/javelin/large/grip"
+      },
+      "parts": [
+        {
+          "name": "handle",
+          "index": 1
+        },
+        {
+          "name": "grip",
+          "index": 3
+        },
+        {
+          "name": "head",
+          "index": 0
+        },
+        {
+          "name": "guard",
+          "index": 2
+        }
+      ],
+      "modifier_maps": [
+        "tconstruct:javelin"
+      ],
+      "large": true,
+      "offset_x": -2,
+      "offset_y": 2
+    }
+  }
+}

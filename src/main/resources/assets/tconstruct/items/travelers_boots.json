@@ -1,0 +1,57 @@
+{
+  "model": {
+    "type": "mantle:overrides",
+    "cases": [
+      {
+        "predicate": {
+          "tconstruct:broken": 1
+        },
+        "model": {
+          "type": "tconstruct:tool",
+          "base": "tconstruct:item/armor/travelers/boots_broken",
+          "textures": {
+            "cuirass": "tconstruct:item/tool/armor/travelers/boots/cuirass_broken",
+            "metal": "tconstruct:item/tool/armor/travelers/boots/metal_broken"
+          },
+          "parts": [
+            {
+              "name": "cuirass",
+              "index": 1
+            },
+            {
+              "name": "metal",
+              "index": 0
+            }
+          ],
+          "modifier_maps": [
+            "tconstruct:travelers/boots_broken",
+            "tconstruct:travelers/boots",
+            "tconstruct:armor/boots"
+          ]
+        }
+      }
+    ],
+    "fallback": {
+      "type": "tconstruct:tool",
+      "base": "tconstruct:item/travelers_boots",
+      "textures": {
+        "cuirass": "tconstruct:item/tool/armor/travelers/boots/cuirass",
+        "metal": "tconstruct:item/tool/armor/travelers/boots/metal"
+      },
+      "parts": [
+        {
+          "name": "cuirass",
+          "index": 1
+        },
+        {
+          "name": "metal",
+          "index": 0
+        }
+      ],
+      "modifier_maps": [
+        "tconstruct:travelers/boots",
+        "tconstruct:armor/boots"
+      ]
+    }
+  }
+}

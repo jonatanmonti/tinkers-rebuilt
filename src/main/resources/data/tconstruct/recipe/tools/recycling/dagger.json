@@ -1,0 +1,8 @@
+{
+ "type": "tconstruct:part_builder_tool_recycling",
+ "pattern": "tconstruct:venom_bottle",
+ "tools": {
+  "ingredient": "tconstruct:dagger",
+  "amount_needed": 2
+ }
+}

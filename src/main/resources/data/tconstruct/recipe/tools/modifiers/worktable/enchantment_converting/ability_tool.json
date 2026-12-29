@@ -1,0 +1,14 @@
+{
+ "type": "tconstruct:enchantment_converting",
+ "inputs": [
+  "tconstruct:ichor_slime_crystal",
+  "#c:gems/diamond"
+ ],
+ "match_book": false,
+ "modifier_predicate": {
+  "type": "tconstruct:slot_type",
+  "slot": "abilities"
+ },
+ "name": "abilities",
+ "return_unenchanted": false
+}

@@ -1,0 +1,57 @@
+{
+  "model": {
+    "type": "mantle:overrides",
+    "cases": [
+      {
+        "predicate": {
+          "tconstruct:broken": 1
+        },
+        "model": {
+          "type": "tconstruct:tool",
+          "base": "tconstruct:item/armor/plate/chestplate_broken",
+          "textures": {
+            "plating": "tconstruct:item/tool/armor/plate/chestplate/plating_broken",
+            "maille": "tconstruct:item/tool/armor/plate/chestplate/maille_broken"
+          },
+          "parts": [
+            {
+              "name": "plating",
+              "index": 0
+            },
+            {
+              "name": "maille",
+              "index": 1
+            }
+          ],
+          "modifier_maps": [
+            "tconstruct:plate/chestplate_broken",
+            "tconstruct:plate/chestplate",
+            "tconstruct:armor/chestplate"
+          ]
+        }
+      }
+    ],
+    "fallback": {
+      "type": "tconstruct:tool",
+      "base": "tconstruct:item/plate_chestplate",
+      "textures": {
+        "plating": "tconstruct:item/tool/armor/plate/chestplate/plating",
+        "maille": "tconstruct:item/tool/armor/plate/chestplate/maille"
+      },
+      "parts": [
+        {
+          "name": "plating",
+          "index": 0
+        },
+        {
+          "name": "maille",
+          "index": 1
+        }
+      ],
+      "modifier_maps": [
+        "tconstruct:plate/chestplate",
+        "tconstruct:armor/chestplate"
+      ]
+    }
+  }
+}

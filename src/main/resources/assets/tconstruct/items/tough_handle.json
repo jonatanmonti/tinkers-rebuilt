@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "tconstruct:material",
+    "base": "tconstruct:item/tough_handle",
+    "texture": "tconstruct:item/tool/parts/tough_handle",
+    "offset_x": 0,
+    "offset_y": 0
+  }
+}

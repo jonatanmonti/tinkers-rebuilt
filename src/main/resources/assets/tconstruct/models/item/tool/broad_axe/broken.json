@@ -1,0 +1,6 @@
+{
+  "parent": "tconstruct:item/base/tall_axe",
+  "textures": {
+    "particle": "tconstruct:item/tool/broad_axe/blade_broken"
+  }
+}

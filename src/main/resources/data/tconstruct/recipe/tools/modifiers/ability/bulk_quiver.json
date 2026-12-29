@@ -1,0 +1,16 @@
+{
+ "type": "tconstruct:modifier",
+ "allow_crystal": true,
+ "inputs": [
+  "minecraft:leather",
+  "tconstruct:sky_slime_vine",
+  "minecraft:leather",
+  "tconstruct:sky_slime_vine",
+  "tconstruct:sky_slime_vine"
+ ],
+ "result": "tconstruct:bulk_quiver",
+ "slots": {
+  "abilities": 1
+ },
+ "tools": "#tconstruct:modifiable/ranged/bows"
+}

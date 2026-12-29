@@ -1,0 +1,14 @@
+{
+ "type": "tconstruct:entity_melting",
+ "damage": 2,
+ "entity": "#tconstruct:melting/regeneration",
+ "result": {
+  "amount": 50,
+  "tag": "c:potion",
+  "components": {
+   "minecraft:custom_data": {
+    "Potion": "minecraft:regeneration"
+   }
+  }
+ }
+}

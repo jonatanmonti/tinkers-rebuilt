@@ -1,0 +1,19 @@
+{
+ "type": "tconstruct:swappable_modifier",
+ "allow_crystal": false,
+ "inputs": [
+  "minecraft:nether_quartz_ore",
+  "minecraft:blaze_rod",
+  "minecraft:nether_quartz_ore",
+  "#c:ingots/manyullyn",
+  "#c:ingots/manyullyn"
+ ],
+ "result": {
+  "name": "tconstruct:crystalshot",
+  "value": "quartz"
+ },
+ "slots": {
+  "abilities": 1
+ },
+ "tools": "#tconstruct:modifiable/ranged/bows"
+}

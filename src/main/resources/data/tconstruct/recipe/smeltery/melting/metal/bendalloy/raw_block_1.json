@@ -1,0 +1,34 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "mantle:conditions",
+   "values": [
+    {
+     "type": "mantle:tag_filled",
+     "tag": "c:storage_blocks/raw_bendalloy"
+    },
+    {
+     "type": "forge:not",
+     "value": {
+      "type": "forge:and",
+      "values": [
+       {
+        "type": "mantle:tag_filled",
+        "tag": "c:ingots/cadmium"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "type": "tconstruct:ore_melting",
+ "ingredient": "#c:storage_blocks/raw_bendalloy",
+ "rate": "metal",
+ "result": {
+  "amount": 810,
+  "tag": "c:molten_bendalloy"
+ },
+ "temperature": 100,
+ "time": 200
+}

@@ -1,0 +1,19 @@
+{
+ "values": [
+  "tconstruct:draconic",
+  "tconstruct:rebalanced",
+  "tconstruct:redirected",
+  "tconstruct:trim",
+  "tconstruct:harmonious",
+  "tconstruct:recapitated",
+  "tconstruct:forecast",
+  "tconstruct:writable",
+  "tconstruct:stellar",
+  "tconstruct:exalted",
+  "tconstruct:opulent",
+  {
+   "id": "tconstruct:embossed",
+   "required": false
+  }
+ ]
+}

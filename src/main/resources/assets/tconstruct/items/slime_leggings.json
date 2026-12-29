@@ -1,0 +1,57 @@
+{
+  "model": {
+    "type": "mantle:overrides",
+    "cases": [
+      {
+        "predicate": {
+          "tconstruct:broken": 1
+        },
+        "model": {
+          "type": "tconstruct:tool",
+          "base": "tconstruct:item/armor/slime/leggings_broken",
+          "textures": {
+            "slime": "tconstruct:item/tool/armor/slime/leggings/slime_broken",
+            "shell": "tconstruct:item/tool/armor/slime/leggings/shell_broken"
+          },
+          "parts": [
+            {
+              "name": "slime",
+              "index": 1
+            },
+            {
+              "name": "shell",
+              "index": 0
+            }
+          ],
+          "modifier_maps": [
+            "tconstruct:slime/leggings_broken",
+            "tconstruct:slime/leggings",
+            "tconstruct:armor/leggings"
+          ]
+        }
+      }
+    ],
+    "fallback": {
+      "type": "tconstruct:tool",
+      "base": "tconstruct:item/slime_leggings",
+      "textures": {
+        "slime": "tconstruct:item/tool/armor/slime/leggings/slime",
+        "shell": "tconstruct:item/tool/armor/slime/leggings/shell"
+      },
+      "parts": [
+        {
+          "name": "slime",
+          "index": 1
+        },
+        {
+          "name": "shell",
+          "index": 0
+        }
+      ],
+      "modifier_maps": [
+        "tconstruct:slime/leggings",
+        "tconstruct:armor/leggings"
+      ]
+    }
+  }
+}

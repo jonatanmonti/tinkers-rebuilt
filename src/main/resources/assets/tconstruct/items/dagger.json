@@ -1,0 +1,107 @@
+{
+  "model": {
+    "type": "mantle:overrides",
+    "cases": [
+      {
+        "predicate": {
+          "tconstruct:charging": 1.75
+        },
+        "model": {
+          "type": "tconstruct:tool",
+          "base": "tconstruct:item/tool/dagger/throwing",
+          "textures": {
+            "head": "tconstruct:item/tool/dagger/blade",
+            "crossguard": "tconstruct:item/tool/dagger/crossguard"
+          },
+          "parts": [
+            {
+              "name": "head",
+              "index": 0
+            },
+            {
+              "name": "crossguard",
+              "index": 1
+            }
+          ],
+          "modifier_maps": [
+            "tconstruct:dagger"
+          ]
+        }
+      },
+      {
+        "predicate": {
+          "tconstruct:charging": 2
+        },
+        "model": {
+          "type": "tconstruct:tool",
+          "base": "tconstruct:item/tool/dagger/blocking",
+          "textures": {
+            "head": "tconstruct:item/tool/dagger/blade",
+            "crossguard": "tconstruct:item/tool/dagger/crossguard"
+          },
+          "parts": [
+            {
+              "name": "head",
+              "index": 0
+            },
+            {
+              "name": "crossguard",
+              "index": 1
+            }
+          ],
+          "modifier_maps": [
+            "tconstruct:dagger"
+          ]
+        }
+      },
+      {
+        "predicate": {
+          "tconstruct:broken": 1
+        },
+        "model": {
+          "type": "tconstruct:tool",
+          "base": "tconstruct:item/tool/dagger/broken",
+          "textures": {
+            "head": "tconstruct:item/tool/dagger/blade_broken",
+            "crossguard": "tconstruct:item/tool/dagger/crossguard"
+          },
+          "parts": [
+            {
+              "name": "head",
+              "index": 0
+            },
+            {
+              "name": "crossguard",
+              "index": 1
+            }
+          ],
+          "modifier_maps": [
+            "tconstruct:dagger_broken",
+            "tconstruct:dagger"
+          ]
+        }
+      }
+    ],
+    "fallback": {
+      "type": "tconstruct:tool",
+      "base": "tconstruct:item/dagger",
+      "textures": {
+        "head": "tconstruct:item/tool/dagger/blade",
+        "crossguard": "tconstruct:item/tool/dagger/crossguard"
+      },
+      "parts": [
+        {
+          "name": "head",
+          "index": 0
+        },
+        {
+          "name": "crossguard",
+          "index": 1
+        }
+      ],
+      "modifier_maps": [
+        "tconstruct:dagger"
+      ]
+    }
+  }
+}

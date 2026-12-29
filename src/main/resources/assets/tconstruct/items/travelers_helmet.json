@@ -1,0 +1,63 @@
+{
+  "model": {
+    "type": "mantle:overrides",
+    "cases": [
+      {
+        "predicate": {
+          "tconstruct:broken": 1
+        },
+        "model": {
+          "type": "tconstruct:tool",
+          "base": "tconstruct:item/armor/travelers/helmet_broken",
+          "textures": {
+            "base": "tconstruct:item/tool/armor/travelers/goggles/base_broken",
+            "cuirass": "tconstruct:item/tool/armor/travelers/goggles/cuirass_broken",
+            "metal": "tconstruct:item/tool/armor/travelers/goggles/metal_broken"
+          },
+          "parts": [
+            {
+              "name": "base"
+            },
+            {
+              "name": "cuirass",
+              "index": 1
+            },
+            {
+              "name": "metal",
+              "index": 0
+            }
+          ],
+          "modifier_maps": [
+            "tconstruct:travelers/goggles_broken",
+            "tconstruct:travelers/goggles"
+          ]
+        }
+      }
+    ],
+    "fallback": {
+      "type": "tconstruct:tool",
+      "base": "tconstruct:item/travelers_helmet",
+      "textures": {
+        "base": "tconstruct:item/tool/armor/travelers/goggles/base",
+        "cuirass": "tconstruct:item/tool/armor/travelers/goggles/cuirass",
+        "metal": "tconstruct:item/tool/armor/travelers/goggles/metal"
+      },
+      "parts": [
+        {
+          "name": "base"
+        },
+        {
+          "name": "cuirass",
+          "index": 1
+        },
+        {
+          "name": "metal",
+          "index": 0
+        }
+      ],
+      "modifier_maps": [
+        "tconstruct:travelers/goggles"
+      ]
+    }
+  }
+}

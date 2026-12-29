@@ -1,0 +1,22 @@
+{
+ "type": "tconstruct:modifier",
+ "allow_crystal": true,
+ "inputs": [
+  "tconstruct:silky_cloth",
+  "tconstruct:sky_slime_vine",
+  "tconstruct:silky_cloth",
+  "tconstruct:sky_slime_vine",
+  "tconstruct:sky_slime_vine"
+ ],
+ "result": "tconstruct:trick_quiver",
+ "slots": {
+  "abilities": 1
+ },
+ "tools": {
+  "fabric:type": "fabric:all",
+  "ingredients": [
+   "#tconstruct:modifiable/ranged/bows",
+   "#tconstruct:modifiable/interactable"
+  ]
+ }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "tconstruct:item/base/staff",
+  "textures": {
+    "particle": "tconstruct:item/tool/staff/ender"
+  }
+}

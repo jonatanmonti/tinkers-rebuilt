@@ -1,0 +1,24 @@
+package slimeknights.mantle.data.listener;
+
+import net.minecraft.server.packs.resources.PreparableReloadListener;
+import net.minecraft.server.packs.resources.ResourceManager;
+
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.Executor;
+
+/** Same as {@link ISafeManagerReloadListener}, but reloads earlier. Needed to work with some parts of models. */
+public interface IEarlySafeManagerReloadListener extends PreparableReloadListener {
+  @Override
+  default CompletableFuture<Void> reload(SharedState state, Executor backgroundExecutor, PreparationBarrier stage, Executor gameExecutor) {
+    ResourceManager resourceManager = state.resourceManager();
+    return CompletableFuture.runAsync(() -> {
+      onReloadSafe(resourceManager);
+    }, backgroundExecutor).thenCompose(stage::wait);
+  }
+
+  /**
+   * Safely handle a resource manager reload. Only runs if the mod loading state is valid
+   * @param resourceManager  Resource manager
+   */
+  void onReloadSafe(ResourceManager resourceManager);
+}

@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "tconstruct:material",
+    "base": "tconstruct:item/large_plate",
+    "texture": "tconstruct:item/tool/parts/large_plate",
+    "offset_x": 0,
+    "offset_y": 0
+  }
+}

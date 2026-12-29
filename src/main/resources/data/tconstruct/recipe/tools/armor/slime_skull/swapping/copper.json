@@ -1,0 +1,9 @@
+{
+ "type": "tconstruct:fixed_material_swapping",
+ "index": 0,
+ "ingredient": "tconstruct:drowned_head",
+ "material": "tconstruct:copper",
+ "max_stack_size": 16,
+ "repair_value": 6,
+ "tools": "#tconstruct:modifiable/skulls/swappable"
+}

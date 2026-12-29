@@ -1,0 +1,16 @@
+{
+ "type": "tconstruct:modifier",
+ "allow_crystal": true,
+ "check_trait_level": true,
+ "inputs": [
+  "#c:ingots/hepatizon",
+  "minecraft:iron_chain",
+  "#c:ingots/hepatizon"
+ ],
+ "level": 1,
+ "result": "tconstruct:ballista",
+ "slots": {
+  "abilities": 1
+ },
+ "tools": "#tconstruct:modifiable/ranged/ballistas"
+}

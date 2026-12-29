@@ -1,0 +1,13 @@
+{
+ "type": "tconstruct:enchantment_converting",
+ "inputs": [
+  "tconstruct:ender_slime_crystal",
+  {
+   "ingredient": "minecraft:dragon_breath",
+   "amount_needed": 5
+  }
+ ],
+ "match_book": false,
+ "name": "modifiers",
+ "return_unenchanted": true
+}

@@ -1,0 +1,12 @@
+{
+  "model": {
+    "type": "mantle:sprites",
+    "base": "tconstruct:item/magenta_clear_stained_glass_pane",
+    "layers": [
+      {
+        "texture": "tconstruct:block/clear_stained_glass",
+        "color": -5092136
+      }
+    ]
+  }
+}

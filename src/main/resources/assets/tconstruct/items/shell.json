@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "tconstruct:material",
+    "base": "tconstruct:item/shell",
+    "texture": "tconstruct:item/tool/armor/slime/leggings/shell",
+    "offset_x": 0,
+    "offset_y": -1
+  }
+}

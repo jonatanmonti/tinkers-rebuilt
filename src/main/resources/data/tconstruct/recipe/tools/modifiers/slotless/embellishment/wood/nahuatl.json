@@ -1,0 +1,15 @@
+{
+ "type": "tconstruct:swappable_modifier",
+ "allow_crystal": false,
+ "inputs": [
+  "tconstruct:nahuatl",
+  "tconstruct:pattern",
+  "tconstruct:nahuatl"
+ ],
+ "result": {
+  "name": "tconstruct:embellishment",
+  "value": "tconstruct:nahuatl"
+ },
+ "tools": "#tconstruct:modifiable/embellishment/wood",
+ "variant_formatter": "tconstruct:material"
+}

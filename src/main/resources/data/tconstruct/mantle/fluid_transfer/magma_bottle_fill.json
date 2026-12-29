@@ -1,0 +1,9 @@
+{
+ "type": "mantle:fill_item",
+ "fluid": {
+  "amount": 250,
+  "ingredient": "#c:magma"
+ },
+ "input": "minecraft:glass_bottle",
+ "result": "tconstruct:magma_bottle"
+}

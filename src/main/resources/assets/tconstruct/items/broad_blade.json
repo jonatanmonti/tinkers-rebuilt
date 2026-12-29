@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "tconstruct:material",
+    "base": "tconstruct:item/broad_blade",
+    "texture": "tconstruct:item/tool/cleaver/head",
+    "offset_x": -1,
+    "offset_y": 1
+  }
+}

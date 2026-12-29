@@ -1,0 +1,21 @@
+{
+ "type": "tconstruct:extract_modifier",
+ "inputs": [
+  "tconstruct:ender_slime_crystal",
+  "minecraft:wet_sponge"
+ ],
+ "leftovers": [
+  "minecraft:sponge"
+ ],
+ "modifier_predicate": {
+  "type": "mantle:inverted",
+  "inverted_type": "tconstruct:tag",
+  "tag": "tconstruct:extract_blacklist/tools"
+ },
+ "name": "modifiers",
+ "tools": {
+  "fabric:type": "fabric:difference",
+  "base": "#tconstruct:modifiable",
+  "subtracted": "#tconstruct:modifiable/unsalvageable"
+ }
+}

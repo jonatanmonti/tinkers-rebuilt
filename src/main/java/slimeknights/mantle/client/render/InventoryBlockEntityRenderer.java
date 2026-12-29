@@ -1,0 +1,39 @@
+package slimeknights.mantle.client.render;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+import slimeknights.mantle.platform.client.render.RenderRecorder;
+import slimeknights.mantle.platform.client.render.RecordingBlockEntityRenderer;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.world.Container;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+
+import java.util.List;
+
+public class InventoryBlockEntityRenderer<T extends BlockEntity & Container> implements RecordingBlockEntityRenderer<T> {
+  public InventoryBlockEntityRenderer(BlockEntityRendererProvider.Context context) {}
+
+  @Override
+  public void render(T inventory, float partialTicks, PoseStack matrices, RenderRecorder buffer, int light, int combinedOverlayIn) {
+    if (inventory.isEmpty()) return;
+
+    // first, find the model for item display locations
+    BlockState state = inventory.getBlockState();
+    List<RenderItem> renderItems = RenderItem.STATE_REGISTRY.get(state, List.of());
+    if (!renderItems.isEmpty()) {
+      // if the block is rotatable, rotate item display
+      boolean isRotated = RenderingHelper.applyRotation(matrices, state);
+
+      // render items
+      for (int i = 0; i < renderItems.size(); i++) {
+        RenderingHelper.renderItem(matrices, buffer, inventory.getItem(i), renderItems.get(i), light);
+      }
+
+      // pop back rotation
+      if (isRotated) {
+        matrices.popPose();
+      }
+    }
+  }
+
+}

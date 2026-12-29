@@ -1,0 +1,19 @@
+{
+ "type": "tconstruct:modifier",
+ "allow_crystal": true,
+ "inputs": [
+  "minecraft:piston",
+  "#c:ingots/queens_slime",
+  "minecraft:piston",
+  "#c:slimeball/ender",
+  "#c:slimeball/ender"
+ ],
+ "level": {
+  "max": 2
+ },
+ "result": "tconstruct:reach",
+ "slots": {
+  "abilities": 1
+ },
+ "tools": "#tconstruct:modifiable/armor/chestplate"
+}

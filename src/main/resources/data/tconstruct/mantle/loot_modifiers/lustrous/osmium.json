@@ -1,0 +1,44 @@
+{
+ "condition": {
+  "type": "minecraft:all_of",
+  "terms": [
+   {
+    "type": "mantle:block_tag",
+    "tag": "c:ores/osmium"
+   },
+   {
+    "type": "tconstruct:tag_not_empty",
+    "registry": "minecraft:item",
+    "tag": "c:nuggets/osmium"
+   },
+   {
+    "type": "tconstruct:has_modifier",
+    "modifier": "tconstruct:lustrous"
+   }
+  ]
+ },
+ "entry": {
+  "type": "tconstruct:tag_preference",
+  "tag": "c:nuggets/osmium",
+  "modifier": [
+   {
+    "count": {
+     "type": "minecraft:uniform",
+     "max": 4,
+     "min": 2
+    },
+    "type": "minecraft:set_count"
+   },
+   {
+    "formula": "minecraft:ore_drops",
+    "type": "tconstruct:modifier_bonus",
+    "include_base": false,
+    "modifier": "tconstruct:lustrous"
+   },
+   {
+    "type": "minecraft:explosion_decay"
+   }
+  ]
+ },
+ "unless_contains": "#c:ores/osmium"
+}

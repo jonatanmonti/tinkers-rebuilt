@@ -1,0 +1,29 @@
+{
+ "type": "tconstruct:modifier",
+ "allow_crystal": true,
+ "inputs": [
+  {
+   "ingredient": [
+    "tconstruct:seared_channel",
+    "tconstruct:scorched_channel"
+   ]
+  },
+  {
+   "fabric:type": "tconstruct:no_container",
+   "match": "#tconstruct:tanks"
+  },
+  {
+   "ingredient": [
+    "tconstruct:seared_channel",
+    "tconstruct:scorched_channel"
+   ]
+  },
+  "#c:ingots/copper",
+  "#c:ingots/copper"
+ ],
+ "result": "tconstruct:spilling",
+ "slots": {
+  "abilities": 1
+ },
+ "tools": "#tconstruct:modifiable/melee"
+}

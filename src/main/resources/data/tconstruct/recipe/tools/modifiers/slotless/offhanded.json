@@ -1,0 +1,14 @@
+{
+ "type": "tconstruct:modifier",
+ "allow_crystal": true,
+ "inputs": [
+  "minecraft:leather",
+  "minecraft:fire_charge",
+  "#c:slimeball/ichor"
+ ],
+ "level": {
+  "max": 2
+ },
+ "result": "tconstruct:offhanded",
+ "tools": "#tconstruct:modifiable/interactable/charge/modifier"
+}

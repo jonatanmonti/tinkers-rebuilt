@@ -1,0 +1,15 @@
+{
+ "type": "tconstruct:swappable_modifier",
+ "allow_crystal": false,
+ "inputs": [
+  "tconstruct:blazewood",
+  "tconstruct:pattern",
+  "tconstruct:blazewood"
+ ],
+ "result": {
+  "name": "tconstruct:embellishment",
+  "value": "tconstruct:blazewood"
+ },
+ "tools": "#tconstruct:modifiable/embellishment/wood",
+ "variant_formatter": "tconstruct:material"
+}

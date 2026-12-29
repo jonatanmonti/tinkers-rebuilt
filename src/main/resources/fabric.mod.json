@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "tconstruct",
+  "version": "${version}",
+  "name": "Tinkers' Rebuilt",
+  "description": "Unofficial Fabric fork of Tinkers' Construct and Mantle by SlimeKnights. Not made, endorsed nor supported by SlimeKnights.",
+  "authors": [
+    "SlimeKnights (original mod)"
+  ],
+  "license": "MIT",
+  "environment": "*",
+  "provides": [
+    "mantle"
+  ],
+  "entrypoints": {
+    "main": [
+      "slimeknights.mantle.platform.ModEntry"
+    ],
+    "client": [
+      "slimeknights.mantle.platform.client.ClientEntry"
+    ]
+  },
+  "mixins": [
+    "mantle.mixins.json",
+    "tconstruct.mixins.json"
+  ],
+  "accessWidener": "tinkers.classtweaker",
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*",
+    "forgeconfigapiport": "*"
+  }
+}

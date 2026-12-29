@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "tconstruct:material",
+    "base": "tconstruct:item/maille",
+    "texture": "tconstruct:item/tool/parts/maille",
+    "offset_x": 0,
+    "offset_y": 0
+  }
+}

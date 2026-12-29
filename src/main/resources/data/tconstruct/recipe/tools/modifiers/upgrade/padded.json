@@ -1,0 +1,17 @@
+{
+ "type": "tconstruct:modifier",
+ "allow_crystal": true,
+ "inputs": [
+  "minecraft:leather",
+  "#minecraft:wool",
+  "minecraft:leather"
+ ],
+ "level": {
+  "max": 3
+ },
+ "result": "tconstruct:padded",
+ "slots": {
+  "upgrades": 1
+ },
+ "tools": "#tconstruct:modifiable/melee"
+}

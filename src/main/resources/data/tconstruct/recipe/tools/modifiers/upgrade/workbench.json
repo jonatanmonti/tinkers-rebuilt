@@ -1,0 +1,13 @@
+{
+ "type": "tconstruct:modifier",
+ "allow_crystal": true,
+ "check_trait_level": true,
+ "inputs": [
+  "minecraft:leather",
+  "minecraft:crafting_table",
+  "minecraft:leather"
+ ],
+ "level": 1,
+ "result": "tconstruct:workbench",
+ "tools": "#tconstruct:modifiable/armor/leggings"
+}

@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "tconstruct:material",
+    "base": "tconstruct:item/fake_ingot",
+    "texture": "tconstruct:item/tool/parts/ingot",
+    "offset_x": 0,
+    "offset_y": 0
+  }
+}

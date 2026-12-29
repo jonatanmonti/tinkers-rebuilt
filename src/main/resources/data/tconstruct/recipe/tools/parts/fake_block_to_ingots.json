@@ -1,0 +1,19 @@
+{
+ "type": "tconstruct:crafting_shapeless_materials",
+ "category": "misc",
+ "ingredients": [
+  {
+   "fabric:type": "tconstruct:material",
+   "material": {
+    "type": "tconstruct:has_part",
+    "part": "tconstruct:fake_ingot"
+   },
+   "match": "tconstruct:fake_storage_block"
+  }
+ ],
+ "parts": 1,
+ "result": {
+  "count": 9,
+  "id": "tconstruct:fake_ingot"
+ }
+}

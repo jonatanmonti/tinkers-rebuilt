@@ -1,0 +1,14 @@
+{
+ "type": "tconstruct:modifier",
+ "allow_crystal": true,
+ "inputs": [
+  "tconstruct:sky_slime_vine",
+  "#c:ingots/slimesteel",
+  "tconstruct:sky_slime_vine"
+ ],
+ "result": "tconstruct:shield_strap",
+ "slots": {
+  "upgrades": 1
+ },
+ "tools": "#tconstruct:modifiable/armor/leggings"
+}

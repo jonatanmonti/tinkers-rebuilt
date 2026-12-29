@@ -1,0 +1,127 @@
+{
+  "model": {
+    "type": "mantle:overrides",
+    "cases": [
+      {
+        "predicate": {
+          "tconstruct:charging": 1.75
+        },
+        "model": {
+          "type": "tconstruct:tool",
+          "base": "tconstruct:item/tool/sword/throwing",
+          "textures": {
+            "head": "tconstruct:item/tool/sword/blade",
+            "handle": "tconstruct:item/tool/sword/handle",
+            "guard": "tconstruct:item/tool/sword/guard"
+          },
+          "parts": [
+            {
+              "name": "handle",
+              "index": 1
+            },
+            {
+              "name": "head",
+              "index": 0
+            },
+            {
+              "name": "guard",
+              "index": 2
+            }
+          ],
+          "modifier_maps": [
+            "tconstruct:sword"
+          ]
+        }
+      },
+      {
+        "predicate": {
+          "tconstruct:charging": 2
+        },
+        "model": {
+          "type": "tconstruct:tool",
+          "base": "tconstruct:item/tool/sword/blocking",
+          "textures": {
+            "head": "tconstruct:item/tool/sword/blade",
+            "handle": "tconstruct:item/tool/sword/handle",
+            "guard": "tconstruct:item/tool/sword/guard"
+          },
+          "parts": [
+            {
+              "name": "handle",
+              "index": 1
+            },
+            {
+              "name": "head",
+              "index": 0
+            },
+            {
+              "name": "guard",
+              "index": 2
+            }
+          ],
+          "modifier_maps": [
+            "tconstruct:sword"
+          ]
+        }
+      },
+      {
+        "predicate": {
+          "tconstruct:broken": 1
+        },
+        "model": {
+          "type": "tconstruct:tool",
+          "base": "tconstruct:item/tool/sword/broken",
+          "textures": {
+            "head": "tconstruct:item/tool/sword/blade_broken",
+            "handle": "tconstruct:item/tool/sword/handle",
+            "guard": "tconstruct:item/tool/sword/guard"
+          },
+          "parts": [
+            {
+              "name": "handle",
+              "index": 1
+            },
+            {
+              "name": "head",
+              "index": 0
+            },
+            {
+              "name": "guard",
+              "index": 2
+            }
+          ],
+          "modifier_maps": [
+            "tconstruct:sword_broken",
+            "tconstruct:sword"
+          ]
+        }
+      }
+    ],
+    "fallback": {
+      "type": "tconstruct:tool",
+      "base": "tconstruct:item/sword",
+      "textures": {
+        "head": "tconstruct:item/tool/sword/blade",
+        "handle": "tconstruct:item/tool/sword/handle",
+        "guard": "tconstruct:item/tool/sword/guard"
+      },
+      "parts": [
+        {
+          "name": "handle",
+          "index": 1
+        },
+        {
+          "name": "head",
+          "index": 0
+        },
+        {
+          "name": "guard",
+          "index": 2
+        }
+      ],
+      "modifier_maps": [
+        "tconstruct:sword"
+      ]
+    }
+  }
+}

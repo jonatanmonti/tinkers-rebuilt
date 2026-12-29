@@ -1,0 +1,15 @@
+{
+ "type": "tconstruct:modifier",
+ "allow_crystal": true,
+ "inputs": [
+  "minecraft:leather",
+  "#c:ingots/iron",
+  "minecraft:leather"
+ ],
+ "level": 1,
+ "result": "tconstruct:tool_belt",
+ "slots": {
+  "abilities": 1
+ },
+ "tools": "#tconstruct:modifiable/armor/leggings"
+}

@@ -1,0 +1,11 @@
+{
+ "type": "tconstruct:modifier",
+ "allow_crystal": true,
+ "inputs": [
+  "minecraft:enchanted_golden_apple",
+  "#c:storage_blocks/diamond"
+ ],
+ "level": 1,
+ "result": "tconstruct:exalted",
+ "tools": "#tconstruct:modifiable/bonus_slots"
+}

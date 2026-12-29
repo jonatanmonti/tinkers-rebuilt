@@ -1,0 +1,14 @@
+{
+ "type": "tconstruct:modifier",
+ "allow_crystal": true,
+ "inputs": [
+  "minecraft:netherite_upgrade_smithing_template",
+  "#c:ingots/netherite"
+ ],
+ "level": 1,
+ "result": "tconstruct:netherite",
+ "slots": {
+  "upgrades": 1
+ },
+ "tools": "#tconstruct:modifiable/durability"
+}

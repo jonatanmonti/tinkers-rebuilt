@@ -1,0 +1,11 @@
+{
+ "type": "tconstruct:modifier",
+ "allow_crystal": true,
+ "inputs": [
+  "#c:gems/diamond",
+  "#c:storage_blocks/gold"
+ ],
+ "level": 1,
+ "result": "tconstruct:opulent",
+ "tools": "#tconstruct:modifiable/bonus_slots"
+}

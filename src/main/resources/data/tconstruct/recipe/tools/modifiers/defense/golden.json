@@ -1,0 +1,27 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "mantle:conditions",
+   "values": [
+    {
+     "type": "mantle:tag_filled",
+     "tag": "tconstruct:modifiable/armor/golden"
+    }
+   ]
+  }
+ ],
+ "type": "tconstruct:modifier",
+ "allow_crystal": true,
+ "check_trait_level": true,
+ "inputs": [
+  "#c:ingots/gold",
+  "#c:ingots/gold",
+  "#c:ingots/gold"
+ ],
+ "level": 1,
+ "result": "tconstruct:golden",
+ "slots": {
+  "defense": 1
+ },
+ "tools": "#tconstruct:modifiable/armor/golden"
+}

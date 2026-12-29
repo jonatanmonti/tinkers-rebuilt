@@ -1,0 +1,21 @@
+{
+ "type": "tconstruct:modifier",
+ "allow_crystal": false,
+ "inputs": [
+  "#c:ingots/gold",
+  "minecraft:golden_carrot",
+  "#c:ingots/gold",
+  "#c:ender_pearls",
+  "#c:ender_pearls"
+ ],
+ "level": 2,
+ "result": "tconstruct:luck",
+ "tools": {
+  "fabric:type": "fabric:any",
+  "ingredients": [
+   "#tconstruct:modifiable/melee/weapon",
+   "#tconstruct:modifiable/harvest",
+   "#tconstruct:modifiable/ranged/launcher"
+  ]
+ }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "mantle:item/base/default",
+  "textures": {
+    "particle": "tconstruct:item/materials/queens_slime_nugget"
+  }
+}

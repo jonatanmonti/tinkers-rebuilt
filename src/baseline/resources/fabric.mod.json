@@ -1,0 +1,1 @@
+{"schemaVersion":1,"id":"baseline-test","version":"1","entrypoints":{"fabric-client-gametest":["baseline.Baseline"]}}

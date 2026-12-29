@@ -1,0 +1,14 @@
+{
+ "type": "tconstruct:modifier",
+ "allow_crystal": true,
+ "inputs": [
+  "#c:ingots/amethyst_bronze",
+  "minecraft:flint"
+ ],
+ "level": 1,
+ "result": "tconstruct:fireprimer",
+ "slots": {
+  "upgrades": 1
+ },
+ "tools": "tconstruct:flint_and_brick"
+}

@@ -1,0 +1,15 @@
+{
+ "type": "tconstruct:table_duplication",
+ "cast": {
+  "fabric:type": "fabric:any",
+  "ingredients": [
+   "minecraft:netherite_upgrade_smithing_template",
+   "#tconstruct:trim_templates"
+  ]
+ },
+ "cooling_time": 186,
+ "fluid": {
+  "amount": 500,
+  "tag": "tconstruct:molten_diamond"
+ }
+}

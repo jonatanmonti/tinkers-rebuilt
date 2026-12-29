@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "tconstruct:material",
+    "base": "tconstruct:item/pick_head",
+    "texture": "tconstruct:item/tool/pickaxe/head",
+    "offset_x": -2,
+    "offset_y": 1
+  }
+}

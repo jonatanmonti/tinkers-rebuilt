@@ -1,0 +1,18 @@
+{
+ "type": "tconstruct:modifier",
+ "allow_crystal": true,
+ "check_trait_level": true,
+ "inputs": [
+  "minecraft:sticky_piston",
+  "#c:ingots/hepatizon",
+  "minecraft:sticky_piston",
+  "#c:ender_pearls",
+  "#c:ender_pearls"
+ ],
+ "level": 1,
+ "result": "tconstruct:exchanging",
+ "slots": {
+  "abilities": 1
+ },
+ "tools": "#tconstruct:modifiable/harvest"
+}

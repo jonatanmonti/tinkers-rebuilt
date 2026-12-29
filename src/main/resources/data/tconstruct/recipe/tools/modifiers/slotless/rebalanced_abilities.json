@@ -1,0 +1,16 @@
+{
+ "type": "tconstruct:swappable_modifier",
+ "allow_crystal": false,
+ "inputs": [
+  "#c:nuggets/queens_slime",
+  "minecraft:end_crystal",
+  "#c:nuggets/queens_slime",
+  "tconstruct:ichor_slime_crystal_block",
+  "tconstruct:ichor_slime_crystal_block"
+ ],
+ "result": {
+  "name": "tconstruct:rebalanced",
+  "value": "abilities"
+ },
+ "tools": "#tconstruct:modifiable/bonus_slots"
+}

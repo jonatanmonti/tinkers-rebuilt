@@ -1,0 +1,6 @@
+{
+  "parent": "mantle:item/base/default",
+  "textures": {
+    "particle": "tconstruct:item/tool/armor/plate/boots/plating_broken"
+  }
+}

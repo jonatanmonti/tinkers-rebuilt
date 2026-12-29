@@ -1,0 +1,25 @@
+{
+ "type": "tconstruct:modifier",
+ "allow_crystal": true,
+ "inputs": [
+  "#c:dusts/redstone",
+  {
+   "fabric:type": "tconstruct:no_container",
+   "match": "#tconstruct:tanks"
+  },
+  "#c:dusts/redstone",
+  "#c:ingots/copper",
+  "#c:ingots/copper"
+ ],
+ "result": "tconstruct:wetting",
+ "slots": {
+  "abilities": 1
+ },
+ "tools": {
+  "fabric:type": "fabric:any",
+  "ingredients": [
+   "#tconstruct:modifiable/armor/leggings",
+   "#tconstruct:modifiable/shields"
+  ]
+ }
+}

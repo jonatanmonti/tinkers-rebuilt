@@ -1,0 +1,19 @@
+{
+ "type": "tconstruct:modifier",
+ "allow_crystal": true,
+ "inputs": [
+  "#minecraft:fishes",
+  "#c:glass_blocks/colorless",
+  "#minecraft:fishes",
+  "minecraft:kelp",
+  "minecraft:kelp"
+ ],
+ "level": {
+  "max": 3
+ },
+ "result": "tconstruct:respiration",
+ "slots": {
+  "upgrades": 1
+ },
+ "tools": "#tconstruct:modifiable/armor/helmets"
+}

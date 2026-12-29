@@ -1,0 +1,15 @@
+{
+ "type": "tconstruct:swappable_modifier",
+ "allow_crystal": false,
+ "inputs": [
+  "minecraft:stick",
+  "tconstruct:pattern",
+  "minecraft:stick"
+ ],
+ "result": {
+  "name": "tconstruct:embellishment",
+  "value": "tconstruct:wood"
+ },
+ "tools": "#tconstruct:modifiable/embellishment/wood",
+ "variant_formatter": "tconstruct:material"
+}

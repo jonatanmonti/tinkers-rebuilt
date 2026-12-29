@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "tconstruct:material",
+    "base": "tconstruct:item/arrow_head",
+    "texture": "tconstruct:item/tool/ammo/arrow_head",
+    "offset_x": -4,
+    "offset_y": 3
+  }
+}

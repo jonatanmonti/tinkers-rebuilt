@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "tconstruct:material",
+    "base": "tconstruct:item/bow_limb",
+    "texture": "tconstruct:item/tool/longbow/limb_bottom",
+    "offset_x": 5,
+    "offset_y": -2
+  }
+}

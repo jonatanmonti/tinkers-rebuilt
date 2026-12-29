@@ -1,0 +1,26 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "mantle:conditions",
+   "values": [
+    {
+     "type": "mantle:tag_filled",
+     "tag": "tconstruct:modifiable/embellishment/slime"
+    }
+   ]
+  }
+ ],
+ "type": "tconstruct:swappable_modifier",
+ "allow_crystal": false,
+ "inputs": [
+  "tconstruct:earth_congealed_slime",
+  "minecraft:slime_ball",
+  "tconstruct:earth_congealed_slime"
+ ],
+ "result": {
+  "name": "tconstruct:embellishment",
+  "value": "tconstruct:earthslime"
+ },
+ "tools": "#tconstruct:modifiable/embellishment/slime",
+ "variant_formatter": "tconstruct:material"
+}

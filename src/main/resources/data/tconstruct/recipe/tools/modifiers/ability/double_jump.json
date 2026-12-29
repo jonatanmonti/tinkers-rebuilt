@@ -1,0 +1,19 @@
+{
+ "type": "tconstruct:modifier",
+ "allow_crystal": true,
+ "inputs": [
+  "minecraft:piston",
+  "tconstruct:sky_slime",
+  "minecraft:piston",
+  "minecraft:phantom_membrane",
+  "minecraft:phantom_membrane"
+ ],
+ "level": {
+  "max": 2
+ },
+ "result": "tconstruct:double_jump",
+ "slots": {
+  "abilities": 1
+ },
+ "tools": "#tconstruct:modifiable/armor/boots"
+}

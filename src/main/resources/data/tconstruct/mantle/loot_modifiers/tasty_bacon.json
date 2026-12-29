@@ -1,0 +1,45 @@
+{
+ "condition": {
+  "type": "minecraft:all_of",
+  "terms": [
+   {
+    "type": "tconstruct:has_context_set",
+    "set": "minecraft:entity"
+   },
+   {
+    "type": "minecraft:entity_properties",
+    "entity": "this",
+    "predicate": {
+     "minecraft:entity_type": "#tconstruct:bacon_producer"
+    }
+   },
+   {
+    "type": "tconstruct:has_modifier",
+    "modifier": "tconstruct:tasty"
+   }
+  ]
+ },
+ "entry": {
+  "type": "minecraft:item",
+  "name": "tconstruct:bacon",
+  "modifier": [
+   {
+    "count": {
+     "type": "minecraft:uniform",
+     "max": 1,
+     "min": -2
+    },
+    "type": "minecraft:set_count"
+   },
+   {
+    "count": {
+     "type": "minecraft:uniform",
+     "max": 1,
+     "min": 0
+    },
+    "type": "minecraft:enchanted_count_increase",
+    "enchantment": "minecraft:looting"
+   }
+  ]
+ }
+}

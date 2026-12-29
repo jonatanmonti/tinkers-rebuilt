@@ -1,0 +1,16 @@
+{
+ "type": "tconstruct:modifier",
+ "allow_crystal": true,
+ "check_trait_level": true,
+ "inputs": [
+  "minecraft:sugar",
+  "minecraft:spyglass",
+  "minecraft:sugar"
+ ],
+ "level": 1,
+ "result": "tconstruct:scope",
+ "slots": {
+  "upgrades": 1
+ },
+ "tools": "#tconstruct:modifiable/interactable/charge"
+}

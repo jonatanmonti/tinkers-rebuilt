@@ -1,0 +1,96 @@
+{
+  "model": {
+    "type": "mantle:overrides",
+    "cases": [
+      {
+        "predicate": {
+          "tconstruct:charging": 2
+        },
+        "model": {
+          "type": "tconstruct:tool",
+          "base": "tconstruct:item/tool/hand_axe/blocking",
+          "textures": {
+            "head": "tconstruct:item/tool/hand_axe/head",
+            "handle": "tconstruct:item/tool/pickaxe/handle",
+            "binding": "tconstruct:item/tool/hand_axe/binding"
+          },
+          "parts": [
+            {
+              "name": "handle",
+              "index": 1
+            },
+            {
+              "name": "head",
+              "index": 0
+            },
+            {
+              "name": "binding",
+              "index": 2
+            }
+          ],
+          "modifier_maps": [
+            "tconstruct:hand_axe"
+          ]
+        }
+      },
+      {
+        "predicate": {
+          "tconstruct:broken": 1
+        },
+        "model": {
+          "type": "tconstruct:tool",
+          "base": "tconstruct:item/tool/hand_axe/broken",
+          "textures": {
+            "head": "tconstruct:item/tool/hand_axe/head_broken",
+            "handle": "tconstruct:item/tool/pickaxe/handle",
+            "binding": "tconstruct:item/tool/hand_axe/binding"
+          },
+          "parts": [
+            {
+              "name": "handle",
+              "index": 1
+            },
+            {
+              "name": "head",
+              "index": 0
+            },
+            {
+              "name": "binding",
+              "index": 2
+            }
+          ],
+          "modifier_maps": [
+            "tconstruct:hand_axe_broken",
+            "tconstruct:hand_axe"
+          ]
+        }
+      }
+    ],
+    "fallback": {
+      "type": "tconstruct:tool",
+      "base": "tconstruct:item/hand_axe",
+      "textures": {
+        "head": "tconstruct:item/tool/hand_axe/head",
+        "handle": "tconstruct:item/tool/pickaxe/handle",
+        "binding": "tconstruct:item/tool/hand_axe/binding"
+      },
+      "parts": [
+        {
+          "name": "handle",
+          "index": 1
+        },
+        {
+          "name": "head",
+          "index": 0
+        },
+        {
+          "name": "binding",
+          "index": 2
+        }
+      ],
+      "modifier_maps": [
+        "tconstruct:hand_axe"
+      ]
+    }
+  }
+}

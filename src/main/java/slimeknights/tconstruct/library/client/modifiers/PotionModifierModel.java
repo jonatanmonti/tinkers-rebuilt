@@ -1,0 +1,70 @@
+package slimeknights.tconstruct.library.client.modifiers;
+
+import net.minecraft.world.item.alchemy.PotionContents;
+import slimeknights.mantle.client.model.util.SpriteLayer;
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
+import lombok.experimental.Accessors;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.Tag;
+import net.minecraft.resources.Identifier;
+import slimeknights.mantle.data.loadable.record.RecordLoadable;
+import slimeknights.tconstruct.library.client.modifiers.model.SimpleModifierModel;
+import slimeknights.tconstruct.library.modifiers.ModifierEntry;
+import slimeknights.tconstruct.library.modifiers.ModifierId;
+import slimeknights.tconstruct.library.tools.nbt.IModDataView;
+import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
+
+import javax.annotation.Nullable;
+import java.util.Collection;
+import java.util.function.Consumer;
+import java.util.function.Function;
+
+/**
+ * Modifier model that renders the textured tinted based on the active potion color.
+ * TODO 1.21: move to {@link slimeknights.tconstruct.library.modifiers.modules}
+ */
+@Getter
+@Accessors(fluent = true)
+@RequiredArgsConstructor
+public class PotionModifierModel implements SimpleModifierModel {
+  public static final RecordLoadable<PotionModifierModel> LOADER = SimpleModifierModel.loader(PotionModifierModel::new);
+
+  /** Textures to show */
+  @Nullable
+  private final Identifier small;
+  @Nullable
+  private final Identifier large;
+
+  @Override
+  public RecordLoadable<? extends PotionModifierModel> getLoader() {
+    return LOADER;
+  }
+
+  @Nullable
+  @Override
+  public Object getCacheKey(IToolStackView tool, ModifierEntry entry) {
+    ModifierId modifier = entry.getId();
+    return new CacheKey(modifier, tool.getPersistentData().getString(modifier));
+  }
+
+  @SuppressWarnings("deprecation")
+  @Override
+  public void addQuads(IToolStackView tool, ModifierEntry modifier, Function<Identifier,TextureAtlasSprite> spriteGetter, boolean isLarge, int startTintIndex, Consumer<SpriteLayer> quadConsumer) {
+    Identifier texture = isLarge ? large : small;
+    if (texture != null) {
+      Identifier key = modifier.getId();
+      IModDataView toolData = tool.getPersistentData();
+      if (toolData.contains(key, Tag.TAG_STRING)) {
+        Identifier id = Identifier.tryParse(toolData.getString(key));
+        if (id != null) {
+          BuiltInRegistries.POTION.get(id).ifPresent(potion -> quadConsumer.accept(new SpriteLayer(0xFF000000 | new PotionContents(potion).getColor(), -1, spriteGetter.apply(texture), 0)));
+        }
+      }
+    }
+  }
+
+  /** Data class to cache a colored texture */
+  private record CacheKey(ModifierId modifier, String potion) {}
+}

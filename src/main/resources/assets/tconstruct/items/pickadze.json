@@ -1,0 +1,96 @@
+{
+  "model": {
+    "type": "mantle:overrides",
+    "cases": [
+      {
+        "predicate": {
+          "tconstruct:charging": 2
+        },
+        "model": {
+          "type": "tconstruct:tool",
+          "base": "tconstruct:item/tool/pickadze/blocking",
+          "textures": {
+            "adze": "tconstruct:item/tool/pickadze/adze",
+            "pick": "tconstruct:item/tool/pickadze/pick",
+            "handle": "tconstruct:item/tool/pickaxe/handle"
+          },
+          "parts": [
+            {
+              "name": "handle",
+              "index": 1
+            },
+            {
+              "name": "pick",
+              "index": 0
+            },
+            {
+              "name": "adze",
+              "index": 2
+            }
+          ],
+          "modifier_maps": [
+            "tconstruct:pickadze"
+          ]
+        }
+      },
+      {
+        "predicate": {
+          "tconstruct:broken": 1
+        },
+        "model": {
+          "type": "tconstruct:tool",
+          "base": "tconstruct:item/tool/pickadze/broken",
+          "textures": {
+            "adze": "tconstruct:item/tool/pickadze/adze",
+            "pick": "tconstruct:item/tool/pickadze/pick_broken",
+            "handle": "tconstruct:item/tool/pickaxe/handle"
+          },
+          "parts": [
+            {
+              "name": "handle",
+              "index": 1
+            },
+            {
+              "name": "pick",
+              "index": 0
+            },
+            {
+              "name": "adze",
+              "index": 2
+            }
+          ],
+          "modifier_maps": [
+            "tconstruct:pickadze_broken",
+            "tconstruct:pickadze"
+          ]
+        }
+      }
+    ],
+    "fallback": {
+      "type": "tconstruct:tool",
+      "base": "tconstruct:item/pickadze",
+      "textures": {
+        "adze": "tconstruct:item/tool/pickadze/adze",
+        "pick": "tconstruct:item/tool/pickadze/pick",
+        "handle": "tconstruct:item/tool/pickaxe/handle"
+      },
+      "parts": [
+        {
+          "name": "handle",
+          "index": 1
+        },
+        {
+          "name": "pick",
+          "index": 0
+        },
+        {
+          "name": "adze",
+          "index": 2
+        }
+      ],
+      "modifier_maps": [
+        "tconstruct:pickadze"
+      ]
+    }
+  }
+}

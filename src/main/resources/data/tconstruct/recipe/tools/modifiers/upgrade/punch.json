@@ -1,0 +1,16 @@
+{
+ "type": "tconstruct:modifier",
+ "allow_crystal": true,
+ "inputs": [
+  "minecraft:piston",
+  "tconstruct:sky_slime"
+ ],
+ "level": {
+  "max": 3
+ },
+ "result": "tconstruct:punch",
+ "slots": {
+  "upgrades": 1
+ },
+ "tools": "#tconstruct:modifiable/ranged/launcher"
+}

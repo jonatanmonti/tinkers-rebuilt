@@ -1,0 +1,6 @@
+{
+  "parent": "tconstruct:item/tool/war_pick/display",
+  "textures": {
+    "particle": "tconstruct:item/tool/war_pick/limb"
+  }
+}

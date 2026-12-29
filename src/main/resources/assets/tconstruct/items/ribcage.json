@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "tconstruct:material",
+    "base": "tconstruct:item/ribcage",
+    "texture": "tconstruct:item/tool/armor/slime/chestplate/ribcage",
+    "offset_x": 0,
+    "offset_y": 0
+  }
+}

@@ -1,0 +1,19 @@
+{
+ "type": "tconstruct:swappable_modifier",
+ "allow_crystal": false,
+ "inputs": [
+  "tconstruct:sky_slime_crystal_cluster",
+  "minecraft:blaze_rod",
+  "tconstruct:sky_slime_crystal_cluster",
+  "#c:ingots/manyullyn",
+  "#c:ingots/manyullyn"
+ ],
+ "result": {
+  "name": "tconstruct:crystalshot",
+  "value": "skyslime"
+ },
+ "slots": {
+  "abilities": 1
+ },
+ "tools": "#tconstruct:modifiable/ranged/bows"
+}

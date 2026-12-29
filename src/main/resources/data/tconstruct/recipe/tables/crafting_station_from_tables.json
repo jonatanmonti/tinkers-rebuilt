@@ -1,0 +1,22 @@
+{
+ "type": "mantle:crafting_shaped_retextured",
+ "category": "misc",
+ "key": {
+  "p": "tconstruct:pattern",
+  "w": {
+   "fabric:type": "fabric:difference",
+   "base": "#tconstruct:tables",
+   "subtracted": "tconstruct:crafting_station"
+  }
+ },
+ "match_all": false,
+ "pattern": [
+  "p",
+  "w"
+ ],
+ "result": {
+  "id": "tconstruct:crafting_station"
+ },
+ "show_notification": true,
+ "texture": "w"
+}

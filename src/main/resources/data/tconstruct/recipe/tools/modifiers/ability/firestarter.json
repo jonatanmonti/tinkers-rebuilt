@@ -1,0 +1,21 @@
+{
+ "type": "tconstruct:modifier",
+ "allow_crystal": true,
+ "check_trait_level": true,
+ "inputs": [
+  "#c:ingots/steel",
+  "minecraft:flint"
+ ],
+ "level": 1,
+ "result": "tconstruct:firestarter",
+ "slots": {
+  "abilities": 1
+ },
+ "tools": {
+  "fabric:type": "fabric:all",
+  "ingredients": [
+   "#tconstruct:modifiable/durability",
+   "#tconstruct:modifiable/interactable"
+  ]
+ }
+}

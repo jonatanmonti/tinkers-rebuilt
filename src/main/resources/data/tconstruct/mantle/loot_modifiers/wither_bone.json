@@ -1,0 +1,12 @@
+{
+ "loot_table": "minecraft:entities/wither_skeleton",
+ "condition": {
+  "type": "tconstruct:config",
+  "prop": "wither_bone_drop"
+ },
+ "original": "minecraft:bone",
+ "replacement": {
+  "type": "minecraft:item",
+  "name": "tconstruct:necrotic_bone"
+ }
+}

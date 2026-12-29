@@ -1,0 +1,10 @@
+{
+ "type": "tconstruct:modifier",
+ "allow_crystal": true,
+ "inputs": [
+  "minecraft:nether_star"
+ ],
+ "level": 1,
+ "result": "tconstruct:stellar",
+ "tools": "#tconstruct:modifiable/bonus_slots"
+}

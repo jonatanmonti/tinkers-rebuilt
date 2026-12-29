@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "tconstruct:material",
+    "base": "tconstruct:item/bow_grip",
+    "texture": "tconstruct:item/tool/crossbow/body",
+    "offset_x": -2,
+    "offset_y": -2
+  }
+}

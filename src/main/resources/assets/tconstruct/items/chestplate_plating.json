@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "tconstruct:material",
+    "base": "tconstruct:item/chestplate_plating",
+    "texture": "tconstruct:item/tool/armor/plate/chestplate/plating",
+    "offset_x": 0,
+    "offset_y": 0
+  }
+}

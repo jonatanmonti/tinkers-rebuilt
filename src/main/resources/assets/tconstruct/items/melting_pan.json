@@ -1,0 +1,144 @@
+{
+  "model": {
+    "type": "mantle:overrides",
+    "cases": [
+      {
+        "predicate": {
+          "tconstruct:charge": 1.0
+        },
+        "model": {
+          "type": "tconstruct:tool",
+          "base": "tconstruct:item/tool/melting_pan/charged",
+          "textures": {
+            "head": "tconstruct:item/tool/melting_pan/head",
+            "handle": "tconstruct:item/tool/melting_pan/handle",
+            "overlay": "tconstruct:item/tool/melting_pan/overlay_charged"
+          },
+          "parts": [
+            {
+              "name": "handle",
+              "index": 1
+            },
+            {
+              "name": "head",
+              "index": 0
+            },
+            {
+              "name": "overlay"
+            }
+          ],
+          "modifier_maps": [
+            "tconstruct:melting_pan/charged",
+            "tconstruct:melting_pan"
+          ]
+        }
+      },
+      {
+        "predicate": {
+          "tconstruct:charging": 2
+        },
+        "model": {
+          "type": "tconstruct:tool",
+          "base": "tconstruct:item/tool/melting_pan/blocking",
+          "textures": {
+            "head": "tconstruct:item/tool/melting_pan/head",
+            "handle": "tconstruct:item/tool/melting_pan/handle"
+          },
+          "parts": [
+            {
+              "name": "handle",
+              "index": 1
+            },
+            {
+              "name": "head",
+              "index": 0
+            }
+          ],
+          "modifier_maps": [
+            "tconstruct:melting_pan"
+          ]
+        }
+      },
+      {
+        "predicate": {
+          "tconstruct:charging": 2,
+          "tconstruct:charge": 1.0
+        },
+        "model": {
+          "type": "tconstruct:tool",
+          "base": "tconstruct:item/tool/melting_pan/blocking_charged",
+          "textures": {
+            "head": "tconstruct:item/tool/melting_pan/head",
+            "handle": "tconstruct:item/tool/melting_pan/handle",
+            "overlay": "tconstruct:item/tool/melting_pan/overlay_charged"
+          },
+          "parts": [
+            {
+              "name": "handle",
+              "index": 1
+            },
+            {
+              "name": "head",
+              "index": 0
+            },
+            {
+              "name": "overlay"
+            }
+          ],
+          "modifier_maps": [
+            "tconstruct:melting_pan/charged",
+            "tconstruct:melting_pan"
+          ]
+        }
+      },
+      {
+        "predicate": {
+          "tconstruct:broken": 1
+        },
+        "model": {
+          "type": "tconstruct:tool",
+          "base": "tconstruct:item/tool/melting_pan/broken",
+          "textures": {
+            "head": "tconstruct:item/tool/melting_pan/head_broken",
+            "handle": "tconstruct:item/tool/melting_pan/handle"
+          },
+          "parts": [
+            {
+              "name": "handle",
+              "index": 1
+            },
+            {
+              "name": "head",
+              "index": 0
+            }
+          ],
+          "modifier_maps": [
+            "tconstruct:melting_pan/broken",
+            "tconstruct:melting_pan"
+          ]
+        }
+      }
+    ],
+    "fallback": {
+      "type": "tconstruct:tool",
+      "base": "tconstruct:item/melting_pan",
+      "textures": {
+        "head": "tconstruct:item/tool/melting_pan/head",
+        "handle": "tconstruct:item/tool/melting_pan/handle"
+      },
+      "parts": [
+        {
+          "name": "handle",
+          "index": 1
+        },
+        {
+          "name": "head",
+          "index": 0
+        }
+      ],
+      "modifier_maps": [
+        "tconstruct:melting_pan"
+      ]
+    }
+  }
+}

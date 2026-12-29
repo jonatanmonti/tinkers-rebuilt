@@ -1,0 +1,47 @@
+{
+  "model": {
+    "type": "mantle:overrides",
+    "cases": [
+      {
+        "predicate": {
+          "tconstruct:broken": 1
+        },
+        "model": {
+          "type": "tconstruct:tool",
+          "base": "tconstruct:item/armor/slime/helmet_broken",
+          "textures": {
+            "slime": "tconstruct:item/tool/armor/slime/helmet/slime_broken"
+          },
+          "parts": [
+            {
+              "name": "slime",
+              "index": 1
+            }
+          ],
+          "modifier_maps": [
+            "tconstruct:slime/helmet_broken",
+            "tconstruct:slime/helmet",
+            "tconstruct:armor/helmet"
+          ]
+        }
+      }
+    ],
+    "fallback": {
+      "type": "tconstruct:tool",
+      "base": "tconstruct:item/slime_helmet",
+      "textures": {
+        "slime": "tconstruct:item/tool/armor/slime/helmet/slime"
+      },
+      "parts": [
+        {
+          "name": "slime",
+          "index": 1
+        }
+      ],
+      "modifier_maps": [
+        "tconstruct:slime/helmet",
+        "tconstruct:armor/helmet"
+      ]
+    }
+  }
+}

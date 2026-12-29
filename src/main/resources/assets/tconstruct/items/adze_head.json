@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "tconstruct:material",
+    "base": "tconstruct:item/adze_head",
+    "texture": "tconstruct:item/tool/pickadze/adze",
+    "offset_x": -5,
+    "offset_y": 1
+  }
+}

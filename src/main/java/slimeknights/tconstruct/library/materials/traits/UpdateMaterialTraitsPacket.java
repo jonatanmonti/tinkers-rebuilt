@@ -1,0 +1,42 @@
+package slimeknights.tconstruct.library.materials.traits;
+
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import slimeknights.mantle.platform.network.IPayloadContext;
+import slimeknights.mantle.platform.legacy.IThreadsafePacket;
+import slimeknights.tconstruct.library.materials.MaterialRegistry;
+import slimeknights.tconstruct.library.materials.definition.MaterialId;
+
+import java.util.HashMap;
+import java.util.Map;
+
+@Getter
+@AllArgsConstructor
+public class UpdateMaterialTraitsPacket implements IThreadsafePacket {
+  protected final Map<MaterialId,MaterialTraits> materialToTraits;
+
+  public UpdateMaterialTraitsPacket(RegistryFriendlyByteBuf buffer) {
+    int materialCount = buffer.readInt();
+    materialToTraits = new HashMap<>(materialCount);
+    for (int i = 0; i < materialCount; i++) {
+      MaterialId id = new MaterialId(buffer.readIdentifier());
+      MaterialTraits traits = MaterialTraits.read(buffer);
+      materialToTraits.put(id, traits);
+    }
+  }
+
+  @Override
+  public void encode(RegistryFriendlyByteBuf buffer) {
+    buffer.writeInt(materialToTraits.size());
+    materialToTraits.forEach((materialId, traits) -> {
+      buffer.writeIdentifier(materialId);
+      traits.write(buffer);
+    });
+  }
+
+  @Override
+  public void handleThreadsafe(IPayloadContext context) {
+    MaterialRegistry.updateMaterialTraitsFromServer(this);
+  }
+}

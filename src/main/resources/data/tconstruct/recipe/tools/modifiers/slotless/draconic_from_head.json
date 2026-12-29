@@ -1,0 +1,14 @@
+{
+ "type": "tconstruct:modifier",
+ "allow_crystal": true,
+ "inputs": [
+  "minecraft:dragon_head"
+ ],
+ "level": 1,
+ "result": "tconstruct:draconic",
+ "tools": {
+  "fabric:type": "fabric:difference",
+  "base": "#tconstruct:modifiable/bonus_slots",
+  "subtracted": "#tconstruct:modifiable/skulls"
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "type": "tconstruct:modifier",
+ "allow_crystal": true,
+ "inputs": [
+  "minecraft:snow_block",
+  "minecraft:carved_pumpkin",
+  "minecraft:snow_block",
+  "minecraft:snow_block",
+  "minecraft:snow_block"
+ ],
+ "level": 1,
+ "result": "tconstruct:snowdrift",
+ "slots": {
+  "abilities": 1
+ },
+ "tools": "#tconstruct:modifiable/armor/boots"
+}

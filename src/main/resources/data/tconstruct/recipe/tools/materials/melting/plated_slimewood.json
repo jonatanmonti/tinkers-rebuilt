@@ -1,0 +1,29 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "mantle:conditions",
+   "values": [
+    {
+     "type": "forge:or",
+     "values": [
+      {
+       "type": "mantle:tag_filled",
+       "tag": "c:ingots/brass"
+      },
+      {
+       "type": "mantle:tag_filled",
+       "tag": "c:ingots/zinc"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "type": "tconstruct:material_melting",
+ "input": "tconstruct:plated_slimewood",
+ "result": {
+  "amount": 90,
+  "tag": "c:molten_brass"
+ },
+ "temperature": 605
+}

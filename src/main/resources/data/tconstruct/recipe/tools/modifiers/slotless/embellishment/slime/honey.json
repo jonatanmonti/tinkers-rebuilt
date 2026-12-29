@@ -1,0 +1,26 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "mantle:conditions",
+   "values": [
+    {
+     "type": "mantle:tag_filled",
+     "tag": "tconstruct:modifiable/embellishment/slime"
+    }
+   ]
+  }
+ ],
+ "type": "tconstruct:swappable_modifier",
+ "allow_crystal": false,
+ "inputs": [
+  "minecraft:honey_block",
+  "minecraft:honey_bottle",
+  "minecraft:honey_block"
+ ],
+ "result": {
+  "name": "tconstruct:embellishment",
+  "value": "tconstruct:honey"
+ },
+ "tools": "#tconstruct:modifiable/embellishment/slime",
+ "variant_formatter": "tconstruct:material"
+}

@@ -1,0 +1,25 @@
+{
+ "type": "tconstruct:modifier",
+ "allow_crystal": true,
+ "inputs": [
+  "minecraft:glass_bottle",
+  {
+   "fabric:type": "tconstruct:no_container",
+   "match": "#tconstruct:tanks"
+  },
+  "minecraft:glass_bottle",
+  "#c:ingots/copper",
+  "#c:ingots/copper"
+ ],
+ "result": "tconstruct:slurping",
+ "slots": {
+  "abilities": 1
+ },
+ "tools": {
+  "fabric:type": "fabric:any",
+  "ingredients": [
+   "#tconstruct:modifiable/armor/helmets",
+   "#tconstruct:modifiable/interactable/charge"
+  ]
+ }
+}

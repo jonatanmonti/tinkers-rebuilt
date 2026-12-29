@@ -1,0 +1,6 @@
+{
+  "parent": "tconstruct:item/tool/dagger/display",
+  "textures": {
+    "particle": "tconstruct:item/tool/dagger/blade"
+  }
+}

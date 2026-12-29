@@ -1,0 +1,15 @@
+{
+ "type": "tconstruct:swappable_modifier",
+ "allow_crystal": false,
+ "inputs": [
+  "tconstruct:skyroot_planks",
+  "tconstruct:pattern",
+  "tconstruct:skyroot_planks"
+ ],
+ "result": {
+  "name": "tconstruct:embellishment",
+  "value": "tconstruct:slimewood#skyroot"
+ },
+ "tools": "#tconstruct:modifiable/embellishment/wood",
+ "variant_formatter": "tconstruct:material"
+}

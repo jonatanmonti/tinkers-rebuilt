@@ -1,0 +1,96 @@
+{
+  "model": {
+    "type": "mantle:overrides",
+    "cases": [
+      {
+        "predicate": {
+          "tconstruct:charging": 2
+        },
+        "model": {
+          "type": "tconstruct:tool",
+          "base": "tconstruct:item/armor/plate/shield_blocking",
+          "textures": {
+            "plating": "tconstruct:item/tool/armor/plate/shield/plating",
+            "core": "tconstruct:item/tool/armor/plate/shield/core",
+            "large_plating": "tconstruct:item/tool/armor/plate/shield/plating_large",
+            "large_core": "tconstruct:item/tool/armor/plate/shield/core_large"
+          },
+          "parts": [
+            {
+              "name": "core",
+              "index": 0
+            },
+            {
+              "name": "plating",
+              "index": 1
+            }
+          ],
+          "modifier_maps": [
+            "tconstruct:plate/shield"
+          ],
+          "large": true,
+          "offset_x": -8,
+          "offset_y": 0
+        }
+      },
+      {
+        "predicate": {
+          "tconstruct:broken": 1
+        },
+        "model": {
+          "type": "tconstruct:tool",
+          "base": "tconstruct:item/armor/plate/shield_broken",
+          "textures": {
+            "plating": "tconstruct:item/tool/armor/plate/shield/plating_broken",
+            "core": "tconstruct:item/tool/armor/plate/shield/core_broken",
+            "large_plating": "tconstruct:item/tool/armor/plate/shield/plating_large_broken",
+            "large_core": "tconstruct:item/tool/armor/plate/shield/core_large_broken"
+          },
+          "parts": [
+            {
+              "name": "core",
+              "index": 0
+            },
+            {
+              "name": "plating",
+              "index": 1
+            }
+          ],
+          "modifier_maps": [
+            "tconstruct:plate/shield_broken",
+            "tconstruct:plate/shield"
+          ],
+          "large": true,
+          "offset_x": -8,
+          "offset_y": 0
+        }
+      }
+    ],
+    "fallback": {
+      "type": "tconstruct:tool",
+      "base": "tconstruct:item/plate_shield",
+      "textures": {
+        "plating": "tconstruct:item/tool/armor/plate/shield/plating",
+        "core": "tconstruct:item/tool/armor/plate/shield/core",
+        "large_plating": "tconstruct:item/tool/armor/plate/shield/plating_large",
+        "large_core": "tconstruct:item/tool/armor/plate/shield/core_large"
+      },
+      "parts": [
+        {
+          "name": "core",
+          "index": 0
+        },
+        {
+          "name": "plating",
+          "index": 1
+        }
+      ],
+      "modifier_maps": [
+        "tconstruct:plate/shield"
+      ],
+      "large": true,
+      "offset_x": -8,
+      "offset_y": 0
+    }
+  }
+}

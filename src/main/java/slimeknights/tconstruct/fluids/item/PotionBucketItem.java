@@ -1,0 +1,144 @@
+package slimeknights.tconstruct.fluids.item;
+
+import net.minecraft.world.item.alchemy.PotionContents;
+import net.minecraft.server.level.ServerLevel;
+import slimeknights.mantle.platform.legacy.FluidItemProvider;
+import slimeknights.mantle.platform.common.TooltipList;
+import java.util.function.Consumer;
+import net.minecraft.world.item.component.TooltipDisplay;
+import net.minecraft.world.item.Item.TooltipContext;
+import net.minecraft.advancements.triggers.CriteriaTriggers;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.stats.Stats;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.PotionItem;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.alchemy.Potion;
+import slimeknights.mantle.platform.legacy.PotionUtils;
+import net.minecraft.world.item.alchemy.Potions;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.gameevent.GameEvent;
+import net.minecraft.world.level.material.Fluid;
+import slimeknights.mantle.platform.legacy.ICapabilityProvider;
+import slimeknights.mantle.platform.fluids.FluidStack;
+import slimeknights.mantle.platform.fluids.FluidType;
+import slimeknights.mantle.platform.fluids.FluidBucketWrapper;
+import slimeknights.tconstruct.library.utils.Util;
+
+import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
+import java.util.List;
+import java.util.function.Supplier;
+
+/** Implements filling a bucket with an NBT fluid */
+public class PotionBucketItem extends PotionItem {
+  private final Supplier<? extends Fluid> supplier;
+  public PotionBucketItem(Supplier<? extends Fluid> supplier, Properties builder) {
+    super(builder);
+    this.supplier = supplier;
+  }
+
+  public Fluid getFluid() {
+    return supplier.get();
+  }
+
+  @Override
+  public String getDescriptionId(ItemStack stack) {
+    String bucketKey = getDescriptionId() + ".effect." + PotionUtils.getPotion(stack).value().name();
+    if (Util.canTranslate(bucketKey)) {
+      return bucketKey;
+    }
+    return super.getDescriptionId();
+  }
+
+  @Override
+  public Component getName(ItemStack stack) {
+    Potion potion = PotionUtils.getPotion(stack).value();
+    String bucketKey = getDescriptionId() + ".effect." + potion.name();
+    if (Util.canTranslate(bucketKey)) {
+      return Component.translatable(bucketKey);
+    }
+    // default to filling with the contents
+    return Component.translatable(getDescriptionId() + ".contents", Component.translatable("item.minecraft.potion.effect." + potion.name()));
+  }
+
+  @Override
+  public ItemStack getDefaultInstance() {
+    return PotionUtils.setPotion(new ItemStack(this), Potions.AWKWARD);
+  }
+
+  @Override
+  public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity living) {
+    Player player = living instanceof Player p ? p : null;
+    if (player instanceof ServerPlayer serverPlayer) {
+      CriteriaTriggers.CONSUME_ITEM.trigger(serverPlayer, stack);
+    }
+
+    // effects are 2x duration
+    if (level instanceof ServerLevel server) {
+      for (MobEffectInstance effect : PotionUtils.getMobEffects(stack)) {
+        if (effect.getEffect().value().isInstantaneous()) {
+          effect.getEffect().value().applyInstantaneousEffect(server, player, player, living, effect.getAmplifier(), 2.5D);
+        } else {
+          MobEffectInstance newEffect = new MobEffectInstance(effect);
+          newEffect.duration = newEffect.duration * 5 / 2;
+          living.addEffect(newEffect);
+        }
+      }
+    }
+
+    if (player != null) {
+      player.awardStat(Stats.ITEM_USED.get(this));
+      if (!player.getAbilities().instabuild) {
+        stack.shrink(1);
+      }
+    }
+
+    if (player == null || !player.getAbilities().instabuild) {
+      if (stack.isEmpty()) {
+        return new ItemStack(Items.BUCKET);
+      }
+      if (player != null) {
+        player.getInventory().add(new ItemStack(Items.BUCKET));
+      }
+    }
+    living.gameEvent(GameEvent.DRINK);
+    return stack;
+  }
+
+  @Override
+  public void appendHoverText(ItemStack pStack, TooltipContext pLevel, TooltipDisplay display, Consumer<Component> builder, TooltipFlag pFlag) {
+    TooltipList pTooltip = new TooltipList(builder);
+    PotionContents.addPotionTooltip(PotionUtils.getMobEffects(pStack), pTooltip::add, 2.5f, pLevel.tickRate());
+    pTooltip.close();
+  }
+
+  @Override
+  public int getUseDuration(ItemStack pStack, LivingEntity living) {
+    return 96; // 3x duration of potion bottles
+  }
+
+  @Override
+  public ICapabilityProvider initCapabilities(ItemStack stack, @Nullable CompoundTag nbt) {
+    return new FluidItemProvider(new PotionBucketWrapper(stack));
+  }
+
+  public static class PotionBucketWrapper extends FluidBucketWrapper {
+    public PotionBucketWrapper(ItemStack container) {
+      super(container);
+    }
+
+    @Nonnull
+    @Override
+    public FluidStack getFluid() {
+      return new FluidStack(((PotionBucketItem)container.getItem()).getFluid(),
+                            FluidType.BUCKET_VOLUME, container.getTag());
+    }
+  }
+}

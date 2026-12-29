@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "tconstruct:material",
+    "base": "tconstruct:item/bowstring",
+    "texture": "tconstruct:item/tool/parts/bowstring",
+    "offset_x": 0,
+    "offset_y": 0
+  }
+}

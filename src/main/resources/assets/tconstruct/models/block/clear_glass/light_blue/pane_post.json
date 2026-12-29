@@ -1,0 +1,7 @@
+{
+  "parent": "tconstruct:block/template/pane/post",
+  "textures": {
+    "edge": "tconstruct:block/clear_stained_glass_top_6699d8",
+    "pane": "tconstruct:block/clear_stained_glass_6699d8"
+  }
+}

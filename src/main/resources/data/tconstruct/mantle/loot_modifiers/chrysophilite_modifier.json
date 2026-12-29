@@ -1,0 +1,37 @@
+{
+ "condition": {
+  "type": "minecraft:all_of",
+  "terms": [
+   {
+    "type": "mantle:block_tag",
+    "tag": "tconstruct:chrysophilite_ores"
+   },
+   {
+    "type": "tconstruct:has_chrysophilite"
+   }
+  ]
+ },
+ "entry": {
+  "type": "minecraft:item",
+  "name": "minecraft:gold_nugget",
+  "modifier": [
+   {
+    "count": {
+     "type": "minecraft:uniform",
+     "max": 6,
+     "min": 2
+    },
+    "type": "minecraft:set_count"
+   },
+   {
+    "formula": "minecraft:ore_drops",
+    "type": "tconstruct:chrysophilite_bonus",
+    "include_base": false
+   },
+   {
+    "type": "minecraft:explosion_decay"
+   }
+  ]
+ },
+ "unless_contains": "#tconstruct:chrysophilite_ores"
+}

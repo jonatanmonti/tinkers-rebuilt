@@ -1,0 +1,96 @@
+{
+  "model": {
+    "type": "mantle:overrides",
+    "cases": [
+      {
+        "predicate": {
+          "tconstruct:charging": 2
+        },
+        "model": {
+          "type": "tconstruct:tool",
+          "base": "tconstruct:item/tool/kama/blocking",
+          "textures": {
+            "head": "tconstruct:item/tool/kama/head",
+            "handle": "tconstruct:item/tool/pickaxe/handle",
+            "binding": "tconstruct:item/tool/kama/binding"
+          },
+          "parts": [
+            {
+              "name": "handle",
+              "index": 1
+            },
+            {
+              "name": "head",
+              "index": 0
+            },
+            {
+              "name": "binding",
+              "index": 2
+            }
+          ],
+          "modifier_maps": [
+            "tconstruct:kama"
+          ]
+        }
+      },
+      {
+        "predicate": {
+          "tconstruct:broken": 1
+        },
+        "model": {
+          "type": "tconstruct:tool",
+          "base": "tconstruct:item/tool/kama/broken",
+          "textures": {
+            "head": "tconstruct:item/tool/kama/head_broken",
+            "handle": "tconstruct:item/tool/pickaxe/handle",
+            "binding": "tconstruct:item/tool/kama/binding"
+          },
+          "parts": [
+            {
+              "name": "handle",
+              "index": 1
+            },
+            {
+              "name": "head",
+              "index": 0
+            },
+            {
+              "name": "binding",
+              "index": 2
+            }
+          ],
+          "modifier_maps": [
+            "tconstruct:kama_broken",
+            "tconstruct:kama"
+          ]
+        }
+      }
+    ],
+    "fallback": {
+      "type": "tconstruct:tool",
+      "base": "tconstruct:item/kama",
+      "textures": {
+        "head": "tconstruct:item/tool/kama/head",
+        "handle": "tconstruct:item/tool/pickaxe/handle",
+        "binding": "tconstruct:item/tool/kama/binding"
+      },
+      "parts": [
+        {
+          "name": "handle",
+          "index": 1
+        },
+        {
+          "name": "head",
+          "index": 0
+        },
+        {
+          "name": "binding",
+          "index": 2
+        }
+      ],
+      "modifier_maps": [
+        "tconstruct:kama"
+      ]
+    }
+  }
+}

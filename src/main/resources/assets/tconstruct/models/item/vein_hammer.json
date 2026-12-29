@@ -1,0 +1,6 @@
+{
+  "parent": "tconstruct:item/tool/vein_hammer/display",
+  "textures": {
+    "particle": "tconstruct:item/tool/vein_hammer/head"
+  }
+}

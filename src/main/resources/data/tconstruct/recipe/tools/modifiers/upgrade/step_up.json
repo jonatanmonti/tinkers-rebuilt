@@ -1,0 +1,19 @@
+{
+ "type": "tconstruct:modifier",
+ "allow_crystal": true,
+ "inputs": [
+  "minecraft:leather",
+  "minecraft:golden_carrot",
+  "minecraft:leather",
+  "minecraft:scaffolding",
+  "minecraft:scaffolding"
+ ],
+ "level": {
+  "max": 2
+ },
+ "result": "tconstruct:step_up",
+ "slots": {
+  "upgrades": 1
+ },
+ "tools": "#tconstruct:modifiable/armor/leggings"
+}

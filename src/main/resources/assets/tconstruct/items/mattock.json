@@ -1,0 +1,96 @@
+{
+  "model": {
+    "type": "mantle:overrides",
+    "cases": [
+      {
+        "predicate": {
+          "tconstruct:charging": 2
+        },
+        "model": {
+          "type": "tconstruct:tool",
+          "base": "tconstruct:item/tool/mattock/blocking",
+          "textures": {
+            "axe": "tconstruct:item/tool/mattock/axe",
+            "pick": "tconstruct:item/tool/mattock/pick",
+            "handle": "tconstruct:item/tool/pickaxe/handle"
+          },
+          "parts": [
+            {
+              "name": "handle",
+              "index": 1
+            },
+            {
+              "name": "axe",
+              "index": 0
+            },
+            {
+              "name": "pick",
+              "index": 2
+            }
+          ],
+          "modifier_maps": [
+            "tconstruct:mattock"
+          ]
+        }
+      },
+      {
+        "predicate": {
+          "tconstruct:broken": 1
+        },
+        "model": {
+          "type": "tconstruct:tool",
+          "base": "tconstruct:item/tool/mattock/broken",
+          "textures": {
+            "axe": "tconstruct:item/tool/mattock/axe_broken",
+            "pick": "tconstruct:item/tool/mattock/pick_broken",
+            "handle": "tconstruct:item/tool/pickaxe/handle"
+          },
+          "parts": [
+            {
+              "name": "handle",
+              "index": 1
+            },
+            {
+              "name": "axe",
+              "index": 0
+            },
+            {
+              "name": "pick",
+              "index": 2
+            }
+          ],
+          "modifier_maps": [
+            "tconstruct:mattock_broken",
+            "tconstruct:mattock"
+          ]
+        }
+      }
+    ],
+    "fallback": {
+      "type": "tconstruct:tool",
+      "base": "tconstruct:item/mattock",
+      "textures": {
+        "axe": "tconstruct:item/tool/mattock/axe",
+        "pick": "tconstruct:item/tool/mattock/pick",
+        "handle": "tconstruct:item/tool/pickaxe/handle"
+      },
+      "parts": [
+        {
+          "name": "handle",
+          "index": 1
+        },
+        {
+          "name": "axe",
+          "index": 0
+        },
+        {
+          "name": "pick",
+          "index": 2
+        }
+      ],
+      "modifier_maps": [
+        "tconstruct:mattock"
+      ]
+    }
+  }
+}

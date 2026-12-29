@@ -1,0 +1,143 @@
+classTweaker	v1	official
+accessible	class	net/minecraft/world/level/material/FlowingFluid$SpreadContext
+accessible	method	net/minecraft/world/level/material/FlowingFluid	affectsFlow	(Lnet/minecraft/world/level/material/FluidState;)Z
+accessible	method	net/minecraft/world/level/material/FlowingFluid	spreadToSides	(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/material/FluidState;Lnet/minecraft/world/level/block/state/BlockState;)V
+accessible	method	net/minecraft/world/level/material/FlowingFluid	canPassThroughWall	(Lnet/minecraft/core/Direction;Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)Z
+extendable	method	net/minecraft/world/level/material/FlowingFluid	isWaterHole	(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)Z
+accessible	method	net/minecraft/world/level/material/FlowingFluid	canPassThrough	(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/world/level/material/Fluid;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/Direction;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/material/FluidState;)Z
+accessible	method	net/minecraft/world/level/material/FlowingFluid	isSourceBlockOfThisType	(Lnet/minecraft/world/level/material/FluidState;)Z
+accessible	method	net/minecraft/world/level/material/FlowingFluid	sourceNeighborCount	(Lnet/minecraft/world/level/LevelReader;Lnet/minecraft/core/BlockPos;)I
+accessible	method	net/minecraft/world/level/material/FlowingFluid	canHoldFluid	(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/material/Fluid;)Z
+accessible	field	net/minecraft/world/entity/ai/attributes/AttributeSupplier	instances	Ljava/util/Map;
+accessible	method	net/minecraft/world/entity/ai/attributes/AttributeInstance	getModifiersOrEmpty	(Lnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;)Ljava/util/Collection;
+accessible	field	net/minecraft/world/level/storage/TagValueOutput	output	Lnet/minecraft/nbt/CompoundTag;
+accessible	field	net/minecraft/world/level/storage/TagValueInput	input	Lnet/minecraft/nbt/CompoundTag;
+accessible	field	net/minecraft/world/entity/LivingEntity	autoSpinAttackDmg	F
+accessible	method	net/minecraft/world/entity/player/Player	getEnchantedDamage	(Lnet/minecraft/world/entity/Entity;FLnet/minecraft/world/damagesource/DamageSource;)F
+accessible	method	net/minecraft/world/entity/LivingEntity	getKnockback	(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/damagesource/DamageSource;)F
+accessible	field	net/minecraft/world/entity/Entity	wasEyeInWater	Z
+accessible	field	net/minecraft/world/item/crafting/ShapedRecipe	result	Lnet/minecraft/world/item/ItemStackTemplate;
+accessible	field	net/minecraft/world/item/crafting/ShapedRecipe	pattern	Lnet/minecraft/world/item/crafting/ShapedRecipePattern;
+accessible	field	net/minecraft/world/item/crafting/ShapelessRecipe	result	Lnet/minecraft/world/item/ItemStackTemplate;
+accessible	field	net/minecraft/world/item/crafting/ShapelessRecipe	ingredients	Ljava/util/List;
+accessible	field	net/minecraft/world/effect/MobEffectInstance	duration	I
+accessible	field	net/minecraft/resources/FileToIdConverter	prefix	Ljava/lang/String;
+accessible	field	net/minecraft/resources/FileToIdConverter	extension	Ljava/lang/String;
+accessible	field	net/minecraft/resources/RegistryOps	lookupProvider	Lnet/minecraft/resources/RegistryOps$RegistryInfoLookup;
+mutable	field	net/minecraft/world/inventory/Slot	x	I
+mutable	field	net/minecraft/world/inventory/Slot	y	I
+accessible	field	net/minecraft/world/inventory/AbstractContainerMenu	menuType	Lnet/minecraft/world/inventory/MenuType;
+accessible	field	net/minecraft/world/entity/LivingEntity	lastEquipmentItems	Ljava/util/Map;
+accessible	method	net/minecraft/world/level/block/state/properties/BlockSetType	register	(Lnet/minecraft/world/level/block/state/properties/BlockSetType;)Lnet/minecraft/world/level/block/state/properties/BlockSetType;
+accessible	method	net/minecraft/world/level/block/state/properties/WoodType	register	(Lnet/minecraft/world/level/block/state/properties/WoodType;)Lnet/minecraft/world/level/block/state/properties/WoodType;
+accessible	field	net/minecraft/commands/synchronization/ArgumentTypeInfos	BY_CLASS	Ljava/util/Map;
+accessible	field	net/minecraft/world/inventory/DataSlot	prevValue	I
+accessible	field	net/minecraft/world/item/crafting/ShapedRecipePattern	data	Ljava/util/Optional;
+accessible	method	net/minecraft/world/item/crafting/ShapedRecipePattern	unpack	(Lnet/minecraft/world/item/crafting/ShapedRecipePattern$Data;)Lcom/mojang/serialization/DataResult;
+accessible	field	net/minecraft/world/item/crafting/ShapedRecipePattern$Data	SYMBOL_CODEC	Lcom/mojang/serialization/Codec;
+extendable	class	net/minecraft/resources/Identifier
+accessible	method	net/minecraft/resources/Identifier	<init>	(Ljava/lang/String;Ljava/lang/String;)V
+accessible	field	net/minecraft/world/item/component/CustomData	tag	Lnet/minecraft/nbt/CompoundTag;
+accessible	method	net/minecraft/world/item/component/CustomData	<init>	(Lnet/minecraft/nbt/CompoundTag;)V
+inject-interface	net/minecraft/world/item/ItemStack	slimeknights/mantle/platform/inject/StackExtension
+inject-interface	net/minecraft/world/item/Item	slimeknights/mantle/platform/inject/ItemExtension
+inject-interface	net/minecraft/world/level/block/state/BlockBehaviour	slimeknights/mantle/platform/inject/BlockExtension
+inject-interface	net/minecraft/world/entity/Entity	slimeknights/mantle/platform/inject/EntityExtension
+inject-interface	net/minecraft/world/entity/LivingEntity	slimeknights/mantle/platform/inject/LivingExtension
+inject-interface	net/minecraft/world/entity/player/Player	slimeknights/mantle/platform/inject/PlayerExtension
+inject-interface	net/minecraft/world/level/Level	slimeknights/mantle/platform/inject/LevelExtension
+inject-interface	net/minecraft/world/level/block/entity/BlockEntity	slimeknights/mantle/platform/inject/BlockEntityExtension
+inject-interface	net/minecraft/world/item/crafting/Ingredient	slimeknights/mantle/platform/inject/IngredientExtension
+inject-interface	net/minecraft/world/entity/EntityType	slimeknights/mantle/platform/inject/EntityTypeExtension
+inject-interface	net/minecraft/world/level/material/Fluid	slimeknights/mantle/platform/inject/FluidExtension
+inject-interface	net/minecraft/nbt/CompoundTag	slimeknights/mantle/platform/inject/TagExtension
+inject-interface	net/minecraft/network/RegistryFriendlyByteBuf	slimeknights/mantle/platform/inject/BufferExtension
+accessible	class	net/minecraft/world/level/storage/loot/functions/ApplyBonusCount$Formula
+accessible	field	net/minecraft/world/level/storage/loot/functions/ApplyBonusCount	FORMULA_CODEC	Lcom/mojang/serialization/MapCodec;
+extendable	method	net/minecraft/world/level/ServerExplosion	calculateExplodedPositions	()Ljava/util/List;
+extendable	method	net/minecraft/world/level/ServerExplosion	hurtEntities	()V
+accessible	field	net/minecraft/world/level/ServerExplosion	hitPlayers	Ljava/util/Map;
+accessible	field	net/minecraft/world/level/ServerExplosion	fire	Z
+accessible	field	net/minecraft/world/level/ServerExplosion	damageCalculator	Lnet/minecraft/world/level/ExplosionDamageCalculator;
+accessible	field	net/minecraft/world/item/crafting/NormalCraftingRecipe	commonInfo	Lnet/minecraft/world/item/crafting/Recipe$CommonInfo;
+accessible	field	net/minecraft/world/item/crafting/NormalCraftingRecipe	bookInfo	Lnet/minecraft/world/item/crafting/CraftingRecipe$CraftingBookInfo;
+accessible	field	net/minecraft/world/entity/player/Inventory	selected	I
+accessible	method	net/minecraft/world/level/block/FireBlock	setFlammable	(Lnet/minecraft/world/level/block/Block;II)V
+accessible	field	net/minecraft/world/entity/projectile/arrow/AbstractArrow	baseDamage	D
+inject-interface	net/minecraft/world/effect/MobEffectInstance	slimeknights/mantle/platform/inject/EffectExtension
+inject-interface	net/minecraft/world/level/block/state/BlockBehaviour$BlockStateBase	slimeknights/mantle/platform/inject/StateExtension
+accessible	field	net/minecraft/server/network/ServerCommonPacketListenerImpl	connection	Lnet/minecraft/network/Connection;
+accessible	field	net/minecraft/world/level/Level	DEFAULT_EXPLOSION_BLOCK_PARTICLES	Lnet/minecraft/util/random/WeightedList;
+accessible	method	net/minecraft/world/item/context/UseOnContext	getHitResult	()Lnet/minecraft/world/phys/BlockHitResult;
+accessible	field	net/minecraft/world/entity/LivingEntity	lastHurt	F
+accessible	field	net/minecraft/world/entity/LivingEntity	jumping	Z
+accessible	field	net/minecraft/world/entity/item/ItemEntity	pickupDelay	I
+accessible	method	net/minecraft/world/level/block/Block	popExperience	(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;I)V
+accessible	field	net/minecraft/world/entity/projectile/arrow/ThrownTrident	dealtDamage	Z
+accessible	method	net/minecraft/network/protocol/game/ClientboundBlockEntityDataPacket	<init>	(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/entity/BlockEntityType;Lnet/minecraft/nbt/CompoundTag;)V
+accessible	field	net/minecraft/world/entity/projectile/arrow/AbstractArrow	life	I
+accessible	field	net/minecraft/world/entity/projectile/arrow/AbstractArrow	soundEvent	Lnet/minecraft/sounds/SoundEvent;
+accessible	field	net/minecraft/world/entity/projectile/arrow/AbstractArrow	piercingIgnoreEntityIds	Lit/unimi/dsi/fastutil/ints/IntOpenHashSet;
+accessible	field	net/minecraft/world/entity/projectile/arrow/AbstractArrow	piercedAndKilledEntities	Ljava/util/List;
+accessible	method	net/minecraft/world/entity/projectile/arrow/AbstractArrow	setPierceLevel	(B)V
+accessible	method	net/minecraft/world/entity/projectile/arrow/AbstractArrow	doPostHurtEffects	(Lnet/minecraft/world/entity/LivingEntity;)V
+accessible	method	net/minecraft/world/entity/projectile/arrow/AbstractArrow	getPickupItem	()Lnet/minecraft/world/item/ItemStack;
+accessible	field	net/minecraft/world/entity/projectile/arrow/ThrownTrident	ID_LOYALTY	Lnet/minecraft/network/syncher/EntityDataAccessor;
+accessible	field	net/minecraft/world/entity/projectile/arrow/ThrownTrident	ID_FOIL	Lnet/minecraft/network/syncher/EntityDataAccessor;
+accessible	field	net/minecraft/world/entity/projectile/FishingHook	life	I
+accessible	field	net/minecraft/world/entity/projectile/Projectile	leftOwner	Z
+accessible	method	net/minecraft/world/level/block/BeehiveBlock	angerNearbyBees	(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;)V
+accessible	method	net/minecraft/world/level/block/BeehiveBlock	hiveContainsBees	(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;)Z
+accessible	method	net/minecraft/world/item/BrushItem	spawnDustParticles	(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/phys/BlockHitResult;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/entity/HumanoidArm;)V
+accessible	field	net/minecraft/world/level/block/state/properties/IntegerProperty	min	I
+accessible	field	net/minecraft/world/level/block/state/properties/IntegerProperty	max	I
+accessible	field	net/minecraft/world/entity/decoration/ItemFrame	DATA_ROTATION	Lnet/minecraft/network/syncher/EntityDataAccessor;
+accessible	field	net/minecraft/world/level/ServerExplosion	radius	F
+accessible	field	net/minecraft/world/level/ServerExplosion	source	Lnet/minecraft/world/entity/Entity;
+accessible	method	net/minecraft/world/level/ServerExplosion	interactsWithBlocks	()Z
+accessible	field	net/minecraft/world/level/block/entity/BlockEntityType	validBlocks	Ljava/util/Set;
+accessible	field	net/minecraft/world/entity/LivingEntity	lastPos	Lnet/minecraft/core/BlockPos;
+accessible	field	net/minecraft/world/level/block/SaplingBlock	SHAPE	Lnet/minecraft/world/phys/shapes/VoxelShape;
+accessible	method	net/minecraft/world/inventory/CraftingMenu	slotChangedCraftingGrid	(Lnet/minecraft/world/inventory/AbstractContainerMenu;Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/inventory/CraftingContainer;Lnet/minecraft/world/inventory/ResultContainer;Lnet/minecraft/world/item/crafting/RecipeHolder;)V
+accessible	field	net/minecraft/world/item/context/BlockPlaceContext	replaceClicked	Z
+accessible	field	net/minecraft/world/entity/monster/Creeper	droppedSkulls	Z
+accessible	field	net/minecraft/world/inventory/ResultSlot	craftSlots	Lnet/minecraft/world/inventory/CraftingContainer;
+accessible	field	net/minecraft/world/inventory/ResultSlot	player	Lnet/minecraft/world/entity/player/Player;
+accessible	field	net/minecraft/world/inventory/ResultSlot	removeCount	I
+inject-interface	net/minecraft/world/entity/projectile/arrow/AbstractArrow	slimeknights/mantle/platform/inject/ArrowExtension
+extendable	method	net/minecraft/world/entity/decoration/ItemFrame	setRotation	(IZ)V
+extendable	method	net/minecraft/world/entity/decoration/ArmorStand	brokenByPlayer	(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;)V
+accessible	method	net/minecraft/world/entity/decoration/ArmorStand	brokenByAnything	(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;)V
+accessible	method	net/minecraft/core/cauldron/CauldronInteraction$Dispatcher	put	(Lnet/minecraft/world/item/Item;Lnet/minecraft/core/cauldron/CauldronInteraction;)V
+mutable	field	net/minecraft/world/level/block/entity/BlockEntityType	validBlocks	Ljava/util/Set;
+accessible	method	net/minecraft/advancements/triggers/CriteriaTriggers	register	(Ljava/lang/String;Lnet/minecraft/advancements/triggers/CriterionTrigger;)Lnet/minecraft/advancements/triggers/CriterionTrigger;
+accessible	field	net/minecraft/core/cauldron/CauldronInteraction$Dispatcher	items	Ljava/util/Map;
+accessible	method	net/minecraft/resources/RegistryLoadTask	registryKey	()Lnet/minecraft/resources/ResourceKey;
+accessible	method	net/minecraft/world/entity/LivingEntity	canGlide	()Z
+accessible	method	net/minecraft/world/entity/Entity	setSharedFlag	(IZ)V
+accessible	method	net/minecraft/client/resources/model/cuboid/ItemModelGenerator	bakeExtrudedSprite	(Lnet/minecraft/client/resources/model/geometry/QuadCollection$Builder;Lnet/minecraft/client/resources/model/ModelBaker$Interner;Lnet/minecraft/client/renderer/block/dispatch/ModelState;Lnet/minecraft/client/resources/model/geometry/BakedQuad$MaterialInfo;)V
+accessible	method	net/minecraft/client/resources/model/sprite/MaterialBaker	bake	(Lnet/minecraft/client/resources/model/sprite/Material;)Lnet/minecraft/client/resources/model/sprite/Material$Baked;
+accessible	field	net/minecraft/client/renderer/texture/SpriteContents	originalImage	Lcom/mojang/blaze3d/platform/NativeImage;
+accessible	field	net/minecraft/client/gui/screens/inventory/AbstractContainerScreen	imageWidth	I
+accessible	field	net/minecraft/client/gui/screens/inventory/AbstractContainerScreen	imageHeight	I
+accessible	field	net/minecraft/client/gui/screens/inventory/AbstractContainerScreen	leftPos	I
+accessible	field	net/minecraft/client/gui/screens/inventory/AbstractContainerScreen	topPos	I
+mutable	field	net/minecraft/client/gui/screens/inventory/AbstractContainerScreen	imageWidth	I
+mutable	field	net/minecraft/client/gui/screens/inventory/AbstractContainerScreen	imageHeight	I
+accessible	field	net/minecraft/client/gui/screens/inventory/AbstractContainerScreen	hoveredSlot	Lnet/minecraft/world/inventory/Slot;
+accessible	field	net/minecraft/client/gui/screens/Screen	font	Lnet/minecraft/client/gui/Font;
+accessible	method	net/minecraft/client/gui/screens/inventory/AbstractContainerScreen	isHovering	(Lnet/minecraft/world/inventory/Slot;DD)Z
+extendable	method	net/minecraft/client/gui/screens/inventory/AbstractContainerScreen	isHovering	(Lnet/minecraft/world/inventory/Slot;DD)Z
+accessible	method	net/minecraft/client/gui/GuiGraphicsExtractor	innerBlit	(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIIIFFFFI)V
+accessible	field	net/minecraft/client/gui/components/EditBox	isEditable	Z
+accessible	field	net/minecraft/client/renderer/item/ItemStackRenderState	activeLayerCount	I
+accessible	field	net/minecraft/client/renderer/item/ItemStackRenderState	layers	[Lnet/minecraft/client/renderer/item/ItemStackRenderState$LayerRenderState;
+accessible	field	net/minecraft/client/renderer/item/ItemStackRenderState$LayerRenderState	quads	Lnet/minecraft/client/resources/model/geometry/ItemQuads;
+accessible	field	net/minecraft/client/renderer/item/ItemStackRenderState$LayerRenderState	tintLayers	Lit/unimi/dsi/fastutil/ints/IntList;
+accessible	method	net/minecraft/client/renderer/item/ItemStackRenderState$LayerRenderState	applyTransform	(Lcom/mojang/blaze3d/vertex/PoseStack$Pose;)V
+accessible	field	net/minecraft/client/renderer/blockentity/SkullBlockRenderer	SKIN_BY_TYPE	Ljava/util/Map;
+accessible	method	net/minecraft/client/renderer/entity/FishingHookRenderer	stringVertex	(FFFLcom/mojang/blaze3d/vertex/VertexConsumer;Lcom/mojang/blaze3d/vertex/PoseStack$Pose;FFF)V
+accessible	method	net/minecraft/client/particle/BreakingItemParticle	<init>	(Lnet/minecraft/client/multiplayer/ClientLevel;DDDLnet/minecraft/client/renderer/texture/TextureAtlasSprite;)V
+accessible	field	net/minecraft/client/gui/Font	provider	Lnet/minecraft/client/gui/Font$Provider;
+accessible	method	net/minecraft/world/entity/player/Player	closeContainer	()V
+accessible	field	net/minecraft/world/level/levelgen/structure/templatesystem/StructureTemplate	palettes	Ljava/util/List;

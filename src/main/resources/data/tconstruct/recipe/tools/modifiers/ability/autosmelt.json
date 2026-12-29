@@ -1,0 +1,23 @@
+{
+ "type": "tconstruct:modifier",
+ "allow_crystal": true,
+ "inputs": [
+  "#c:raw_materials",
+  "minecraft:blast_furnace",
+  "#c:ingots",
+  "#c:storage_blocks/coal",
+  "#c:storage_blocks/coal"
+ ],
+ "level": 1,
+ "result": "tconstruct:autosmelt",
+ "slots": {
+  "abilities": 1
+ },
+ "tools": {
+  "fabric:type": "fabric:any",
+  "ingredients": [
+   "#tconstruct:modifiable/harvest",
+   "#tconstruct:modifiable/fishing_rods"
+  ]
+ }
+}

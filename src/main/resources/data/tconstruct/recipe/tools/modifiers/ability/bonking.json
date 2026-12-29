@@ -1,0 +1,24 @@
+{
+ "type": "tconstruct:modifier",
+ "allow_crystal": true,
+ "check_trait_level": true,
+ "inputs": [
+  "minecraft:weeping_vines",
+  "tconstruct:ichor_slime_crystal",
+  "minecraft:weeping_vines",
+  "tconstruct:ichor_congealed_slime",
+  "tconstruct:ichor_congealed_slime"
+ ],
+ "level": 1,
+ "result": "tconstruct:bonking",
+ "slots": {
+  "abilities": 1
+ },
+ "tools": {
+  "fabric:type": "fabric:all",
+  "ingredients": [
+   "#tconstruct:modifiable/durability",
+   "#tconstruct:modifiable/interactable/charge"
+  ]
+ }
+}

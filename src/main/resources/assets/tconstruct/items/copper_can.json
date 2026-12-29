@@ -1,0 +1,8 @@
+{
+  "model": {
+    "type": "mantle:fluid_container",
+    "base": "tconstruct:item/copper_can",
+    "container": "tconstruct:item/copper_can",
+    "fluid": "tconstruct:item/copper_can_fluid"
+  }
+}

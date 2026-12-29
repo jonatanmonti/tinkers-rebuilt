@@ -1,0 +1,48 @@
+{
+  "model": {
+    "type": "mantle:overrides",
+    "cases": [
+      {
+        "predicate": {
+          "tconstruct:charging": 2
+        },
+        "model": {
+          "type": "tconstruct:tool",
+          "base": "tconstruct:item/tool/flint_and_brick/blocking",
+          "textures": {
+            "tool": "tconstruct:item/tool/flint_and_brick/tool"
+          },
+          "modifier_maps": [
+            "tconstruct:flint_and_brick"
+          ]
+        }
+      },
+      {
+        "predicate": {
+          "tconstruct:broken": 1
+        },
+        "model": {
+          "type": "tconstruct:tool",
+          "base": "tconstruct:item/tool/flint_and_brick/broken",
+          "textures": {
+            "tool": "tconstruct:item/tool/flint_and_brick/tool_broken"
+          },
+          "modifier_maps": [
+            "tconstruct:flint_and_brick_broken",
+            "tconstruct:flint_and_brick"
+          ]
+        }
+      }
+    ],
+    "fallback": {
+      "type": "tconstruct:tool",
+      "base": "tconstruct:item/flint_and_brick",
+      "textures": {
+        "tool": "tconstruct:item/tool/flint_and_brick/tool"
+      },
+      "modifier_maps": [
+        "tconstruct:flint_and_brick"
+      ]
+    }
+  }
+}

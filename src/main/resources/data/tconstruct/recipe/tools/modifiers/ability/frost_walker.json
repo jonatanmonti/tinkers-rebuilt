@@ -1,0 +1,17 @@
+{
+ "type": "tconstruct:modifier",
+ "allow_crystal": true,
+ "inputs": [
+  "minecraft:blue_ice",
+  "tconstruct:stray_head",
+  "minecraft:blue_ice",
+  "minecraft:blue_ice",
+  "minecraft:blue_ice"
+ ],
+ "level": 1,
+ "result": "tconstruct:frost_walker",
+ "slots": {
+  "abilities": 1
+ },
+ "tools": "#tconstruct:modifiable/armor/boots"
+}

@@ -1,0 +1,57 @@
+{
+  "model": {
+    "type": "mantle:overrides",
+    "cases": [
+      {
+        "predicate": {
+          "tconstruct:broken": 1
+        },
+        "model": {
+          "type": "tconstruct:tool",
+          "base": "tconstruct:item/armor/slime/chestplate_broken",
+          "textures": {
+            "slime": "tconstruct:item/tool/armor/slime/chestplate/slime_broken",
+            "ribcage": "tconstruct:item/tool/armor/slime/chestplate/ribcage_broken"
+          },
+          "parts": [
+            {
+              "name": "slime",
+              "index": 1
+            },
+            {
+              "name": "ribcage",
+              "index": 0
+            }
+          ],
+          "modifier_maps": [
+            "tconstruct:slime/chestplate_broken",
+            "tconstruct:slime/chestplate",
+            "tconstruct:armor/chestplate"
+          ]
+        }
+      }
+    ],
+    "fallback": {
+      "type": "tconstruct:tool",
+      "base": "tconstruct:item/slimy_chestplate",
+      "textures": {
+        "slime": "tconstruct:item/tool/armor/slime/chestplate/slime",
+        "ribcage": "tconstruct:item/tool/armor/slime/chestplate/ribcage"
+      },
+      "parts": [
+        {
+          "name": "slime",
+          "index": 1
+        },
+        {
+          "name": "ribcage",
+          "index": 0
+        }
+      ],
+      "modifier_maps": [
+        "tconstruct:slime/chestplate",
+        "tconstruct:armor/chestplate"
+      ]
+    }
+  }
+}

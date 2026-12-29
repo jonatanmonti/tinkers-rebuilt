@@ -1,0 +1,16 @@
+{
+ "type": "tconstruct:modifier",
+ "allow_crystal": true,
+ "inputs": [
+  "minecraft:piston",
+  "#c:ingots/amethyst_bronze",
+  "minecraft:piston",
+  "#c:slimeball/ichor",
+  "#c:slimeball/ichor"
+ ],
+ "result": "tconstruct:expanded",
+ "slots": {
+  "abilities": 1
+ },
+ "tools": "#tconstruct:modifiable/aoe"
+}

@@ -1,0 +1,21 @@
+{
+ "type": "tconstruct:modifier",
+ "allow_crystal": true,
+ "inputs": [
+  {
+   "fabric:type": "fabric:difference",
+   "base": "#c:heads",
+   "subtracted": "minecraft:dragon_head"
+  },
+  "#c:slime_balls"
+ ],
+ "level": 1,
+ "result": "tconstruct:recapitated",
+ "tools": {
+  "fabric:type": "fabric:all",
+  "ingredients": [
+   "#tconstruct:modifiable/bonus_slots",
+   "#tconstruct:modifiable/skulls"
+  ]
+ }
+}

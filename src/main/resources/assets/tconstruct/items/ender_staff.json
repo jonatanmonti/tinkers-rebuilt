@@ -1,0 +1,283 @@
+{
+  "model": {
+    "type": "mantle:overrides",
+    "cases": [
+      {
+        "predicate": {
+          "tconstruct:charging": 1
+        },
+        "model": {
+          "type": "tconstruct:tool",
+          "base": "tconstruct:item/tool/staff/ender/charging_1",
+          "textures": {
+            "tool": "tconstruct:item/tool/staff/ender_1",
+            "large_tool": "tconstruct:item/tool/staff/ender_large_1"
+          },
+          "modifier_maps": [
+            "tconstruct:staff/ender/1",
+            "tconstruct:staff/ender",
+            "tconstruct:staff"
+          ],
+          "large": true,
+          "offset_x": 0,
+          "offset_y": 0
+        }
+      },
+      {
+        "predicate": {
+          "tconstruct:charging": 1,
+          "tconstruct:charge": 0.4
+        },
+        "model": {
+          "type": "tconstruct:tool",
+          "base": "tconstruct:item/tool/staff/ender/charging_2",
+          "textures": {
+            "tool": "tconstruct:item/tool/staff/ender_2",
+            "large_tool": "tconstruct:item/tool/staff/ender_large_2"
+          },
+          "modifier_maps": [
+            "tconstruct:staff/ender/2",
+            "tconstruct:staff/ender",
+            "tconstruct:staff"
+          ],
+          "large": true,
+          "offset_x": 0,
+          "offset_y": 0
+        }
+      },
+      {
+        "predicate": {
+          "tconstruct:charging": 1,
+          "tconstruct:charge": 0.7
+        },
+        "model": {
+          "type": "tconstruct:tool",
+          "base": "tconstruct:item/tool/staff/ender/charging_3",
+          "textures": {
+            "tool": "tconstruct:item/tool/staff/ender_3",
+            "large_tool": "tconstruct:item/tool/staff/ender_large_3"
+          },
+          "modifier_maps": [
+            "tconstruct:staff/ender/3",
+            "tconstruct:staff/ender",
+            "tconstruct:staff"
+          ],
+          "large": true,
+          "offset_x": 0,
+          "offset_y": 0
+        }
+      },
+      {
+        "predicate": {
+          "tconstruct:charging": 1,
+          "tconstruct:charge": 0.9
+        },
+        "model": {
+          "type": "tconstruct:tool",
+          "base": "tconstruct:item/tool/staff/ender/charging_4",
+          "textures": {
+            "tool": "tconstruct:item/tool/staff/ender_4",
+            "large_tool": "tconstruct:item/tool/staff/ender_large_4"
+          },
+          "modifier_maps": [
+            "tconstruct:staff/ender/4",
+            "tconstruct:staff/ender",
+            "tconstruct:staff"
+          ],
+          "large": true,
+          "offset_x": 0,
+          "offset_y": 0
+        }
+      },
+      {
+        "predicate": {
+          "tconstruct:charging": 1,
+          "tconstruct:charge": 1.0
+        },
+        "model": {
+          "type": "tconstruct:tool",
+          "base": "tconstruct:item/tool/staff/ender/charging_5",
+          "textures": {
+            "tool": "tconstruct:item/tool/staff/ender_5",
+            "large_tool": "tconstruct:item/tool/staff/ender_large_5"
+          },
+          "modifier_maps": [
+            "tconstruct:staff/ender/5",
+            "tconstruct:staff/ender",
+            "tconstruct:staff"
+          ],
+          "large": true,
+          "offset_x": 0,
+          "offset_y": 0
+        }
+      },
+      {
+        "predicate": {
+          "tconstruct:charging": 2
+        },
+        "model": {
+          "type": "tconstruct:tool",
+          "base": "tconstruct:item/tool/staff/ender/blocking",
+          "textures": {
+            "tool": "tconstruct:item/tool/staff/ender",
+            "large_tool": "tconstruct:item/tool/staff/ender_large"
+          },
+          "modifier_maps": [
+            "tconstruct:staff/ender",
+            "tconstruct:staff"
+          ],
+          "large": true,
+          "offset_x": 0,
+          "offset_y": 0
+        }
+      },
+      {
+        "predicate": {
+          "tconstruct:charging": 2,
+          "tconstruct:charge": 0.05
+        },
+        "model": {
+          "type": "tconstruct:tool",
+          "base": "tconstruct:item/tool/staff/ender/blocking_1",
+          "textures": {
+            "tool": "tconstruct:item/tool/staff/ender_1",
+            "large_tool": "tconstruct:item/tool/staff/ender_large_1"
+          },
+          "modifier_maps": [
+            "tconstruct:staff/ender/1",
+            "tconstruct:staff/ender",
+            "tconstruct:staff"
+          ],
+          "large": true,
+          "offset_x": 0,
+          "offset_y": 0
+        }
+      },
+      {
+        "predicate": {
+          "tconstruct:charging": 2,
+          "tconstruct:charge": 0.4
+        },
+        "model": {
+          "type": "tconstruct:tool",
+          "base": "tconstruct:item/tool/staff/ender/blocking_2",
+          "textures": {
+            "tool": "tconstruct:item/tool/staff/ender_2",
+            "large_tool": "tconstruct:item/tool/staff/ender_large_2"
+          },
+          "modifier_maps": [
+            "tconstruct:staff/ender/2",
+            "tconstruct:staff/ender",
+            "tconstruct:staff"
+          ],
+          "large": true,
+          "offset_x": 0,
+          "offset_y": 0
+        }
+      },
+      {
+        "predicate": {
+          "tconstruct:charging": 2,
+          "tconstruct:charge": 0.7
+        },
+        "model": {
+          "type": "tconstruct:tool",
+          "base": "tconstruct:item/tool/staff/ender/blocking_3",
+          "textures": {
+            "tool": "tconstruct:item/tool/staff/ender_3",
+            "large_tool": "tconstruct:item/tool/staff/ender_large_3"
+          },
+          "modifier_maps": [
+            "tconstruct:staff/ender/3",
+            "tconstruct:staff/ender",
+            "tconstruct:staff"
+          ],
+          "large": true,
+          "offset_x": 0,
+          "offset_y": 0
+        }
+      },
+      {
+        "predicate": {
+          "tconstruct:charging": 2,
+          "tconstruct:charge": 0.9
+        },
+        "model": {
+          "type": "tconstruct:tool",
+          "base": "tconstruct:item/tool/staff/ender/blocking_4",
+          "textures": {
+            "tool": "tconstruct:item/tool/staff/ender_4",
+            "large_tool": "tconstruct:item/tool/staff/ender_large_4"
+          },
+          "modifier_maps": [
+            "tconstruct:staff/ender/4",
+            "tconstruct:staff/ender",
+            "tconstruct:staff"
+          ],
+          "large": true,
+          "offset_x": 0,
+          "offset_y": 0
+        }
+      },
+      {
+        "predicate": {
+          "tconstruct:charging": 2,
+          "tconstruct:charge": 1.0
+        },
+        "model": {
+          "type": "tconstruct:tool",
+          "base": "tconstruct:item/tool/staff/ender/blocking_5",
+          "textures": {
+            "tool": "tconstruct:item/tool/staff/ender_5",
+            "large_tool": "tconstruct:item/tool/staff/ender_large_5"
+          },
+          "modifier_maps": [
+            "tconstruct:staff/ender/5",
+            "tconstruct:staff/ender",
+            "tconstruct:staff"
+          ],
+          "large": true,
+          "offset_x": 0,
+          "offset_y": 0
+        }
+      },
+      {
+        "predicate": {
+          "tconstruct:broken": 1
+        },
+        "model": {
+          "type": "tconstruct:tool",
+          "base": "tconstruct:item/tool/staff/ender/broken",
+          "textures": {
+            "tool": "tconstruct:item/tool/staff/ender_broken",
+            "large_tool": "tconstruct:item/tool/staff/ender_large_broken"
+          },
+          "modifier_maps": [
+            "tconstruct:staff/ender/broken",
+            "tconstruct:staff/ender",
+            "tconstruct:staff/broken",
+            "tconstruct:staff"
+          ],
+          "large": true,
+          "offset_x": 0,
+          "offset_y": 0
+        }
+      }
+    ],
+    "fallback": {
+      "type": "tconstruct:tool",
+      "base": "tconstruct:item/ender_staff",
+      "textures": {
+        "tool": "tconstruct:item/tool/staff/ender",
+        "large_tool": "tconstruct:item/tool/staff/ender_large"
+      },
+      "modifier_maps": [
+        "tconstruct:staff/ender",
+        "tconstruct:staff"
+      ],
+      "large": true,
+      "offset_x": 0,
+      "offset_y": 0
+    }
+  }
+}

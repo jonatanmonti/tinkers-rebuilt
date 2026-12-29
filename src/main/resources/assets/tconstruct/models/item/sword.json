@@ -1,0 +1,6 @@
+{
+  "parent": "mantle:item/base/default_tool",
+  "textures": {
+    "particle": "tconstruct:item/tool/sword/blade"
+  }
+}

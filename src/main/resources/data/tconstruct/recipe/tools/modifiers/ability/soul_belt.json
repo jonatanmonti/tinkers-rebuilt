@@ -1,0 +1,15 @@
+{
+ "type": "tconstruct:modifier",
+ "allow_crystal": true,
+ "inputs": [
+  "minecraft:leather",
+  "minecraft:recovery_compass",
+  "minecraft:leather"
+ ],
+ "level": 1,
+ "result": "tconstruct:soul_belt",
+ "slots": {
+  "abilities": 1
+ },
+ "tools": "#tconstruct:modifiable/armor/leggings"
+}

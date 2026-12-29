@@ -1,0 +1,19 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:item/experience_bottle",
+      "sprite": "tconstruct:mob_effect/experienced"
+    },
+    {
+      "type": "minecraft:directory",
+      "prefix": "gui/modifiers/",
+      "source": "gui/modifiers"
+    },
+    {
+      "type": "minecraft:directory",
+      "prefix": "gui/tinker_pattern/",
+      "source": "gui/tinker_pattern"
+    }
+  ]
+}

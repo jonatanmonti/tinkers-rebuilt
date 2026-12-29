@@ -1,0 +1,63 @@
+{
+ "name": "minecraft:gameplay/piglin_bartering",
+ "pools": [
+  {
+   "pool": 0,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "modifier": [
+      {
+       "fluid": {
+        "id": "tconstruct:blazing_blood",
+        "amount": 50
+       },
+       "type": "mantle:set_fluid"
+      },
+      {
+       "count": {
+        "type": "minecraft:uniform",
+        "max": 4.0,
+        "min": 1.0
+       },
+       "type": "minecraft:set_count"
+      }
+     ],
+     "name": "tconstruct:scorched_lantern",
+     "weight": 20
+    },
+    {
+     "type": "minecraft:item",
+     "modifier": [
+      {
+       "type": "tconstruct:add_tool_data",
+       "materials": [
+        {
+         "type": "tconstruct:ancient"
+        },
+        {
+         "type": "tconstruct:ancient"
+        }
+       ]
+      }
+     ],
+     "name": "tconstruct:battlesign",
+     "weight": 5
+    },
+    {
+     "type": "tconstruct:tool_part",
+     "material": {
+      "type": "tconstruct:random",
+      "allow_hidden": true,
+      "material": {
+       "type": "mantle:tag",
+       "tag": "tconstruct:bartered"
+      }
+     },
+     "tag": "tconstruct:parts/bartered",
+     "weight": 8
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,132 @@
+{
+  "model": {
+    "type": "mantle:overrides",
+    "cases": [
+      {
+        "predicate": {
+          "tconstruct:charging": 2
+        },
+        "model": {
+          "type": "tconstruct:tool",
+          "base": "tconstruct:item/tool/excavator/blocking",
+          "textures": {
+            "head": "tconstruct:item/tool/excavator/head",
+            "handle": "tconstruct:item/tool/excavator/handle",
+            "grip": "tconstruct:item/tool/excavator/grip",
+            "binding": "tconstruct:item/tool/excavator/binding",
+            "large_head": "tconstruct:item/tool/excavator/large/head",
+            "large_handle": "tconstruct:item/tool/excavator/large/handle",
+            "large_grip": "tconstruct:item/tool/excavator/large/grip",
+            "large_binding": "tconstruct:item/tool/excavator/large/binding"
+          },
+          "parts": [
+            {
+              "name": "handle",
+              "index": 1
+            },
+            {
+              "name": "head",
+              "index": 0
+            },
+            {
+              "name": "grip",
+              "index": 3
+            },
+            {
+              "name": "binding",
+              "index": 2
+            }
+          ],
+          "modifier_maps": [
+            "tconstruct:excavator"
+          ],
+          "large": true,
+          "offset_x": -2,
+          "offset_y": 2
+        }
+      },
+      {
+        "predicate": {
+          "tconstruct:broken": 1
+        },
+        "model": {
+          "type": "tconstruct:tool",
+          "base": "tconstruct:item/tool/excavator/broken",
+          "textures": {
+            "head": "tconstruct:item/tool/excavator/head_broken",
+            "handle": "tconstruct:item/tool/excavator/handle",
+            "grip": "tconstruct:item/tool/excavator/grip",
+            "binding": "tconstruct:item/tool/excavator/binding",
+            "large_head": "tconstruct:item/tool/excavator/large/head_broken",
+            "large_handle": "tconstruct:item/tool/excavator/large/handle",
+            "large_grip": "tconstruct:item/tool/excavator/large/grip",
+            "large_binding": "tconstruct:item/tool/excavator/large/binding"
+          },
+          "parts": [
+            {
+              "name": "handle",
+              "index": 1
+            },
+            {
+              "name": "head",
+              "index": 0
+            },
+            {
+              "name": "grip",
+              "index": 3
+            },
+            {
+              "name": "binding",
+              "index": 2
+            }
+          ],
+          "modifier_maps": [
+            "tconstruct:excavator_broken",
+            "tconstruct:excavator"
+          ],
+          "large": true,
+          "offset_x": -2,
+          "offset_y": 2
+        }
+      }
+    ],
+    "fallback": {
+      "type": "tconstruct:tool",
+      "base": "tconstruct:item/excavator",
+      "textures": {
+        "head": "tconstruct:item/tool/excavator/head",
+        "handle": "tconstruct:item/tool/excavator/handle",
+        "grip": "tconstruct:item/tool/excavator/grip",
+        "binding": "tconstruct:item/tool/excavator/binding",
+        "large_head": "tconstruct:item/tool/excavator/large/head",
+        "large_handle": "tconstruct:item/tool/excavator/large/handle",
+        "large_grip": "tconstruct:item/tool/excavator/large/grip",
+        "large_binding": "tconstruct:item/tool/excavator/large/binding"
+      },
+      "parts": [
+        {
+          "name": "handle",
+          "index": 1
+        },
+        {
+          "name": "head",
+          "index": 0
+        },
+        {
+          "name": "grip",
+          "index": 3
+        },
+        {
+          "name": "binding",
+          "index": 2
+        }
+      ],
+      "modifier_maps": [
+        "tconstruct:excavator"
+      ],
+      "large": true,
+      "offset_x": -2,
+      "offset_y": 2
+    }
+  }
+}

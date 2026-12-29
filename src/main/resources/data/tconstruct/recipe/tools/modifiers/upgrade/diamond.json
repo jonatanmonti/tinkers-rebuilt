@@ -1,0 +1,13 @@
+{
+ "type": "tconstruct:modifier",
+ "allow_crystal": true,
+ "inputs": [
+  "#c:gems/diamond"
+ ],
+ "level": 1,
+ "result": "tconstruct:diamond",
+ "slots": {
+  "upgrades": 1
+ },
+ "tools": "#tconstruct:modifiable/durability"
+}

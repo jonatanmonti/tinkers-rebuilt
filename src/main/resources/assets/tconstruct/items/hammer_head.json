@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "tconstruct:material",
+    "base": "tconstruct:item/hammer_head",
+    "texture": "tconstruct:item/tool/sledge_hammer/head",
+    "offset_x": -3,
+    "offset_y": 3
+  }
+}

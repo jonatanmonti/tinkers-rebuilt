@@ -1,0 +1,37 @@
+{
+ "name": "minecraft:gameplay/fishing/treasure",
+ "pools": [
+  {
+   "pool": 0,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "modifier": [
+      {
+       "type": "tconstruct:add_tool_data",
+       "materials": [
+        {
+         "type": "tconstruct:ancient"
+        },
+        {
+         "type": "tconstruct:ancient"
+        },
+        {
+         "type": "tconstruct:ancient"
+        }
+       ]
+      },
+      {
+       "fluid": {
+        "id": "minecraft:lava",
+        "amount": 1000
+       },
+       "type": "mantle:set_fluid"
+      }
+     ],
+     "name": "tconstruct:swasher"
+    }
+   ]
+  }
+ ]
+}

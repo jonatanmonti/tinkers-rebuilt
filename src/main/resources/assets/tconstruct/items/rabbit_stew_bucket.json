@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "mantle:fluid_container",
+    "base": "tconstruct:item/rabbit_stew_bucket",
+    "container": "minecraft:item/bucket",
+    "fluid": "mantle:item/mask/bucket_fluid",
+    "default_fluid": "tconstruct:rabbit_stew"
+  }
+}

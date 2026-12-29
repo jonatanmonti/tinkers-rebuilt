@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "tconstruct:material",
+    "base": "tconstruct:item/repair_kit",
+    "texture": "tconstruct:item/tool/parts/repair_kit",
+    "offset_x": 0,
+    "offset_y": 0
+  }
+}

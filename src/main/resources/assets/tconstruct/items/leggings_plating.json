@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "tconstruct:material",
+    "base": "tconstruct:item/leggings_plating",
+    "texture": "tconstruct:item/tool/armor/plate/leggings/plating",
+    "offset_x": 0,
+    "offset_y": 1
+  }
+}

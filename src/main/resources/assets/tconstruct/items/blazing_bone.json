@@ -1,0 +1,12 @@
+{
+  "model": {
+    "type": "mantle:sprites",
+    "base": "tconstruct:item/blazing_bone",
+    "layers": [
+      {
+        "texture": "tconstruct:item/materials/blazing_bone",
+        "luminosity": 15
+      }
+    ]
+  }
+}

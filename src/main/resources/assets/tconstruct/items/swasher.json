@@ -1,0 +1,255 @@
+{
+  "model": {
+    "type": "mantle:overrides",
+    "cases": [
+      {
+        "predicate": {
+          "tconstruct:charging": 1
+        },
+        "model": {
+          "type": "tconstruct:tool",
+          "base": "tconstruct:item/tool/swasher/pulling_1",
+          "textures": {
+            "blade": "tconstruct:item/tool/swasher/blade",
+            "barrel": "tconstruct:item/tool/swasher/barrel_1",
+            "handle": "tconstruct:item/tool/swasher/handle",
+            "tank": "tconstruct:item/tool/swasher/tank"
+          },
+          "parts": [
+            {
+              "name": "handle",
+              "index": 1
+            },
+            {
+              "name": "blade",
+              "index": 0
+            },
+            {
+              "name": "barrel",
+              "index": 2
+            },
+            {
+              "name": "tank"
+            }
+          ],
+          "modifier_maps": [
+            "tconstruct:swasher/1",
+            "tconstruct:swasher"
+          ]
+        }
+      },
+      {
+        "predicate": {
+          "tconstruct:charging": 1,
+          "tconstruct:charge": 1.0
+        },
+        "model": {
+          "type": "tconstruct:tool",
+          "base": "tconstruct:item/tool/swasher/pulling_2",
+          "textures": {
+            "blade": "tconstruct:item/tool/swasher/blade",
+            "barrel": "tconstruct:item/tool/swasher/barrel_2",
+            "handle": "tconstruct:item/tool/swasher/handle",
+            "tank": "tconstruct:item/tool/swasher/tank"
+          },
+          "parts": [
+            {
+              "name": "handle",
+              "index": 1
+            },
+            {
+              "name": "blade",
+              "index": 0
+            },
+            {
+              "name": "barrel",
+              "index": 2
+            },
+            {
+              "name": "tank"
+            }
+          ],
+          "modifier_maps": [
+            "tconstruct:swasher/2",
+            "tconstruct:swasher"
+          ]
+        }
+      },
+      {
+        "predicate": {
+          "tconstruct:charging": 2
+        },
+        "model": {
+          "type": "tconstruct:tool",
+          "base": "tconstruct:item/tool/swasher/blocking",
+          "textures": {
+            "blade": "tconstruct:item/tool/swasher/blade",
+            "barrel": "tconstruct:item/tool/swasher/barrel",
+            "handle": "tconstruct:item/tool/swasher/handle",
+            "tank": "tconstruct:item/tool/swasher/tank"
+          },
+          "parts": [
+            {
+              "name": "handle",
+              "index": 1
+            },
+            {
+              "name": "blade",
+              "index": 0
+            },
+            {
+              "name": "barrel",
+              "index": 2
+            },
+            {
+              "name": "tank"
+            }
+          ],
+          "modifier_maps": [
+            "tconstruct:swasher"
+          ]
+        }
+      },
+      {
+        "predicate": {
+          "tconstruct:charging": 2,
+          "tconstruct:charge": 0.05
+        },
+        "model": {
+          "type": "tconstruct:tool",
+          "base": "tconstruct:item/tool/swasher/blocking_1",
+          "textures": {
+            "blade": "tconstruct:item/tool/swasher/blade",
+            "barrel": "tconstruct:item/tool/swasher/barrel_1",
+            "handle": "tconstruct:item/tool/swasher/handle",
+            "tank": "tconstruct:item/tool/swasher/tank"
+          },
+          "parts": [
+            {
+              "name": "handle",
+              "index": 1
+            },
+            {
+              "name": "blade",
+              "index": 0
+            },
+            {
+              "name": "barrel",
+              "index": 2
+            },
+            {
+              "name": "tank"
+            }
+          ],
+          "modifier_maps": [
+            "tconstruct:swasher/1",
+            "tconstruct:swasher"
+          ]
+        }
+      },
+      {
+        "predicate": {
+          "tconstruct:charging": 2,
+          "tconstruct:charge": 1.0
+        },
+        "model": {
+          "type": "tconstruct:tool",
+          "base": "tconstruct:item/tool/swasher/blocking_2",
+          "textures": {
+            "blade": "tconstruct:item/tool/swasher/blade",
+            "barrel": "tconstruct:item/tool/swasher/barrel_2",
+            "handle": "tconstruct:item/tool/swasher/handle",
+            "tank": "tconstruct:item/tool/swasher/tank"
+          },
+          "parts": [
+            {
+              "name": "handle",
+              "index": 1
+            },
+            {
+              "name": "blade",
+              "index": 0
+            },
+            {
+              "name": "barrel",
+              "index": 2
+            },
+            {
+              "name": "tank"
+            }
+          ],
+          "modifier_maps": [
+            "tconstruct:swasher/2",
+            "tconstruct:swasher"
+          ]
+        }
+      },
+      {
+        "predicate": {
+          "tconstruct:broken": 1
+        },
+        "model": {
+          "type": "tconstruct:tool",
+          "base": "tconstruct:item/tool/swasher/broken",
+          "textures": {
+            "blade": "tconstruct:item/tool/swasher/blade_broken",
+            "barrel": "tconstruct:item/tool/swasher/barrel",
+            "handle": "tconstruct:item/tool/swasher/handle",
+            "tank": "tconstruct:item/tool/swasher/tank"
+          },
+          "parts": [
+            {
+              "name": "handle",
+              "index": 1
+            },
+            {
+              "name": "blade",
+              "index": 0
+            },
+            {
+              "name": "barrel",
+              "index": 2
+            },
+            {
+              "name": "tank"
+            }
+          ],
+          "modifier_maps": [
+            "tconstruct:swasher/broken",
+            "tconstruct:swasher"
+          ]
+        }
+      }
+    ],
+    "fallback": {
+      "type": "tconstruct:tool",
+      "base": "tconstruct:item/swasher",
+      "textures": {
+        "blade": "tconstruct:item/tool/swasher/blade",
+        "barrel": "tconstruct:item/tool/swasher/barrel",
+        "handle": "tconstruct:item/tool/swasher/handle",
+        "tank": "tconstruct:item/tool/swasher/tank"
+      },
+      "parts": [
+        {
+          "name": "handle",
+          "index": 1
+        },
+        {
+          "name": "blade",
+          "index": 0
+        },
+        {
+          "name": "barrel",
+          "index": 2
+        },
+        {
+          "name": "tank"
+        }
+      ],
+      "modifier_maps": [
+        "tconstruct:swasher"
+      ]
+    }
+  }
+}
