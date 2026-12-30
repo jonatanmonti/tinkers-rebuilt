@@ -21,7 +21,7 @@ public interface LegacyWidget extends Renderable, GuiEventListener {
 
   @Override
   default boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-    return mouseClicked(event.x(), event.y(), event.button());
+    return mouseClicked(event.x(), event.y(), MouseButtons.fromEvent(event));
   }
 
   default boolean mouseReleased(double mouseX, double mouseY, int button) {
@@ -30,6 +30,6 @@ public interface LegacyWidget extends Renderable, GuiEventListener {
 
   @Override
   default boolean mouseReleased(MouseButtonEvent event) {
-    return mouseReleased(event.x(), event.y(), event.button());
+    return mouseReleased(event.x(), event.y(), MouseButtons.fromEvent(event));
   }
 }

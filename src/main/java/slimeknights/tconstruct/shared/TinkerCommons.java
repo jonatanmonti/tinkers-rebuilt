@@ -95,7 +95,7 @@ public final class TinkerCommons extends TinkerModule {
   public static final DeferredHolder<CreativeModeTab,CreativeModeTab> tabGeneral = CREATIVE_TABS.register(
     "general", () -> FabricCreativeModeTab.builder().title(TConstruct.makeTranslation("itemGroup", "general"))
                                     .icon(() -> new ItemStack(TinkerCommons.materialsAndYou))
-                                    .displayItems(TinkerCommons::addTabItems)
+                                    .displayItems(unique(TinkerCommons::addTabItems))
                                     .build());
 
   /*

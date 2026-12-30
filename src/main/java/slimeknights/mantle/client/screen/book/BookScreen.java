@@ -490,7 +490,7 @@ public class BookScreen extends Screen {
 
   @Override
   public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-    int mouseButton = event.button();
+    int mouseButton = slimeknights.mantle.platform.client.gui.MouseButtons.fromEvent(event);
     boolean right = false;
 
     double mouseX = this.getMouseX(false);
@@ -519,7 +519,7 @@ public class BookScreen extends Screen {
 
   @Override
   public boolean mouseReleased(MouseButtonEvent event) {
-    int mouseButton = event.button();
+    int mouseButton = slimeknights.mantle.platform.client.gui.MouseButtons.fromEvent(event);
     boolean right = false;
     double mouseX = this.getMouseX(false);
     double mouseY = this.getMouseY();
@@ -543,7 +543,7 @@ public class BookScreen extends Screen {
 
   @Override
   public boolean mouseDragged(MouseButtonEvent event, double dragX, double dragY) {
-    int button = event.button();
+    int button = slimeknights.mantle.platform.client.gui.MouseButtons.fromEvent(event);
     boolean right = false;
     double mouseX = this.getMouseX(false);
     double mouseY = this.getMouseY();

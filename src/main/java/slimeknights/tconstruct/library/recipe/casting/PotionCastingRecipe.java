@@ -105,9 +105,7 @@ public class PotionCastingRecipe implements ICastingRecipe, IMultiRecipe<IDispla
 
   @Override
   public ItemStack assemble(ICastingContainer inv, HolderLookup.Provider access) {
-    ItemStack result = new ItemStack(this.result);
-    result.setTag(inv.getFluidTag());
-    return result;
+    return PotionUtils.setPotion(new ItemStack(this.result), inv.getFluidTag());
   }
 
 
@@ -134,7 +132,7 @@ public class PotionCastingRecipe implements ICastingRecipe, IMultiRecipe<IDispla
       for (FluidStack fluid : potionFluids) {
         displayResults.addAll(results);
         for (ItemStack result : results) {
-          displayFluids.add(new FluidStack(fluid.getFluid(), fluid.getAmount(), result.getTag()));
+          displayFluids.add(new FluidStack(fluid.getFluid(), fluid.getAmount(), PotionUtils.getFluidTag(result)));
         }
       }
       this.displayRecipes = List.of(DisplayCastingRecipe.from(this)

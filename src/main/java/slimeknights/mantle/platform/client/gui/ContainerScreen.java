@@ -5,7 +5,6 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.input.MouseButtonInfo;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -86,18 +85,18 @@ public abstract class ContainerScreen<T extends AbstractContainerMenu> extends A
 
   /** Creates an event for widgets that are not part of the screen */
   public static MouseButtonEvent createEvent(double mouseX, double mouseY, int button) {
-    return new MouseButtonEvent(mouseX, mouseY, new MouseButtonInfo(button, 0));
+    return new MouseButtonEvent(mouseX, mouseY, MouseButtons.toInfo(button, 0));
   }
 
   private MouseButtonEvent event(double mouseX, double mouseY, int button) {
-    return new MouseButtonEvent(mouseX, mouseY, mouseEvent != null ? new MouseButtonInfo(button, mouseEvent.buttonInfo().modifiers()) : new MouseButtonInfo(button, 0));
+    return new MouseButtonEvent(mouseX, mouseY, mouseEvent != null ? MouseButtons.toInfo(button, mouseEvent.buttonInfo().modifiers()) : MouseButtons.toInfo(button, 0));
   }
 
   @Override
   public final boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
     this.mouseEvent = event;
     this.doubleClick = doubleClick;
-    return mouseClicked(event.x(), event.y(), event.button());
+    return mouseClicked(event.x(), event.y(), MouseButtons.fromEvent(event));
   }
 
   public boolean mouseClicked(double mouseX, double mouseY, int button) {
@@ -107,7 +106,7 @@ public abstract class ContainerScreen<T extends AbstractContainerMenu> extends A
   @Override
   public final boolean mouseReleased(MouseButtonEvent event) {
     this.mouseEvent = event;
-    return mouseReleased(event.x(), event.y(), event.button());
+    return mouseReleased(event.x(), event.y(), MouseButtons.fromEvent(event));
   }
 
   public boolean mouseReleased(double mouseX, double mouseY, int button) {
@@ -117,7 +116,7 @@ public abstract class ContainerScreen<T extends AbstractContainerMenu> extends A
   @Override
   public final boolean mouseDragged(MouseButtonEvent event, double dragX, double dragY) {
     this.mouseEvent = event;
-    return mouseDragged(event.x(), event.y(), event.button(), dragX, dragY);
+    return mouseDragged(event.x(), event.y(), MouseButtons.fromEvent(event), dragX, dragY);
   }
 
   public boolean mouseDragged(double mouseX, double mouseY, int button, double dragX, double dragY) {
@@ -156,7 +155,7 @@ public abstract class ContainerScreen<T extends AbstractContainerMenu> extends A
 
   @Override
   protected final boolean hasClickedOutside(double mouseX, double mouseY, int guiLeft, int guiTop) {
-    return hasClickedOutside(mouseX, mouseY, guiLeft, guiTop, mouseEvent != null ? mouseEvent.button() : 0);
+    return hasClickedOutside(mouseX, mouseY, guiLeft, guiTop, mouseEvent != null ? MouseButtons.fromEvent(mouseEvent) : 0);
   }
 
   protected boolean hasClickedOutside(double mouseX, double mouseY, int guiLeft, int guiTop, int button) {

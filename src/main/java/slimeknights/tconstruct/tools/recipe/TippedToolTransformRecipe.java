@@ -66,7 +66,7 @@ public class TippedToolTransformRecipe extends ToolBuildingRecipe {
         }
         // if we found one, set its NBT into the result tool
         if (!stack.isEmpty()) {
-          CompoundTag tag = stack.getTag();
+          CompoundTag tag = PotionUtils.getFluidTag(stack);
           if (tag != null && tag.contains(PotionUtils.TAG_POTION)) {
             tool.getPersistentData().putString(modifier, tag.getStringOr(PotionUtils.TAG_POTION, ""));
           }
@@ -82,7 +82,7 @@ public class TippedToolTransformRecipe extends ToolBuildingRecipe {
       ItemStack result = super.getDisplayOutput().get(0);
       displayOutput = Arrays.stream(ingredients.get(0).getItems())
         .map(stack -> {
-          CompoundTag tag = stack.getTag();
+          CompoundTag tag = PotionUtils.getFluidTag(stack);
           if (tag != null) {
             ItemStack copy = result.copy();
             ToolStack.from(copy).getPersistentData().putString(modifier, tag.getStringOr(PotionUtils.TAG_POTION, ""));

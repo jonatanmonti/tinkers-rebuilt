@@ -79,7 +79,7 @@ tasks.register('runFinalJar', net.fabricmc.loom.task.prod.ClientProductionRunTas
     }
     def extra = providers.gradleProperty('extraMods').getOrNull()
     if (extra != null) {
-        mods.from(fileTree(extra) { include 'flansmod*.jar' })
+        mods.from(fileTree(extra) { include '*.jar' })
     }
 }
 

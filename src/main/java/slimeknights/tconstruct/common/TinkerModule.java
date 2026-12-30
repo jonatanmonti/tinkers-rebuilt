@@ -19,6 +19,8 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTab.TabVisibility;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackLinkedSet;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
@@ -47,6 +49,7 @@ import slimeknights.tconstruct.library.materials.definition.MaterialId;
 import slimeknights.tconstruct.library.recipe.TinkerRecipeTypes;
 
 import java.util.Optional;
+import java.util.Set;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
@@ -146,6 +149,18 @@ public abstract class TinkerModule {
 
 
   /* Creative tab helpers */
+
+  /** Skips stacks already added to the tab. The game crashes on opening the creative inventory if a tab lists the same stack twice. */
+  protected static CreativeModeTab.DisplayItemsGenerator unique(CreativeModeTab.DisplayItemsGenerator generator) {
+    return (parameters, output) -> {
+      Set<ItemStack> added = ItemStackLinkedSet.createTypeAndComponentsSet();
+      generator.accept(parameters, (stack, visibility) -> {
+        if (added.add(stack)) {
+          output.accept(stack, visibility);
+        }
+      });
+    };
+  }
 
   /** Adds an enum object to the given tab */
   protected static void accept(CreativeModeTab.Output output, EnumObject<?,? extends ItemLike> items, TabVisibility visibility) {

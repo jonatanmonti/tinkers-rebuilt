@@ -68,13 +68,13 @@ public class FluidModel {
     if (fluids.isEmpty()) {
       return EMPTY;
     }
-    // calculate bounds
-    float minX = 0;
-    float minY = 0;
-    float minZ = 0;
-    float maxX = 16;
-    float maxY = 16;
-    float maxZ = 16;
+    // calculate bounds, starting from the fluids and not the whole block or tanks that are half a block hide the first half of the fluid
+    float minX = Float.POSITIVE_INFINITY;
+    float minY = Float.POSITIVE_INFINITY;
+    float minZ = Float.POSITIVE_INFINITY;
+    float maxX = Float.NEGATIVE_INFINITY;
+    float maxY = Float.NEGATIVE_INFINITY;
+    float maxZ = Float.NEGATIVE_INFINITY;
     for (FluidCuboid fluid : fluids) {
       Vector3f from = fluid.getFrom();
       Vector3f to = fluid.getTo();

@@ -2,6 +2,8 @@
 
 An unofficial Fabric fork of [Tinkers' Construct](https://github.com/SlimeKnights/TinkersConstruct) and [Mantle](https://github.com/SlimeKnights/Mantle) for Minecraft 26.3.
 
+The code for Minecraft 26.3 is in the `main` branch, and the one for 26.4.1 is in the `26.4.1` branch.
+
 It is **not** made, endorsed or supported by SlimeKnights. Please report problems with this fork [here](https://github.com/jonatanmonti/tinkers-rebuilt/issues), not to them.
 
 ## What this fork adds

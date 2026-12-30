@@ -55,6 +55,28 @@ public class PotionUtils {
     return stack;
   }
 
+  /** Sets the potion in the item from fluid NBT. Fluids keep the potion in their NBT, while items use a component. */
+  public static ItemStack setPotion(ItemStack stack, @Nullable CompoundTag fluidTag) {
+    return setPotion(stack, getPotion(fluidTag));
+  }
+
+  /** Gets the fluid NBT for the potion in the stack, null if it has none */
+  @Nullable
+  public static CompoundTag getFluidTag(ItemStack stack) {
+    Holder<Potion> potion = getPotion(stack);
+    if (potion == null) {
+      return null;
+    }
+    CompoundTag tag = new CompoundTag();
+    tag.putString(TAG_POTION, potion.unwrapKey().orElseThrow().identifier().toString());
+    return tag;
+  }
+
+  /** Gets the name to use in translation keys */
+  public static String getName(@Nullable Holder<Potion> potion) {
+    return potion == null ? "empty" : potion.value().name();
+  }
+
   public static int getColor(ItemStack stack) {
     return getContents(stack).getColor();
   }

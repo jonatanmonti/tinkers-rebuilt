@@ -167,7 +167,7 @@ public final class TinkerTools extends TinkerModule {
   public static final DeferredHolder<CreativeModeTab,CreativeModeTab> tabTools = CREATIVE_TABS.register(
     "tools", () -> FabricCreativeModeTab.builder().title(TConstruct.makeTranslation("itemGroup", "tools"))
       .icon(() -> TinkerTools.pickaxe.get().getRenderTool())
-      .displayItems(TinkerTools::addTabItems)
+      .displayItems(unique(TinkerTools::addTabItems))
       .build());
 
   /** Loot function type for tool add data */

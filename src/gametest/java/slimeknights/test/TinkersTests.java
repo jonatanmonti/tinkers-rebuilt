@@ -217,7 +217,7 @@ public class TinkersTests {
     zombie.setItemSlot(EquipmentSlot.OFFHAND, shield);
     helper.runAfterDelay(2, () -> zombie.startUsingItem(InteractionHand.OFF_HAND));
     helper.runAfterDelay(20, () -> {
-      helper.assertTrue(zombie.isBlocking(), "Shield should be blocking");
+      helper.assertTrue(zombie.isBlocking(), "Shield should be blocking, alive " + zombie.isAlive() + " ticks " + zombie.tickCount + " using " + zombie.isUsingItem() + " health " + zombie.getHealth() + " offhand " + zombie.getOffhandItem() + " effects " + zombie.getActiveEffects() + " fire " + zombie.getRemainingFireTicks() + " at " + helper.relativePos(zombie.blockPosition()) + " last hit " + zombie.getLastDamageSource());
       float health = zombie.getHealth();
       zombie.setYHeadRot(0);
       zombie.hurtServer(helper.getLevel(), helper.getLevel().damageSources().mobAttack(front), 4);

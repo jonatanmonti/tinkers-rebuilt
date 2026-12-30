@@ -22,6 +22,7 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.alchemy.Potion;
 import slimeknights.mantle.platform.legacy.PotionUtils;
 import net.minecraft.world.item.alchemy.Potions;
+import net.minecraft.core.Holder;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.material.Fluid;
@@ -50,7 +51,7 @@ public class PotionBucketItem extends PotionItem {
 
   @Override
   public String getDescriptionId(ItemStack stack) {
-    String bucketKey = getDescriptionId() + ".effect." + PotionUtils.getPotion(stack).value().name();
+    String bucketKey = getDescriptionId() + ".effect." + PotionUtils.getName(PotionUtils.getPotion(stack));
     if (Util.canTranslate(bucketKey)) {
       return bucketKey;
     }
@@ -59,13 +60,16 @@ public class PotionBucketItem extends PotionItem {
 
   @Override
   public Component getName(ItemStack stack) {
-    Potion potion = PotionUtils.getPotion(stack).value();
-    String bucketKey = getDescriptionId() + ".effect." + potion.name();
+    Holder<Potion> potion = PotionUtils.getPotion(stack);
+    if (potion == null) {
+      return Component.translatable(getDescriptionId());
+    }
+    String bucketKey = getDescriptionId() + ".effect." + potion.value().name();
     if (Util.canTranslate(bucketKey)) {
       return Component.translatable(bucketKey);
     }
     // default to filling with the contents
-    return Component.translatable(getDescriptionId() + ".contents", Component.translatable("item.minecraft.potion.effect." + potion.name()));
+    return Component.translatable(getDescriptionId() + ".contents", Component.translatable("item.minecraft.potion.effect." + potion.value().name()));
   }
 
   @Override
@@ -138,7 +142,7 @@ public class PotionBucketItem extends PotionItem {
     @Override
     public FluidStack getFluid() {
       return new FluidStack(((PotionBucketItem)container.getItem()).getFluid(),
-                            FluidType.BUCKET_VOLUME, container.getTag());
+                            FluidType.BUCKET_VOLUME, PotionUtils.getFluidTag(container));
     }
   }
 }

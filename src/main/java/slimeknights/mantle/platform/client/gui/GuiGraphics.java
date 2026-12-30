@@ -89,8 +89,18 @@ public class GuiGraphics {
   }
 
   /** Gets a sprite from the atlas for screens */
+  private static final Identifier[] SPRITE_ATLASES = {AtlasIds.GUI, AtlasIds.ITEMS, AtlasIds.BLOCKS};
+
   public static TextureAtlasSprite getSprite(Identifier name) {
-    return Minecraft.getInstance().getAtlasManager().getAtlasOrThrow(AtlasIds.GUI).getSprite(name);
+    // icons may be items or blocks, which are in other atlases
+    TextureAtlasSprite sprite = null;
+    for (Identifier atlas : SPRITE_ATLASES) {
+      sprite = Minecraft.getInstance().getAtlasManager().getAtlasOrThrow(atlas).getSprite(name);
+      if (sprite.contents().name().equals(name)) {
+        break;
+      }
+    }
+    return sprite;
   }
 
   public void fill(int x1, int y1, int x2, int y2, int color) {

@@ -9,6 +9,7 @@
       "slimeknights.test.MantleTests",
       "slimeknights.test.LegacyTests",
       "slimeknights.test.TinkersTests",
+      "slimeknights.test.FullTests",
       "slimeknights.test.DataTests",
       "slimeknights.test.CompatTests",
       "slimeknights.test.LevelTests"

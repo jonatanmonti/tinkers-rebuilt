@@ -24,14 +24,13 @@ public class PotionFluidType extends FluidType {
 
   @Override
   public String getDescriptionId(FluidStack stack) {
-    return "item.minecraft.potion.effect." + PotionUtils.getPotion(stack.getTag()).value().name();
+    return "item.minecraft.potion.effect." + PotionUtils.getName(PotionUtils.getPotion(stack.getTag()));
   }
 
   @Override
   public ItemStack getBucket(FluidStack fluidStack) {
     ItemStack itemStack = new ItemStack(fluidStack.getFluid().getBucket());
-    itemStack.setTag(fluidStack.getTag());
-    return itemStack;
+    return PotionUtils.setPotion(itemStack, fluidStack.getTag());
   }
 
   /** Creates the potion tag */
@@ -64,15 +63,13 @@ public class PotionFluidType extends FluidType {
   /** Creates a potion bucket for the given potion */
   public static ItemStack potionBucket(ResourceKey<Potion> potion) {
     ItemStack stack = new ItemStack(TinkerFluids.potion);
-    stack.setTag(potionTag(potion.identifier()));
-    return stack;
+    return PotionUtils.setPotion(stack, potionTag(potion.identifier()));
   }
 
   /** Creates a potion bucket for the given potion */
   @SuppressWarnings("deprecation")  // forge registries have nullable keys, like why would you want that?
   public static ItemStack potionBucket(Potion potion) {
     ItemStack stack = new ItemStack(TinkerFluids.potion);
-    stack.setTag(potionTag(BuiltInRegistries.POTION.getKey(potion)));
-    return stack;
+    return PotionUtils.setPotion(stack, potionTag(BuiltInRegistries.POTION.getKey(potion)));
   }
 }

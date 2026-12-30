@@ -30,6 +30,10 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.Vec3;
 import slimeknights.mantle.registration.deferred.PotionDeferredRegister.PotionType;
+import slimeknights.mantle.platform.fluids.FluidStack;
+import slimeknights.mantle.platform.legacy.PotionUtils;
+import slimeknights.tconstruct.fluids.fluids.PotionFluidType;
+import slimeknights.tconstruct.fluids.item.PotionBucketItem;
 import slimeknights.tconstruct.TConstruct;
 import slimeknights.tconstruct.common.TinkerTags;
 import slimeknights.tconstruct.fluids.TinkerFluids;
@@ -105,6 +109,20 @@ public class DataTests {
     helper.assertTrue(stack.is(TinkerFluids.splashBottle.get()), "Wrong splash bottle " + stack);
     stack = brew(helper, stack, Items.DRAGON_BREATH);
     helper.assertTrue(stack.is(TinkerFluids.lingeringBottle.get()), "Wrong lingering bottle " + stack);
+    helper.succeed();
+  }
+
+  @GameTest
+  public void potionFluid(GameTestHelper helper) {
+    // the potion must survive going from the fluid to an item and back
+    ItemStack bucket = PotionFluidType.potionBucket(Potions.SWIFTNESS.value());
+    checkPotion(helper, bucket, TinkerFluids.potion.asItem(), Potions.SWIFTNESS.value());
+    FluidStack fluid = new PotionBucketItem.PotionBucketWrapper(bucket).getFluid();
+    helper.assertTrue(PotionUtils.getPotion(fluid.getTag()) == Potions.SWIFTNESS, "Wrong fluid " + fluid.getTag());
+    checkPotion(helper, fluid.getFluid().getFluidType().getBucket(fluid), TinkerFluids.potion.asItem(), Potions.SWIFTNESS.value());
+    // no potion at all must not crash
+    new ItemStack(TinkerFluids.potion).getHoverName();
+    new FluidStack(TinkerFluids.potion.get(), 50).getDisplayName();
     helper.succeed();
   }
 

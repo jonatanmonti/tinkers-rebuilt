@@ -125,12 +125,25 @@ public class ClientTests implements FabricClientGameTest {
     if (shouldRun("world")) {
       world(context);
     }
-    if (ONLY.equals("world")) {
+    if (shouldRun("tanks")) {
+      SurvivalTests.tanks(context);
+      SurvivalTests.frames(context);
+    }
+    if (shouldRun("survival")) {
+      SurvivalTests.run(context);
+    }
+    if (ONLY.equals("world") || ONLY.equals("survival") || ONLY.equals("tanks")) {
       return;
     }
     try (TestSingleplayerContext game = context.worldBuilder().create()) {
       game.getServer().runCommand("gamemode creative @a");
       BlockPos origin = game.getServer().computeOnServer(server -> server.getPlayerList().getPlayers().getFirst().blockPosition());
+      if (shouldRun("creative")) {
+        CreativeTests.run(context);
+      }
+      if (shouldRun("names")) {
+        names(context);
+      }
       if (shouldRun("items")) {
         items(context);
       }
@@ -139,6 +152,18 @@ public class ClientTests implements FabricClientGameTest {
       }
       if (shouldRun("craft")) {
         craft(context, game, origin);
+      }
+      if (shouldRun("mouse")) {
+        new MouseTests(context, game, origin).run();
+      }
+      if (shouldRun("mouse2")) {
+        new MouseTests(context, game, origin).melter(origin.offset(0, 0, 2));
+      }
+      if (shouldRun("clicks")) {
+        new ScreenTests(context, game, origin).run();
+      }
+      if (shouldRun("keys")) {
+        new KeyTests(context, game, origin).run();
       }
       if (ONLY.contains("gallery")) {
         new GalleryTests(context, game, origin).run();
@@ -259,6 +284,45 @@ public class ClientTests implements FabricClientGameTest {
     }
   }
 
+  /** Everything needs a name that is in the language file */
+  private static void names(ClientGameTestContext context) {
+    List<String> missing = context.computeOnClient(client -> {
+      List<String> list = new java.util.ArrayList<>();
+      for (Item item : BuiltInRegistries.ITEM) {
+        if (!BuiltInRegistries.ITEM.getKey(item).getNamespace().equals("tconstruct")) continue;
+        ItemStack stack = new ItemStack(item);
+        String name = stack.getHoverName().getString();
+        if (name.contains("tconstruct") || name.isBlank()) list.add("item " + name + " " + BuiltInRegistries.ITEM.getKey(item).getPath());
+        for (Component line : stack.getTooltipLines(Item.TooltipContext.of(client.level), client.player, net.minecraft.world.item.TooltipFlag.NORMAL)) {
+          if (line.getString().contains("tconstruct.") || line.getString().contains("mantle.")) list.add("tooltip " + line.getString());
+        }
+      }
+      for (var block : BuiltInRegistries.BLOCK) if (block.getName().getString().contains("tconstruct")) list.add("block " + block.getName().getString());
+      for (var type : BuiltInRegistries.ENTITY_TYPE) if (type.getDescription().getString().contains("tconstruct")) list.add("entity " + type.getDescription().getString());
+      for (var effect : BuiltInRegistries.MOB_EFFECT) if (effect.getDisplayName().getString().contains("tconstruct")) list.add("effect " + effect.getDisplayName().getString());
+      for (var modifier : slimeknights.tconstruct.library.modifiers.ModifierManager.INSTANCE.getAllValues().toList()) {
+        String text = modifier.getDisplayName().getString() + modifier.getDescription().getString();
+        if (text.contains("tconstruct")) list.add("modifier " + text);
+        for (Item item : List.of((Item)TinkerTools.pickaxe.get(), TinkerTools.longbow.get(), TinkerTools.plateArmor.get(ArmorType.CHESTPLATE), TinkerTools.travelersGear.get(ArmorType.BOOTS))) {
+          for (var key : new int[] {0, 1}) {
+            ToolStack tool = ToolStack.from(ToolBuildHandler.buildItemRandomMaterials((IModifiable)item, net.minecraft.util.RandomSource.create(1)));
+            tool.addModifier(modifier.getId(), 2);
+            ItemStack stack = tool.createStack();
+            for (var tooltipKey : slimeknights.mantle.client.TooltipKey.values()) {
+              List<Component> lines = new java.util.ArrayList<>();
+              slimeknights.tconstruct.library.tools.helper.TooltipUtil.addInformation((slimeknights.tconstruct.library.tools.item.IModifiableDisplay)item, stack, client.player, lines, tooltipKey, key == 0 ? net.minecraft.world.item.TooltipFlag.NORMAL : net.minecraft.world.item.TooltipFlag.ADVANCED);
+              for (Component line : lines) if (line.getString().contains("tconstruct.")) list.add("tool " + line.getString());
+            }
+          }
+        }
+      }
+      return list.stream().distinct().toList();
+    });
+    missing.stream().limit(60).forEach(name -> System.out.println("[mouse] unnamed " + name));
+    System.out.println("[mouse] unnamed total " + missing.size());
+    check(missing.isEmpty(), "Without a name: " + missing.size());
+  }
+
   private static void items(ClientGameTestContext context) {
     context.setScreen(() -> new ItemScreen(false));
     context.waitTicks(10);
@@ -278,18 +342,18 @@ public class ClientTests implements FabricClientGameTest {
     });
   }
 
-  private static void set(TestSingleplayerContext game, BlockPos pos, String block) {
+  static void set(TestSingleplayerContext game, BlockPos pos, String block) {
     game.getServer().runCommand("setblock %d %d %d %s".formatted(pos.getX(), pos.getY(), pos.getZ(), block));
   }
 
   /** Does something with a block entity in the server */
   @SuppressWarnings("unchecked")
-  private static <T> void with(TestSingleplayerContext game, BlockPos pos, Consumer<T> action) {
+  static <T> void with(TestSingleplayerContext game, BlockPos pos, Consumer<T> action) {
     game.getServer().runOnServer(server -> action.accept((T)server.overworld().getBlockEntity(pos)));
   }
 
   /** Builds a smeltery and fills all kinds of tanks */
-  private static void smeltery(ClientGameTestContext context, TestSingleplayerContext game, BlockPos o) {
+  static void smeltery(ClientGameTestContext context, TestSingleplayerContext game, BlockPos o) {
     game.getServer().runCommand("time set 6000");
     game.getServer().runCommand("fill %d %d %d %d %d %d air".formatted(o.getX() - 8, o.getY(), o.getZ() + 1, o.getX() + 14, o.getY() + 5, o.getZ() + 14));
     set(game, o.offset(-6, 0, 5), "tconstruct:seared_fuel_tank");
@@ -735,7 +799,7 @@ public class ClientTests implements FabricClientGameTest {
     context.getInput().setCursorPos(window[0] * 482 / 854.0, window[1] * 330 / 480.0);
     context.waitTick();
     shot(context, "book_click_index");
-    context.getInput().pressMouse(0);
+    context.getInput().pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
     context.waitTicks(3);
     check(context.computeOnClient(client -> ((BookScreen)client.gui.screen()).getPage_() > 1), "click in the index did not change the page");
     context.setScreen(() -> null);

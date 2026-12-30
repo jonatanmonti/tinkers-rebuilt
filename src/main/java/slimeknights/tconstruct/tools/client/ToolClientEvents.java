@@ -81,7 +81,7 @@ public class ToolClientEvents {
     wasJumping = isJumping;
 
     // helmet interaction
-    boolean isHelmetInteracting = HELMET_INTERACT.isDown();
+    boolean isHelmetInteracting = isPressed(HELMET_INTERACT);
     if (!wasHelmetInteracting && isHelmetInteracting) {
       TooltipKey key = SafeClientAccess.getTooltipKey();
       if (InteractionHandler.startArmorInteract(player, EquipmentSlot.HEAD, key)) {
@@ -94,7 +94,7 @@ public class ToolClientEvents {
     wasHelmetInteracting = isHelmetInteracting;
 
     // leggings interaction
-    boolean isLeggingsInteracting = LEGGINGS_INTERACT.isDown();
+    boolean isLeggingsInteracting = isPressed(LEGGINGS_INTERACT);
     if (!wasLeggingsInteracting && isLeggingsInteracting) {
       TooltipKey key = SafeClientAccess.getTooltipKey();
       if (InteractionHandler.startArmorInteract(player, EquipmentSlot.LEGS, key)) {
@@ -105,6 +105,15 @@ public class ToolClientEvents {
       TinkerNetwork.getInstance().sendToServer(TinkerControlPacket.STOP_LEGGINGS_INTERACT);
     }
     wasLeggingsInteracting = isLeggingsInteracting;
+  }
+
+  /** Checks if the key is held or was pressed since the last tick, as a quick press can start and end between two ticks */
+  private static boolean isPressed(KeyMapping key) {
+    boolean pressed = key.isDown();
+    while (key.consumeClick()) {
+      pressed = true;
+    }
+    return pressed;
   }
 
   /** Gets how much the speed changes while using an item, 1 is the vanilla speed */
