@@ -25,25 +25,6 @@ public class RegistrationHelper {
   }
 
 
-  /* Wood types */
-
-  /** Wood types to register with the texture atlas */
-  private static final List<WoodType> WOOD_TYPES = new ArrayList<>();
-
-  /** Registers a wood type to be injected into the atlas, should be called before client setup */
-  public static void registerWoodType(WoodType type) {
-    synchronized (WOOD_TYPES) {
-      WOOD_TYPES.add(type);
-      WoodType.register(type);
-    }
-  }
-
-  /** Runs the given consumer for each wood type registered */
-  public static void forEachWoodType(Consumer<WoodType> consumer) {
-    WOOD_TYPES.forEach(consumer);
-  }
-
-
   /* Sign blocks */
 
   /** Sign blocks to use for the block entity valid blocks */

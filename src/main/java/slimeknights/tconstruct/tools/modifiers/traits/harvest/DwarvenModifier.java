@@ -1,9 +1,9 @@
 package slimeknights.tconstruct.tools.modifiers.traits.harvest;
 
+import slimeknights.mantle.platform.common.Clamp;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.TooltipFlag;
@@ -58,7 +58,7 @@ public class DwarvenModifier extends Modifier implements ConditionalStatModifier
     // grants 0 bonus at 64, 1x at -BOOST_DISTANCE, 2x at -2*BOOST_DISTANCE
     // prevents the modifier from getting too explosive in tall worlds, clamp between -6 and 12
     if (y < BOOST_DISTANCE) {
-      float scale = Mth.clamp((BOOST_DISTANCE - y) / BOOST_DISTANCE, 0, 2);
+      float scale = Clamp.clamp((BOOST_DISTANCE - y) / BOOST_DISTANCE, 0, 2);
       return baseSpeed + (entry.getEffectiveLevel() * scale * bonus);
     }
 

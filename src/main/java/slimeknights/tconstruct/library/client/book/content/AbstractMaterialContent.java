@@ -1,5 +1,6 @@
 package slimeknights.tconstruct.library.client.book.content;
 
+import slimeknights.mantle.platform.fluids.FluidType;
 import com.google.common.collect.Lists;
 import com.google.gson.annotations.SerializedName;
 import net.minecraft.ChatFormatting;
@@ -363,7 +364,7 @@ public abstract class AbstractMaterialContent extends PageContent {
         // get a list of all fluids from just visible recipes
         List<FluidStack> filtered = fluids.stream().filter(r -> !r.isHideInBook()).flatMap(recipe -> recipe.getFluids().stream()).toList();
         if (!filtered.isEmpty()) {
-          ItemElement elementItem = new TinkerItemElement(0, 0, 1, filtered.stream().map(fluid -> new ItemStack(fluid.getFluid().getBucket())).toList());
+          ItemElement elementItem = new TinkerItemElement(0, 0, 1, filtered.stream().map(fluid -> new ItemStack(FluidType.getBucketItem(fluid.getFluid()))).toList());
           elementItem.tooltip = List.of(
             CASTABLE,
             Component.translatable(CAST_FROM, filtered.get(0).getDisplayName()).withStyle(ChatFormatting.GRAY)

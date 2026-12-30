@@ -1,5 +1,6 @@
 package slimeknights.mantle.registration;
 
+import slimeknights.mantle.platform.common.Clamp;
 import net.minecraft.world.entity.EntityTypes;
 import slimeknights.mantle.platform.attributes.EntityAttributes;
 import net.minecraft.core.Holder;
@@ -117,7 +118,7 @@ public class MantleAttributes {
       level += 1;
     }
     // ensure the final level is between 0 and 255, valid enchantment range
-    return Mth.clamp(current + level, 0, 255);
+    return Clamp.clamp(current + level, 0, 255);
   }
 
   /** Applies {@link #FORTUNE_BOOST} from the attacker to boost fortune. */

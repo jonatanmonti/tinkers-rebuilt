@@ -42,7 +42,7 @@ public class SlotButtonItem extends Button {
   }
 
   @Override
-  protected void extractContents(GuiGraphicsExtractor extractor, int mouseX, int mouseY, float partialTicks) {
+  protected void extractContents(GuiGraphicsExtractor extractor) {
       GuiGraphics graphics = new GuiGraphics(extractor);
       int x = getX();
       int y = getY();

@@ -1,5 +1,6 @@
 package slimeknights.tconstruct.tools.client;
 
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import slimeknights.mantle.platform.client.gui.GuiGraphics;
 import slimeknights.mantle.platform.client.gui.ContainerScreen;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
@@ -97,12 +98,13 @@ public class ToolContainerScreen extends ContainerScreen<ToolContainerMenu> impl
   }
 
   @Override
-  protected void slotClicked(Slot slot, int slotId, int index, ContainerInput type) {
+  protected void slotClicked(@Nullable SlotWidget widget, int slotId, int index, ContainerInput type) {
+    Slot slot = widget == null ? null : widget.slot();
     // disallow swapping the tool slot
-    if (type == ContainerInput.SWAP && slot.container == menu.getPlayer().getInventory() && slot.getContainerSlot() == menu.getSlotIndex()) {
+    if (type == ContainerInput.SWAP && slot != null && slot.container == menu.getPlayer().getInventory() && slot.getContainerSlot() == menu.getSlotIndex()) {
       return;
     }
-    super.slotClicked(slot, slotId, index, type);
+    super.slotClicked(widget, slotId, index, type);
   }
 
   @Override

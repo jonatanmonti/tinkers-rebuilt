@@ -1,5 +1,6 @@
 package slimeknights.tconstruct.tools.modifiers.loot;
 
+import net.minecraft.world.level.storage.loot.ValidationContext;
 import java.util.Set;
 import slimeknights.tconstruct.shared.TinkerAttributes;
 import net.minecraft.world.entity.LivingEntity;
@@ -9,7 +10,7 @@ import com.mojang.serialization.MapCodec;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.level.storage.loot.LootContext;
 /** Condition to check if the enemy has the chrysophilite modifier */
-public enum ChrysophiliteLootCondition implements LootItemCondition {
+public enum ChrysophiliteLootCondition implements LootItemCondition.ContextUser {
   INSTANCE;
 
   public static final MapCodec<ChrysophiliteLootCondition> CODEC = MapCodec.unit(INSTANCE);
@@ -20,7 +21,7 @@ public enum ChrysophiliteLootCondition implements LootItemCondition {
   }
 
   @Override
-  public Set<ContextKey<?>> getReferencedContextParams() {
+  public Set<ContextKey<?>> requiredContextParams() {
     return Set.of(LootContextParams.THIS_ENTITY);
   }
 
@@ -28,4 +29,7 @@ public enum ChrysophiliteLootCondition implements LootItemCondition {
   public MapCodec<ChrysophiliteLootCondition> codec() {
     return CODEC;
   }
+
+  @Override
+  public void validate(ValidationContext context) {}
 }

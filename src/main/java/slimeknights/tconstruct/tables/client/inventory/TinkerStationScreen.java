@@ -181,7 +181,7 @@ public class TinkerStationScreen extends ToolTableScreen<TinkerStationBlockEntit
     textField.setResponder(this::onNameChanged);
     textField.setValue("");
     addWidget(textField);
-    textField.visible = false;
+    textField.setVisible(false);
     textField.setEditable(false);
 
     int buttonsStyle = this.maxInputs > 3 ? TinkerStationButtonsWidget.METAL_STYLE : TinkerStationButtonsWidget.WOOD_STYLE;
@@ -260,11 +260,11 @@ public class TinkerStationScreen extends ToolTableScreen<TinkerStationBlockEntit
     if (lazyResult == null || (tile.getInputCount() <= 4 && this.getMenu().getSlot(TINKER_SLOT).hasItem())) {
       textField.setEditable(false);
       textField.setValue("");
-      textField.visible = false;
+      textField.setVisible(false);
     } else if (!textField.isEditable) {
       textField.setEditable(true);
       textField.setValue("");
-      textField.visible = true;
+      textField.setVisible(true);
     } else {
       // ensure the text matches
       textField.setValue(tile.getItemName());
@@ -427,9 +427,9 @@ public class TinkerStationScreen extends ToolTableScreen<TinkerStationBlockEntit
     this.buttonsScreen.render(graphics, mouseX, mouseY, partialTicks);
 
     // text field
-    if (textField != null && textField.visible) {
+    if (textField != null && textField.isVisible()) {
       TEXT_BOX.draw(graphics, this.cornerX + 79, this.cornerY + 5);
-      this.textField.extractRenderState(graphics.vanilla(), mouseX, mouseY, partialTicks);
+      this.textField.extractRenderState(graphics.vanilla());
     }
 
     renderArmorStand(graphics);
@@ -518,7 +518,7 @@ public class TinkerStationScreen extends ToolTableScreen<TinkerStationBlockEntit
       updateDisplay();
     }
     if (textField.canConsumeInput()) {
-      textField.keyPressed(new KeyEvent(keyCode, scanCode, modifiers));
+      textField.keyPressed(new KeyEvent(keyCode, scanCode, modifiers, false));
       return true;
     }
     return super.keyPressed(keyCode, scanCode, modifiers);

@@ -2,7 +2,6 @@ package slimeknights.mantle.platform.legacy;
 
 import lombok.Getter;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.dispenser.BlockSource;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -34,10 +33,5 @@ public class ArmorItem extends Item {
 
   public EquipmentSlot getEquipmentSlot() {
     return type.getSlot();
-  }
-
-  /** Equips the stack on the entity in front of the dispenser */
-  public static boolean dispenseArmor(BlockSource source, ItemStack stack) {
-    return net.minecraft.core.dispenser.EquipmentDispenseItemBehavior.dispenseEquipment(source, stack);
   }
 }

@@ -94,6 +94,7 @@ public class ModEntry implements ModInitializer {
     });
     CommonLifecycleEvents.TAGS_LOADED.register((registries, client) -> Platform.EVENT_BUS.post(new TagsUpdatedEvent()));
     ServerLifecycleEvents.SYNC_DATA_PACK_CONTENTS.register((player, joined) -> Platform.EVENT_BUS.post(new OnDatapackSyncEvent(player.level().getServer().getPlayerList(), player)));
+    slimeknights.mantle.platform.common.DispenserBehaviors.init();
     DefaultItemComponentEvents.MODIFY.register(context -> context.modify(FuelItem.class::isInstance, (builder, item) -> {
       int time = ((FuelItem) item).getBurnTime(ItemStack.EMPTY, null);
       if (time > 0) {

@@ -241,10 +241,8 @@ public class BlockDeferredRegister extends EnumDeferredRegister<Block> implement
    * @return Wood object
    */
   public WoodBlockObject registerWood(String name, Function<WoodVariant,BlockBehaviour.Properties> behaviorCreator, boolean flammable) {
-    BlockSetType setType = new BlockSetType(resourceName(name));
+    BlockSetType setType = BlockSetType.DEFAULT_WOOD;
     WoodType woodType = new WoodType(resourceName(name), setType);
-    BlockSetType.register(setType);
-    RegistrationHelper.registerWoodType(woodType);
     Item.Properties itemProps = new Item.Properties();
 
     // many of these are already burnable via tags, but simplier to set them all here

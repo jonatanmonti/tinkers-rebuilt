@@ -6,7 +6,7 @@ import net.minecraft.core.HolderSet;
 import net.minecraft.core.Registry;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.RegistryOps.RegistryInfoLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
@@ -151,7 +151,7 @@ public class RegistryHelper {
   }
 
   /** Fetches the given entry from the given registry info lookup, as it lacks then nice helpers {@link net.minecraft.core.HolderLookup.Provider} contains. */
-  public static <T> Optional<Holder.Reference<T>> lookup(RegistryInfoLookup lookup, ResourceKey<? extends Registry<T>> registry, Identifier name) {
+  public static <T> Optional<Holder.Reference<T>> lookup(HolderGetter.Provider lookup, ResourceKey<? extends Registry<T>> registry, Identifier name) {
     return lookup.lookup(registry).flatMap(info -> info.get(ResourceKey.create(registry, name)));
   }
 }

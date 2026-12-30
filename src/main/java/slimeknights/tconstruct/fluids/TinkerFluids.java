@@ -10,8 +10,7 @@ import slimeknights.mantle.platform.registries.DeferredItem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.dispenser.BlockSource;
 import net.minecraft.core.cauldron.CauldronInteraction;
-import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
-import net.minecraft.core.dispenser.DispenseItemBehavior;
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.syncher.EntityDataSerializer;
 import net.minecraft.sounds.SoundEvents;
@@ -31,7 +30,7 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.DispenserBlock;
+import slimeknights.mantle.platform.common.DispenserBehaviors;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.pathfinder.PathType;
@@ -102,10 +101,10 @@ public final class TinkerFluids extends TinkerModule {
   public static final FluidObject<UnplaceableFluid> powderedSnow = FLUIDS.register("powdered_snow").bucket(() -> Items.POWDER_SNOW_BUCKET).type(powder("powdered_snow").temperature(270)).commonTag().unplacable();
 
   // slime -  note second name parameter is forge tag name
-  public static final FlowingFluidObject<SlimeFluid> earthSlime = FLUIDS.registerSlime("earth_slime", slime("earth_slime").temperature(350)).bucket().block(createEffect(MapColor.GRASS, 0, () -> new MobEffectInstance(TinkerEffects.bouncy.holder(), 5*20))).commonTag("slime").flowing(SlimeFluid.Source::new, SlimeFluid.Flowing::new);
-  public static final FlowingFluidObject<SlimeFluid> skySlime   = FLUIDS.registerSlime("sky_slime",   slime("sky_slime"  ).temperature(310)).bucket().block(createEffect(MapColor.DIAMOND, 0, () -> new MobEffectInstance(TinkerEffects.ricochet.holder(), 5*20))).flowing(SlimeFluid.Source::new, SlimeFluid.Flowing::new);
-  public static final FlowingFluidObject<SlimeFluid> enderSlime = FLUIDS.registerSlime("ender_slime", slime("ender_slime").temperature(370)).bucket().block(createEffect(MapColor.COLOR_PURPLE, 0, () -> new MobEffectInstance(TinkerEffects.enderference.holder(), 5 * 20))).flowing(SlimeFluid.Source::new, SlimeFluid.Flowing::new);
-  public static final FlowingFluidObject<SlimeFluid> magma      = FLUIDS.registerSlime("magma",       slime("magma").temperature(600).lightLevel(3)).bucket().commonTag().block(createBurning(MapColor.NETHER, 3, 8, 3f)).flowing(SlimeFluid.Source::new, SlimeFluid.Flowing::new);
+  public static final FlowingFluidObject<SlimeFluid> earthSlime = FLUIDS.registerSlime("earth_slime", slime("earth_slime").temperature(350)).bucket().block(createEffect(MapColor.GRASS, 0, () -> new MobEffectInstance(TinkerEffects.bouncy.holder(), 5*20))).commonTag("slime").flowing(SlimeFluid::new);
+  public static final FlowingFluidObject<SlimeFluid> skySlime   = FLUIDS.registerSlime("sky_slime",   slime("sky_slime"  ).temperature(310)).bucket().block(createEffect(MapColor.DIAMOND, 0, () -> new MobEffectInstance(TinkerEffects.ricochet.holder(), 5*20))).flowing(SlimeFluid::new);
+  public static final FlowingFluidObject<SlimeFluid> enderSlime = FLUIDS.registerSlime("ender_slime", slime("ender_slime").temperature(370)).bucket().block(createEffect(MapColor.COLOR_PURPLE, 0, () -> new MobEffectInstance(TinkerEffects.enderference.holder(), 5 * 20))).flowing(SlimeFluid::new);
+  public static final FlowingFluidObject<SlimeFluid> magma      = FLUIDS.registerSlime("magma",       slime("magma").temperature(600).lightLevel(3)).bucket().commonTag().block(createBurning(MapColor.NETHER, 3, 8, 3f)).flowing(SlimeFluid::new);
   public static final FlowingFluidObject<InvertedFluid> ichor   = FLUIDS.registerSlime("ichor").type(() -> new SlimeFluidType.Inverted(slime("ichor").temperature(1000).density(-1600))).bucket().block(MapColor.COLOR_ORANGE, 0).invertedFlowing();
   public static final EnumObject<SlimeType, Fluid> slime = EnumObject.<SlimeType,Fluid>builder(SlimeType.class).put(SlimeType.EARTH, earthSlime).put(SlimeType.SKY, skySlime).put(SlimeType.ENDER, enderSlime).put(SlimeType.ICHOR, ichor).build();
   // bottles of slime
@@ -234,7 +233,7 @@ public final class TinkerFluids extends TinkerModule {
   private static FluidType.Properties powder(String name) {
     return FluidType.Properties.create().descriptionId(TConstruct.makeDescriptionId("fluid", name))
                                .sound(SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL_POWDER_SNOW)
-                               .sound(SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY_POWDER_SNOW);
+                               .sound(SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY_POWDER_SNOW.value());
   }
 
   /** Creates a builder for a hot with sounds and description */
@@ -259,99 +258,83 @@ public final class TinkerFluids extends TinkerModule {
     });
 
     // dispense buckets
-    DispenseItemBehavior dispenseBucket = new DefaultDispenseItemBehavior() {
-      private final DefaultDispenseItemBehavior defaultDispenseItemBehavior = new DefaultDispenseItemBehavior();
-
-      @Override
-      public ItemStack execute(BlockSource source, ItemStack stack) {
-        DispensibleContainerItem container = (DispensibleContainerItem)stack.getItem();
-        BlockPos blockpos = source.pos().relative(source.state().getValue(DispenserBlock.FACING));
-        Level level = source.level();
-        if (container.emptyContents(null, level, blockpos, null)) {
-          container.checkExtraContent(null, level, stack, blockpos);
-          return new ItemStack(Items.BUCKET);
-        } else {
-          return this.defaultDispenseItemBehavior.dispense(source, stack);
-        }
-      }
-    };
     event.enqueueWork(() -> {
       // slime
-      DispenserBlock.registerBehavior(venom, dispenseBucket);
-      DispenserBlock.registerBehavior(earthSlime, dispenseBucket);
-      DispenserBlock.registerBehavior(skySlime, dispenseBucket);
-      DispenserBlock.registerBehavior(enderSlime, dispenseBucket);
-      DispenserBlock.registerBehavior(magma, dispenseBucket);
+      DispenserBehaviors.register(venom, DispenseBehaviorIds.FILLED_BUCKET);
+      DispenserBehaviors.register(earthSlime, DispenseBehaviorIds.FILLED_BUCKET);
+      DispenserBehaviors.register(skySlime, DispenseBehaviorIds.FILLED_BUCKET);
+      DispenserBehaviors.register(enderSlime, DispenseBehaviorIds.FILLED_BUCKET);
+      DispenserBehaviors.register(magma, DispenseBehaviorIds.FILLED_BUCKET);
       // foods
-      DispenserBlock.registerBehavior(honey, dispenseBucket);
-      DispenserBlock.registerBehavior(beetrootSoup, dispenseBucket);
-      DispenserBlock.registerBehavior(mushroomStew, dispenseBucket);
-      DispenserBlock.registerBehavior(rabbitStew, dispenseBucket);
-      DispenserBlock.registerBehavior(meatSoup, dispenseBucket);
+      DispenserBehaviors.register(honey, DispenseBehaviorIds.FILLED_BUCKET);
+      DispenserBehaviors.register(beetrootSoup, DispenseBehaviorIds.FILLED_BUCKET);
+      DispenserBehaviors.register(mushroomStew, DispenseBehaviorIds.FILLED_BUCKET);
+      DispenserBehaviors.register(rabbitStew, DispenseBehaviorIds.FILLED_BUCKET);
+      DispenserBehaviors.register(meatSoup, DispenseBehaviorIds.FILLED_BUCKET);
       // base molten fluids
-      DispenserBlock.registerBehavior(searedStone, dispenseBucket);
-      DispenserBlock.registerBehavior(scorchedStone, dispenseBucket);
-      DispenserBlock.registerBehavior(moltenClay, dispenseBucket);
-      DispenserBlock.registerBehavior(moltenGlass, dispenseBucket);
-      DispenserBlock.registerBehavior(liquidSoul, dispenseBucket);
-      DispenserBlock.registerBehavior(moltenPorcelain, dispenseBucket);
-      DispenserBlock.registerBehavior(moltenObsidian, dispenseBucket);
-      DispenserBlock.registerBehavior(moltenEnder, dispenseBucket);
-      DispenserBlock.registerBehavior(blazingBlood, dispenseBucket);
+      DispenserBehaviors.register(searedStone, DispenseBehaviorIds.FILLED_BUCKET);
+      DispenserBehaviors.register(scorchedStone, DispenseBehaviorIds.FILLED_BUCKET);
+      DispenserBehaviors.register(moltenClay, DispenseBehaviorIds.FILLED_BUCKET);
+      DispenserBehaviors.register(moltenGlass, DispenseBehaviorIds.FILLED_BUCKET);
+      DispenserBehaviors.register(liquidSoul, DispenseBehaviorIds.FILLED_BUCKET);
+      DispenserBehaviors.register(moltenPorcelain, DispenseBehaviorIds.FILLED_BUCKET);
+      DispenserBehaviors.register(moltenObsidian, DispenseBehaviorIds.FILLED_BUCKET);
+      DispenserBehaviors.register(moltenEnder, DispenseBehaviorIds.FILLED_BUCKET);
+      DispenserBehaviors.register(blazingBlood, DispenseBehaviorIds.FILLED_BUCKET);
       // ores
-      DispenserBlock.registerBehavior(moltenEmerald, dispenseBucket);
-      DispenserBlock.registerBehavior(moltenQuartz, dispenseBucket);
-      DispenserBlock.registerBehavior(moltenAmethyst, dispenseBucket);
-      DispenserBlock.registerBehavior(moltenDiamond, dispenseBucket);
-      DispenserBlock.registerBehavior(moltenDebris, dispenseBucket);
+      DispenserBehaviors.register(moltenEmerald, DispenseBehaviorIds.FILLED_BUCKET);
+      DispenserBehaviors.register(moltenQuartz, DispenseBehaviorIds.FILLED_BUCKET);
+      DispenserBehaviors.register(moltenAmethyst, DispenseBehaviorIds.FILLED_BUCKET);
+      DispenserBehaviors.register(moltenDiamond, DispenseBehaviorIds.FILLED_BUCKET);
+      DispenserBehaviors.register(moltenDebris, DispenseBehaviorIds.FILLED_BUCKET);
       // metal ores
-      DispenserBlock.registerBehavior(moltenIron, dispenseBucket);
-      DispenserBlock.registerBehavior(moltenGold, dispenseBucket);
-      DispenserBlock.registerBehavior(moltenCopper, dispenseBucket);
-      DispenserBlock.registerBehavior(moltenCobalt, dispenseBucket);
+      DispenserBehaviors.register(moltenIron, DispenseBehaviorIds.FILLED_BUCKET);
+      DispenserBehaviors.register(moltenGold, DispenseBehaviorIds.FILLED_BUCKET);
+      DispenserBehaviors.register(moltenCopper, DispenseBehaviorIds.FILLED_BUCKET);
+      DispenserBehaviors.register(moltenCobalt, DispenseBehaviorIds.FILLED_BUCKET);
       // alloys
-      DispenserBlock.registerBehavior(moltenSlimesteel, dispenseBucket);
-      DispenserBlock.registerBehavior(moltenAmethystBronze, dispenseBucket);
-      DispenserBlock.registerBehavior(moltenRoseGold, dispenseBucket);
-      DispenserBlock.registerBehavior(moltenPigIron, dispenseBucket);
-      DispenserBlock.registerBehavior(moltenManyullyn, dispenseBucket);
-      DispenserBlock.registerBehavior(moltenHepatizon, dispenseBucket);
-      DispenserBlock.registerBehavior(moltenQueensSlime, dispenseBucket);
-      DispenserBlock.registerBehavior(moltenSoulsteel, dispenseBucket);
-      DispenserBlock.registerBehavior(moltenNetherite, dispenseBucket);
-      DispenserBlock.registerBehavior(moltenKnightslime, dispenseBucket);
+      DispenserBehaviors.register(moltenSlimesteel, DispenseBehaviorIds.FILLED_BUCKET);
+      DispenserBehaviors.register(moltenAmethystBronze, DispenseBehaviorIds.FILLED_BUCKET);
+      DispenserBehaviors.register(moltenRoseGold, DispenseBehaviorIds.FILLED_BUCKET);
+      DispenserBehaviors.register(moltenPigIron, DispenseBehaviorIds.FILLED_BUCKET);
+      DispenserBehaviors.register(moltenManyullyn, DispenseBehaviorIds.FILLED_BUCKET);
+      DispenserBehaviors.register(moltenHepatizon, DispenseBehaviorIds.FILLED_BUCKET);
+      DispenserBehaviors.register(moltenQueensSlime, DispenseBehaviorIds.FILLED_BUCKET);
+      DispenserBehaviors.register(moltenSoulsteel, DispenseBehaviorIds.FILLED_BUCKET);
+      DispenserBehaviors.register(moltenNetherite, DispenseBehaviorIds.FILLED_BUCKET);
+      DispenserBehaviors.register(moltenKnightslime, DispenseBehaviorIds.FILLED_BUCKET);
       // compat ores
-      DispenserBlock.registerBehavior(moltenTin, dispenseBucket);
-      DispenserBlock.registerBehavior(moltenAluminum, dispenseBucket);
-      DispenserBlock.registerBehavior(moltenLead, dispenseBucket);
-      DispenserBlock.registerBehavior(moltenSilver, dispenseBucket);
-      DispenserBlock.registerBehavior(moltenNickel, dispenseBucket);
-      DispenserBlock.registerBehavior(moltenZinc, dispenseBucket);
-      DispenserBlock.registerBehavior(moltenPlatinum, dispenseBucket);
-      DispenserBlock.registerBehavior(moltenTungsten, dispenseBucket);
-      DispenserBlock.registerBehavior(moltenOsmium, dispenseBucket);
-      DispenserBlock.registerBehavior(moltenUranium, dispenseBucket);
-      DispenserBlock.registerBehavior(moltenChromium, dispenseBucket);
-      DispenserBlock.registerBehavior(moltenCadmium, dispenseBucket);
+      DispenserBehaviors.register(moltenTin, DispenseBehaviorIds.FILLED_BUCKET);
+      DispenserBehaviors.register(moltenAluminum, DispenseBehaviorIds.FILLED_BUCKET);
+      DispenserBehaviors.register(moltenLead, DispenseBehaviorIds.FILLED_BUCKET);
+      DispenserBehaviors.register(moltenSilver, DispenseBehaviorIds.FILLED_BUCKET);
+      DispenserBehaviors.register(moltenNickel, DispenseBehaviorIds.FILLED_BUCKET);
+      DispenserBehaviors.register(moltenZinc, DispenseBehaviorIds.FILLED_BUCKET);
+      DispenserBehaviors.register(moltenPlatinum, DispenseBehaviorIds.FILLED_BUCKET);
+      DispenserBehaviors.register(moltenTungsten, DispenseBehaviorIds.FILLED_BUCKET);
+      DispenserBehaviors.register(moltenOsmium, DispenseBehaviorIds.FILLED_BUCKET);
+      DispenserBehaviors.register(moltenUranium, DispenseBehaviorIds.FILLED_BUCKET);
+      DispenserBehaviors.register(moltenChromium, DispenseBehaviorIds.FILLED_BUCKET);
+      DispenserBehaviors.register(moltenCadmium, DispenseBehaviorIds.FILLED_BUCKET);
       // compat alloys
-      DispenserBlock.registerBehavior(moltenBronze, dispenseBucket);
-      DispenserBlock.registerBehavior(moltenBrass, dispenseBucket);
-      DispenserBlock.registerBehavior(moltenElectrum, dispenseBucket);
-      DispenserBlock.registerBehavior(moltenInvar, dispenseBucket);
-      DispenserBlock.registerBehavior(moltenConstantan, dispenseBucket);
-      DispenserBlock.registerBehavior(moltenPewter, dispenseBucket);
-      DispenserBlock.registerBehavior(moltenSteel, dispenseBucket);
+      DispenserBehaviors.register(moltenBronze, DispenseBehaviorIds.FILLED_BUCKET);
+      DispenserBehaviors.register(moltenBrass, DispenseBehaviorIds.FILLED_BUCKET);
+      DispenserBehaviors.register(moltenElectrum, DispenseBehaviorIds.FILLED_BUCKET);
+      DispenserBehaviors.register(moltenInvar, DispenseBehaviorIds.FILLED_BUCKET);
+      DispenserBehaviors.register(moltenConstantan, DispenseBehaviorIds.FILLED_BUCKET);
+      DispenserBehaviors.register(moltenPewter, DispenseBehaviorIds.FILLED_BUCKET);
+      DispenserBehaviors.register(moltenSteel, DispenseBehaviorIds.FILLED_BUCKET);
       // mod-specific compat alloys
-      DispenserBlock.registerBehavior(moltenEnderium, dispenseBucket);
-      DispenserBlock.registerBehavior(moltenLumium, dispenseBucket);
-      DispenserBlock.registerBehavior(moltenSignalum, dispenseBucket);
-      DispenserBlock.registerBehavior(moltenRefinedGlowstone, dispenseBucket);
-      DispenserBlock.registerBehavior(moltenRefinedObsidian, dispenseBucket);
-      DispenserBlock.registerBehavior(moltenNicrosil, dispenseBucket);
-      DispenserBlock.registerBehavior(moltenDuralumin, dispenseBucket);
-      DispenserBlock.registerBehavior(moltenBendalloy, dispenseBucket);
-      DispenserBlock.registerBehavior(moltenSteeleaf, dispenseBucket);
-      DispenserBlock.registerBehavior(fieryLiquid, dispenseBucket);
+      DispenserBehaviors.register(moltenEnderium, DispenseBehaviorIds.FILLED_BUCKET);
+      DispenserBehaviors.register(moltenLumium, DispenseBehaviorIds.FILLED_BUCKET);
+      DispenserBehaviors.register(moltenSignalum, DispenseBehaviorIds.FILLED_BUCKET);
+      DispenserBehaviors.register(moltenRefinedGlowstone, DispenseBehaviorIds.FILLED_BUCKET);
+      DispenserBehaviors.register(moltenRefinedObsidian, DispenseBehaviorIds.FILLED_BUCKET);
+      DispenserBehaviors.register(moltenNicrosil, DispenseBehaviorIds.FILLED_BUCKET);
+      DispenserBehaviors.register(moltenDuralumin, DispenseBehaviorIds.FILLED_BUCKET);
+      DispenserBehaviors.register(moltenBendalloy, DispenseBehaviorIds.FILLED_BUCKET);
+      DispenserBehaviors.register(moltenSteeleaf, DispenseBehaviorIds.FILLED_BUCKET);
+      DispenserBehaviors.register(fieryLiquid, DispenseBehaviorIds.FILLED_BUCKET);
 
       // brew congealed slime into bottles to get slime bottles, easy melting
       for (SlimeType slime : SlimeType.values()) {

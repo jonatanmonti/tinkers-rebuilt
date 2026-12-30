@@ -7,11 +7,10 @@ import net.fabricmc.fabric.api.client.rendering.v1.hud.HudStatusBarHeightRegistr
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.AttackIndicatorStatus;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.ChatScreen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -51,7 +50,7 @@ public class MantleHud {
     HudElementRegistry.attachElementAfter(VanillaHudElements.HOTBAR, Mantle.getResource("offhand_hotbar"), MantleHud::offhandHotbar);
     HudElementRegistry.attachElementAfter(VanillaHudElements.CROSSHAIR, Mantle.getResource("gauge_tooltip"), MantleHud::gaugeTooltip);
     ExtraHeartRenderHandler hearts = new ExtraHeartRenderHandler();
-    HudElementRegistry.replaceElement(VanillaHudElements.HEALTH_BAR, original -> (graphics, delta) -> (ExtraHeartRenderHandler.isEnabled() ? hearts : original).extractRenderState(graphics, delta));
+    HudElementRegistry.replaceElement(VanillaHudElements.HEALTH_BAR, original -> graphics -> (ExtraHeartRenderHandler.isEnabled() ? hearts : original).extractRenderState(graphics));
     HudStatusBarHeightRegistry.replaceLeft(VanillaHudElements.HEALTH_BAR, original -> player -> ExtraHeartRenderHandler.isEnabled() ? ExtraHeartRenderHandler.getHeight(player) : original.getStatusBarHeight(player));
   }
 
@@ -64,19 +63,19 @@ public class MantleHud {
   }
 
   /** Renders the offhand attack indicator above the crosshair */
-  private static void offhandCrosshair(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
+  private static void offhandCrosshair(GuiGraphicsExtractor graphics) {
     Minecraft minecraft = Minecraft.getInstance();
     float cooldown = getCooldown(minecraft, AttackIndicatorStatus.CROSSHAIR);
     if (cooldown < 1 && minecraft.options.getCameraType().isFirstPerson()) {
       int y = graphics.guiHeight() / 2 - 14 + 2 * (graphics.guiHeight() % 2);
       int x = graphics.guiWidth() / 2 - 8;
-      graphics.blitSprite(RenderPipelines.CROSSHAIR, CROSSHAIR_BACKGROUND, x, y, 16, 4);
-      graphics.blitSprite(RenderPipelines.CROSSHAIR, CROSSHAIR_PROGRESS, 16, 4, 0, 0, x, y, Math.min((int)(cooldown * 17), 16), 4);
+      graphics.blitSprite(GuiPipeline.CROSSHAIR, CROSSHAIR_BACKGROUND, x, y, 16, 4);
+      graphics.blitSprite(GuiPipeline.CROSSHAIR, CROSSHAIR_PROGRESS, 16, 4, 0, 0, x, y, Math.min((int)(cooldown * 17), 16), 4);
     }
   }
 
   /** Renders the offhand attack indicator next to the hotbar */
-  private static void offhandHotbar(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
+  private static void offhandHotbar(GuiGraphicsExtractor graphics) {
     Minecraft minecraft = Minecraft.getInstance();
     float cooldown = getCooldown(minecraft, AttackIndicatorStatus.HOTBAR);
     if (cooldown < 1 && minecraft.getCameraEntity() == minecraft.player) {
@@ -85,13 +84,13 @@ public class MantleHud {
       // opposite of the vanilla hand location, extra bit to offset past the offhand slot
       int x = minecraft.player.getMainArm() == HumanoidArm.RIGHT ? center - 91 - 22 - 32 : center + 91 + 6 + 32;
       int height = Math.min((int)(cooldown * 19), 18);
-      graphics.blitSprite(RenderPipelines.GUI_TEXTURED, HOTBAR_BACKGROUND, x, y, 18, 18);
-      graphics.blitSprite(RenderPipelines.GUI_TEXTURED, HOTBAR_PROGRESS, 18, 18, 0, 18 - height, x, y + 18 - height, 18, height);
+      graphics.blitSprite(GuiPipeline.TEXTURED, HOTBAR_BACKGROUND, x, y, 18, 18);
+      graphics.blitSprite(GuiPipeline.TEXTURED, HOTBAR_PROGRESS, 18, 18, 0, 18 - height, x, y + 18 - height, 18, height);
     }
   }
 
   /** Renders the tooltip when targeting the gauge block */
-  private static void gaugeTooltip(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
+  private static void gaugeTooltip(GuiGraphicsExtractor graphics) {
     Minecraft minecraft = Minecraft.getInstance();
     // must not be in a screen, though chat is fine
     if (minecraft.gui.screen() != null && !(minecraft.gui.screen() instanceof ChatScreen)) {
@@ -138,6 +137,6 @@ public class MantleHud {
     List<ClientTooltipComponent> lines = tooltip.stream().map(line -> ClientTooltipComponent.create(line.getVisualOrderText())).toList();
     // no screen is open, so nothing would draw the delayed tooltips
     graphics.nextStratum();
-    graphics.tooltip(minecraft.font, lines, graphics.guiWidth() / 2, graphics.guiHeight() / 2, DefaultTooltipPositioner.INSTANCE, null, false);
+    graphics.tooltip(minecraft.font, lines, graphics.guiWidth() / 2, graphics.guiHeight() / 2, DefaultTooltipPositioner.INSTANCE, null, 0);
   }
 }

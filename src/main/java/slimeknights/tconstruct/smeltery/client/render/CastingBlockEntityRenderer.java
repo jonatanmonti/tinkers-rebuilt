@@ -1,7 +1,7 @@
 package slimeknights.tconstruct.smeltery.client.render;
 
+import slimeknights.mantle.platform.common.Clamp;
 import net.minecraft.util.ARGB;
-import net.minecraft.util.Mth;
 import com.mojang.blaze3d.vertex.PoseStack;
 import slimeknights.mantle.platform.client.render.RenderRecorder;
 import slimeknights.mantle.platform.client.render.RecordingBlockEntityRenderer;
@@ -82,8 +82,8 @@ public class CastingBlockEntityRenderer implements RecordingBlockEntityRenderer<
             if (itemOpacity > 0 && output.isEmpty()) {
               output = casting.getRecipeOutput();
               // fade the item in, while the color goes from hot to normal
-              int heat = Mth.clamp(fluidOpacity, 0, 0xFF);
-              color = ARGB.color(Mth.clamp(itemOpacity, 0, 0xFF), 0xFF - (heat * (0xFF - 0xB0) / 0xFF), 0xFF - (heat * (0xFF - 0x60) / 0xFF), 0xFF - (heat * (0xFF - 0x20) / 0xFF));
+              int heat = Clamp.clamp(fluidOpacity, 0, 0xFF);
+              color = ARGB.color(Clamp.clamp(itemOpacity, 0, 0xFF), 0xFF - (heat * (0xFF - 0xB0) / 0xFF), 0xFF - (heat * (0xFF - 0x60) / 0xFF), 0xFF - (heat * (0xFF - 0x20) / 0xFF));
             }
             RenderingHelper.renderItem(matrices, buffer, output, outputModel, light, color);
           }

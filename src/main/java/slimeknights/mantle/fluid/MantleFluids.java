@@ -2,9 +2,7 @@ package slimeknights.mantle.fluid;
 
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.dispenser.BlockSource;
-import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
-import net.minecraft.core.dispenser.DispenseItemBehavior;
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -16,12 +14,12 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.block.LayeredCauldronBlock;
 import net.minecraft.world.level.material.MapColor;
 import slimeknights.mantle.platform.event.IEventBus;
 import slimeknights.mantle.platform.event.SubscribeEvent;
 import slimeknights.mantle.platform.capabilities.Capabilities;
+import slimeknights.mantle.platform.common.DispenserBehaviors;
 import slimeknights.mantle.platform.common.SoundActions;
 import slimeknights.mantle.platform.fluids.BaseFlowingFluid;
 import slimeknights.mantle.platform.fluids.FluidStack;
@@ -73,14 +71,14 @@ public class MantleFluids {
   /** Powder snow fluid for {@link Items#POWDER_SNOW_BUCKET}. Use {@link #registerPowderSnow(IEventBus)} to enable. */
   public static final FluidObject<UnplaceableFluid> powderSnow = POWDER_SNOW_REGISTER.register("powder_snow").bucket(() -> Items.POWDER_SNOW_BUCKET).type(mantle("powder_snow")
     .sound(SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL_POWDER_SNOW)
-    .sound(SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY_POWDER_SNOW)
+    .sound(SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY_POWDER_SNOW.value())
     .temperature(270)
   ).commonTag().unplacable();
 
   /** Honey fluid for {@link Items#HONEY_BOTTLE}. Use {@link #registerHoney(IEventBus)} to enable. */
   public static FlowingFluidObject<BaseFlowingFluid> honey = HONEY_REGISTER.register("honey").type(mantle("honey")
-    .sound(SoundActions.BUCKET_FILL, SoundEvents.HONEY_BLOCK_BREAK)
-    .sound(SoundActions.BUCKET_EMPTY, SoundEvents.HONEY_BLOCK_PLACE)
+    .sound(SoundActions.BUCKET_FILL, SoundEvents.HONEY_BLOCK.breakSound().orElseThrow().value())
+    .sound(SoundActions.BUCKET_EMPTY, SoundEvents.HONEY_BLOCK.placeSound().orElseThrow().value())
     .temperature(301).motionScale(0.002).canExtinguish(true)
   ).tickRate(50).bucket().block(MobEffectLiquidBlock.createEffect(MapColor.COLOR_ORANGE, 0, () -> new MobEffectInstance(MobEffects.SLOWNESS, 5*20, 1))).commonTag().flowing();
 
@@ -133,28 +131,10 @@ public class MantleFluids {
 
   /* Events */
 
-  /** Dispenser behavior for a bucket. */
-  public static DispenseItemBehavior DISPENSE_BUCKET = new DefaultDispenseItemBehavior() {
-    private final DefaultDispenseItemBehavior defaultDispenseItemBehavior = new DefaultDispenseItemBehavior();
-
-    @Override
-    public ItemStack execute(BlockSource source, ItemStack stack) {
-      DispensibleContainerItem container = (DispensibleContainerItem)stack.getItem();
-      BlockPos pos = source.pos().relative(source.state().getValue(DispenserBlock.FACING));
-      Level level = source.level();
-      if (container.emptyContents(null, level, pos, null)) {
-        container.checkExtraContent(null, level, stack, pos);
-        return new ItemStack(Items.BUCKET);
-      } else {
-        return this.defaultDispenseItemBehavior.dispense(source, stack);
-      }
-    }
-  };
-
   /** Registers dispenser behavior for the given fluid */
   private static void registerDispenser(FlowingFluidObject<?> fluid) {
     if (fluid.isBound()) {
-      DispenserBlock.registerBehavior(fluid, DISPENSE_BUCKET);
+      DispenserBehaviors.register(fluid, DispenseBehaviorIds.FILLED_BUCKET);
     }
   }
 

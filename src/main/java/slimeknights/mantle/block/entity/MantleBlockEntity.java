@@ -1,5 +1,6 @@
 package slimeknights.mantle.block.entity;
 
+import net.minecraft.core.HolderGetter;
 import slimeknights.mantle.block.InventoryBlock;
 import slimeknights.mantle.platform.model.ModelData;
 import slimeknights.mantle.client.SafeClientAccess;
@@ -66,7 +67,7 @@ public class MantleBlockEntity extends BlockEntity implements RenderDataBlockEnt
   }
 
   /**
-   * Write to NBT that is synced to the client in {@link #getUpdateTag(Provider)} and in {@link #saveAdditional(CompoundTag, Provider)}
+   * Write to NBT that is synced to the client in {@link #getUpdateTag(HolderGetter.Provider)} and in {@link #saveAdditional(CompoundTag, Provider)}
    *
    * @param nbt         NBT
    * @param registries  Registry access for saving
@@ -79,9 +80,9 @@ public class MantleBlockEntity extends BlockEntity implements RenderDataBlockEnt
   protected void saveSynced(CompoundTag nbt) {}
 
   @Override
-  public CompoundTag getUpdateTag(Provider registries) {
+  public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
     CompoundTag nbt = new CompoundTag();
-    saveSynced(nbt, registries);
+    saveSynced(nbt, registries());
     return nbt;
   }
 
@@ -122,12 +123,13 @@ public class MantleBlockEntity extends BlockEntity implements RenderDataBlockEnt
   protected final void loadAdditional(ValueInput input) {
     super.loadAdditional(input);
     if (input instanceof TagValueInput tagInput) {
-      loadAdditional(tagInput.input, input.lookup());
+      // the level is not set while loading, so prefer the registries from the input
+      loadAdditional(tagInput.input, input.lookup() instanceof Provider lookup ? lookup : registries());
     }
   }
 
   /** Gets the registries for saving */
-  private Provider registries() {
+  protected final Provider registries() {
     return level != null ? level.registryAccess() : SafeClientAccess.getRegistryAccess();
   }
 

@@ -1,5 +1,6 @@
 package slimeknights.tconstruct.shared.block;
 
+import slimeknights.mantle.platform.common.DyeColors;
 import net.minecraft.world.level.block.BeaconBeamBlock;
 import net.minecraft.world.level.block.TransparentBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -22,8 +23,8 @@ public class ClearStainedGlassBlock extends TransparentBlock implements BeaconBe
 
   /** Gets the color for beacon beams */
   @Override
-  public DyeColor getColor() {
-    return this.glassColor.getDye();
+  public int getColor() {
+    return DyeColors.getTexture(this.glassColor.getDye());
   }
 
   /** Enum used for registration of this and the pane block */

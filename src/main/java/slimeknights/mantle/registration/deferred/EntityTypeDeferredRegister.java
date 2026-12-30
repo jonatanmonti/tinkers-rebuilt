@@ -81,6 +81,6 @@ public class EntityTypeDeferredRegister extends DeferredRegister<EntityType<?>> 
    */
   public <T extends Mob> EntityObject<T> registerWithEgg(String name, Supplier<EntityType.Builder<T>> sup) {
     DeferredEntity<T> object = registerNoEgg(name, sup);
-    return new EntityObject<>(object, itemRegistry.register(name + "_spawn_egg", () -> new SpawnEggItem(new Item.Properties().spawnEgg(object.get()))));
+    return new EntityObject<>(object, itemRegistry.register(name + "_spawn_egg", () -> new SpawnEggItem(new Item.Properties().spawns(object.get()).dispensed(net.minecraft.core.dispenser.DispenseBehaviorIds.SPAWN_EGG))));
   }
 }

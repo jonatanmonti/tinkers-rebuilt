@@ -1,5 +1,6 @@
 package slimeknights.tconstruct.library.client.book.content;
 
+import slimeknights.mantle.platform.common.Clamp;
 import slimeknights.mantle.client.book.RecipeDisplayHelper;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.Lists;
@@ -9,7 +10,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.Mth;
 import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -169,8 +169,8 @@ public class ContentTool extends PageContent {
 
         // if we have a shaped recipe, display slots in order
         if (craftingRecipe.isShaped()) {
-          int width = Mth.clamp(craftingRecipe.width() - 1, 0, 2);
-          this.imgSlots = IMG_SLOTS_SHAPED[Mth.clamp(craftingRecipe.height() - 1, 0, 2)][width];
+          int width = Clamp.clamp(craftingRecipe.width() - 1, 0, 2);
+          this.imgSlots = IMG_SLOTS_SHAPED[Clamp.clamp(craftingRecipe.height() - 1, 0, 2)][width];
           this.slotPos = SLOTS_WIDTH[width];
         }
       } else {

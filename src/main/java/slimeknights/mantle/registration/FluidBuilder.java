@@ -82,13 +82,11 @@ public class FluidBuilder<T extends FluidBuilder<T>> {
 
   /**
    * Builds Forge fluid properties from this builder
-   * @param still    Still fluid supplier
-   * @param flowing  Flowing supplier
    * @return  Forge fluid properties
    */
-  public BaseFlowingFluid.Properties build(Supplier<? extends FluidType> type, Supplier<? extends Fluid> still, Supplier<? extends Fluid> flowing) {
+  public BaseFlowingFluid.Properties build(Supplier<? extends FluidType> type) {
     //noinspection DataFlowIssue  its just a setter, field is nullable internally
-    return new BaseFlowingFluid.Properties(type, still, flowing)
+    return new BaseFlowingFluid.Properties(type)
         .slopeFindDistance(this.slopeFindDistance)
         .levelDecreasePerBlock(this.levelDecreasePerBlock)
         .explosionResistance(this.explosionResistance)

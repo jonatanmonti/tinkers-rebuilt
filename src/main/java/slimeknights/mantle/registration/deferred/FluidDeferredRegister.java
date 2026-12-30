@@ -4,14 +4,15 @@ import lombok.Setter;
 import lombok.experimental.Accessors;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.LiquidBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.FlowingFluid;
 import net.minecraft.world.level.material.Fluid;
@@ -104,8 +105,6 @@ public class FluidDeferredRegister extends DeferredRegister<Fluid> {
   /** Adds an alias for the given fluid, flowing fluid, and fluid type */
   public void addFlowingAlias(Identifier from, Identifier to, boolean bucket) {
     addAliasWithType(from, to, bucket);
-    String flowing = "flowing_";
-    addAlias(from.withPrefix(flowing), to.withPrefix(flowing));
     String block = "_fluid";
     blocks.addAlias(from.withSuffix(block), to.withSuffix(block));
   }
@@ -237,41 +236,32 @@ public class FluidDeferredRegister extends DeferredRegister<Fluid> {
 
     /** Builds a flowing fluid with the default constructors */
     public FlowingFluidObject<BaseFlowingFluid> flowing() {
-      return flowing(BaseFlowingFluid.Source::new, BaseFlowingFluid.Flowing::new);
+      return flowing(BaseFlowingFluid::new);
     }
 
     /** Builds a flowing fluid with the default constructors */
     public FlowingFluidObject<InvertedFluid> invertedFlowing() {
-      return flowing(InvertedFluid.Source::new, InvertedFluid.Flowing::new);
+      return flowing(InvertedFluid::new);
     }
 
     /**
-     * Builds a flowing fluid with the given constructors
-     * @param createStill     Still constructor taking forge fluid properties, will contain the type, bucket, block, and flowing forms
-     * @param createFlowing   Flowing constructor taking forge fluid properties, will contain the type, bucket, block, and still forms
-     * @param <F>  Type of fluids being created
+     * Builds a flowing fluid with the given constructor
+     * @param constructor  Constructor taking fluid properties, will contain the type, bucket and block
+     * @param <F>  Type of fluid being created
      * @return  Flowing fluid object instance
      */
-    public <F extends FlowingFluid> FlowingFluidObject<F> flowing(Function<Properties,? extends F> createStill, Function<Properties,? extends F> createFlowing) {
+    public <F extends FlowingFluid> FlowingFluidObject<F> flowing(Function<Properties,? extends F> constructor) {
       if (type == null) {
         this.type();
       }
-
-      // create props with the suppliers
-      DeferredHolder<Fluid,F> flowingHolder = createHolder(Registries.FLUID, Identifier.fromNamespaceAndPath(getNamespace(), "flowing_" + name));
-      Properties props = build(type, stillHolder, flowingHolder);
-
-      // create fluids now that we have props
-      register(name, () -> createStill.apply(props));
-      register("flowing_" + name, () -> createFlowing.apply(props));
-
-      // return the final nice object
-      return new FlowingFluidObject<>(resource(name), commonTag, type, FluidDeferredRegister.this.<F>createHolder(Registries.FLUID, stillHolder.getId()), flowingHolder, this.block);
+      Properties props = build(type);
+      register(name, () -> constructor.apply(props));
+      return new FlowingFluidObject<>(resource(name), commonTag, type, FluidDeferredRegister.this.<F>createHolder(Registries.FLUID, stillHolder.getId()), this.block);
     }
   }
 
   /** Creates properties for a fluid */
   public static BlockBehaviour.Properties createProperties(MapColor color, int lightLevel) {
-    return BlockBehaviour.Properties.of().mapColor(color).replaceable().noCollision().randomTicks().strength(100.0F).lightLevel(state -> lightLevel).pushReaction(PushReaction.POPPED).noLootTable().liquid().sound(SoundType.EMPTY);
+    return BlockBehaviour.Properties.of().mapColor(color).replaceable().noCollision().randomTicks().strength(100.0F).lightLevel(state -> lightLevel).pushReaction(PushReaction.POPPED).noLootTable().liquid().noSound();
   }
 }

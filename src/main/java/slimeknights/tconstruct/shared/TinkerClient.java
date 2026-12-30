@@ -1,4 +1,5 @@
 package slimeknights.tconstruct.shared;
+import net.minecraft.core.Registry;
 import slimeknights.tconstruct.TConstruct;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
@@ -13,7 +14,8 @@ import slimeknights.mantle.client.screen.book.StructureRenderer;
 import slimeknights.tconstruct.library.client.book.TinkerBook;
 import slimeknights.tconstruct.shared.item.TinkerBookItem.BookType;
 import net.minecraft.world.item.crafting.RecipeHolder;
-import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.client.renderer.entity.ItemEntityRenderer;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.server.packs.PackType;
@@ -56,7 +58,9 @@ import slimeknights.mantle.client.render.FluidModel;
 import slimeknights.mantle.client.render.FaucetFluid;
 import slimeknights.mantle.client.render.ChannelFluids;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
+import net.minecraft.core.WritableRegistry;
 import slimeknights.tconstruct.smeltery.client.screen.AlloyerScreen;
 import slimeknights.tconstruct.smeltery.client.screen.SingleItemScreenFactory;
 import slimeknights.tconstruct.smeltery.client.screen.HeatingStructureScreen;
@@ -82,7 +86,6 @@ import net.minecraft.client.color.block.BlockTintSource;
 import net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry;
 import net.minecraft.client.gui.screens.MenuScreens;
 import java.util.List;
-import net.minecraft.client.renderer.item.ItemModels;
 import slimeknights.mantle.platform.client.EarlyResources;
 import slimeknights.tconstruct.library.client.armor.ArmorLayerRenderer;
 import slimeknights.tconstruct.library.client.armor.ArmorModelManager;
@@ -120,8 +123,8 @@ public class TinkerClient {
   private TinkerClient() {}
 
   public static void init() {
-    ItemModels.ID_MAPPER.put(getResource("tool"), ToolItemModel.Unbaked.MAP_CODEC);
-    ItemModels.ID_MAPPER.put(getResource("material"), MaterialItemModel.Unbaked.MAP_CODEC);
+    Registry.register(BuiltInClientRegistries.ITEM_MODEL_TYPE, getResource("tool"), ToolItemModel.Unbaked.MAP_CODEC);
+    Registry.register(BuiltInClientRegistries.ITEM_MODEL_TYPE, getResource("material"), MaterialItemModel.Unbaked.MAP_CODEC);
     TinkerItemProperties.register();
 
     ModifierModel.LOADER.register(getResource("empty"), ModifierModel.EMPTY.getLoader());
@@ -248,43 +251,45 @@ public class TinkerClient {
 
   private static void registerEntityRenderers() {
     FancyItemFrameRenderer.registerModels();
-    EntityRendererRegistry.register(TinkerGadgets.itemFrameEntity.get(), FancyItemFrameRenderer::new);
-    EntityRendererRegistry.register(TinkerGadgets.armorStandEntity.get(), FancyArmorStandRenderer::new);
-    EntityRendererRegistry.register(TinkerGadgets.glowBallEntity.get(), ThrownItemRenderer::new);
-    EntityRendererRegistry.register(TinkerGadgets.eflnEntity.get(), ThrownItemRenderer::new);
-    EntityRendererRegistry.register(TinkerGadgets.quartzShurikenEntity.get(), ThrownShurikenRenderer::new);
-    EntityRendererRegistry.register(TinkerGadgets.flintShurikenEntity.get(), ThrownShurikenRenderer::new);
-    EntityRendererRegistry.register(TinkerTools.indestructibleItem.get(), ItemEntityRenderer::new);
-    EntityRendererRegistry.register(TinkerTools.crystalshotEntity.get(), CrystalshotRenderer::new);
-    EntityRendererRegistry.register(TinkerTools.fishingHook.get(), CombatFishingHookRenderer::new);
-    EntityRendererRegistry.register(TinkerTools.materialArrow.get(), ThrownToolRenderer::new);
-    EntityRendererRegistry.register(TinkerTools.thrownShuriken.get(), ThrownShurikenRenderer::new);
-    EntityRendererRegistry.register(TinkerTools.thrownTool.get(), ThrownToolRenderer::new);
-    EntityRendererRegistry.register(TinkerModifiers.fluidSpitEntity.get(), FluidEffectProjectileRenderer::new);
-    EntityRendererRegistry.register(TinkerModifiers.fireball.get(), context -> new ThrownItemRenderer<>(context, 0.75f, true));
-    EntityRendererRegistry.register(TinkerWorld.skySlimeEntity.get(), context -> new TinkerSlimeRenderer(context, "sky_slime", "steel_slime"));
-    EntityRendererRegistry.register(TinkerWorld.enderSlimeEntity.get(), context -> new TinkerSlimeRenderer(context, "ender_slime", "knightmetal_slime"));
-    EntityRendererRegistry.register(TinkerWorld.terracubeEntity.get(), TerracubeRenderer::new);
+    EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, TinkerGadgets.itemFrameEntity.get(), FancyItemFrameRenderer::new);
+    EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, TinkerGadgets.armorStandEntity.get(), FancyArmorStandRenderer::new);
+    EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, TinkerGadgets.glowBallEntity.get(), ThrownItemRenderer::new);
+    EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, TinkerGadgets.eflnEntity.get(), ThrownItemRenderer::new);
+    EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, TinkerGadgets.quartzShurikenEntity.get(), ThrownShurikenRenderer::new);
+    EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, TinkerGadgets.flintShurikenEntity.get(), ThrownShurikenRenderer::new);
+    EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, TinkerTools.indestructibleItem.get(), ItemEntityRenderer::new);
+    EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, TinkerTools.crystalshotEntity.get(), CrystalshotRenderer::new);
+    EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, TinkerTools.fishingHook.get(), CombatFishingHookRenderer::new);
+    EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, TinkerTools.materialArrow.get(), ThrownToolRenderer::new);
+    EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, TinkerTools.thrownShuriken.get(), ThrownShurikenRenderer::new);
+    EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, TinkerTools.thrownTool.get(), ThrownToolRenderer::new);
+    EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, TinkerModifiers.fluidSpitEntity.get(), FluidEffectProjectileRenderer::new);
+    EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, TinkerModifiers.fireball.get(), context -> new ThrownItemRenderer<>(context, 0.75f, true));
+    EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, TinkerWorld.skySlimeEntity.get(), context -> new TinkerSlimeRenderer(context, "sky_slime", "steel_slime"));
+    EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, TinkerWorld.enderSlimeEntity.get(), context -> new TinkerSlimeRenderer(context, "ender_slime", "knightmetal_slime"));
+    EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, TinkerWorld.terracubeEntity.get(), TerracubeRenderer::new);
   }
 
+  @SuppressWarnings("unchecked")
   private static void registerBlockEntityRenderers() {
-    BlockEntityRendererRegistry.register(TinkerTables.craftingStationTile.get(), InventoryBlockEntityRenderer::new);
-    BlockEntityRendererRegistry.register(TinkerTables.tinkerStationTile.get(), InventoryBlockEntityRenderer::new);
-    BlockEntityRendererRegistry.register(TinkerTables.modifierWorktableTile.get(), InventoryBlockEntityRenderer::new);
-    BlockEntityRendererRegistry.register(TinkerTables.partBuilderTile.get(), InventoryBlockEntityRenderer::new);
-    BlockEntityRendererRegistry.register(TinkerSmeltery.tank.get(), TankBlockEntityRenderer::new);
-    BlockEntityRendererRegistry.register(TinkerSmeltery.fluidCannon.get(), context -> new TankInventoryBlockEntityRenderer<>(BlockStateProperties.FACING));
-    BlockEntityRendererRegistry.register(TinkerSmeltery.faucet.get(), FaucetBlockEntityRenderer::new);
-    BlockEntityRendererRegistry.register(TinkerSmeltery.channel.get(), ChannelBlockEntityRenderer::new);
-    BlockEntityRendererRegistry.register(TinkerSmeltery.gauge.get(), GaugeBlockEntityRenderer::new);
-    BlockEntityRendererRegistry.register(TinkerSmeltery.table.get(), CastingBlockEntityRenderer::new);
-    BlockEntityRendererRegistry.register(TinkerSmeltery.basin.get(), CastingBlockEntityRenderer::new);
-    BlockEntityRendererRegistry.register(TinkerSmeltery.proxyTank.get(), ProxyTankBlockEntityRenderer::new);
-    BlockEntityRendererRegistry.register(TinkerSmeltery.melter.get(), context -> new TankInventoryBlockEntityRenderer<>(BlockStateProperties.HORIZONTAL_FACING));
-    BlockEntityRendererRegistry.register(TinkerSmeltery.alloyer.get(), TankBlockEntityRenderer::new);
-    BlockEntityRendererRegistry.register(TinkerSmeltery.smeltery.get(), HeatingStructureBlockEntityRenderer::new);
-    BlockEntityRendererRegistry.register(TinkerSmeltery.foundry.get(), HeatingStructureBlockEntityRenderer::new);
-    BlockEntityRendererRegistry.register(TinkerSmeltery.castingTank.get(), context -> new TankInventoryBlockEntityRenderer<>(BlockStateProperties.HORIZONTAL_FACING));
+    WritableRegistry<BlockEntityRendererProvider<?,?>> registry = (WritableRegistry<BlockEntityRendererProvider<?,?>>) BuiltInClientRegistries.BLOCK_ENTITY_RENDERER;
+    BlockEntityRenderers.register(registry, TinkerTables.craftingStationTile.get(), InventoryBlockEntityRenderer::new);
+    BlockEntityRenderers.register(registry, TinkerTables.tinkerStationTile.get(), InventoryBlockEntityRenderer::new);
+    BlockEntityRenderers.register(registry, TinkerTables.modifierWorktableTile.get(), InventoryBlockEntityRenderer::new);
+    BlockEntityRenderers.register(registry, TinkerTables.partBuilderTile.get(), InventoryBlockEntityRenderer::new);
+    BlockEntityRenderers.register(registry, TinkerSmeltery.tank.get(), TankBlockEntityRenderer::new);
+    BlockEntityRenderers.register(registry, TinkerSmeltery.fluidCannon.get(), context -> new TankInventoryBlockEntityRenderer<>(BlockStateProperties.FACING));
+    BlockEntityRenderers.register(registry, TinkerSmeltery.faucet.get(), FaucetBlockEntityRenderer::new);
+    BlockEntityRenderers.register(registry, TinkerSmeltery.channel.get(), ChannelBlockEntityRenderer::new);
+    BlockEntityRenderers.register(registry, TinkerSmeltery.gauge.get(), GaugeBlockEntityRenderer::new);
+    BlockEntityRenderers.register(registry, TinkerSmeltery.table.get(), CastingBlockEntityRenderer::new);
+    BlockEntityRenderers.register(registry, TinkerSmeltery.basin.get(), CastingBlockEntityRenderer::new);
+    BlockEntityRenderers.register(registry, TinkerSmeltery.proxyTank.get(), ProxyTankBlockEntityRenderer::new);
+    BlockEntityRenderers.register(registry, TinkerSmeltery.melter.get(), context -> new TankInventoryBlockEntityRenderer<>(BlockStateProperties.HORIZONTAL_FACING));
+    BlockEntityRenderers.register(registry, TinkerSmeltery.alloyer.get(), TankBlockEntityRenderer::new);
+    BlockEntityRenderers.register(registry, TinkerSmeltery.smeltery.get(), HeatingStructureBlockEntityRenderer::new);
+    BlockEntityRenderers.register(registry, TinkerSmeltery.foundry.get(), HeatingStructureBlockEntityRenderer::new);
+    BlockEntityRenderers.register(registry, TinkerSmeltery.castingTank.get(), context -> new TankInventoryBlockEntityRenderer<>(BlockStateProperties.HORIZONTAL_FACING));
   }
 
   private static void registerColors() {
@@ -303,15 +308,17 @@ public class TinkerClient {
   }
 
   private static void registerScreens() {
-    MenuScreens.register(TinkerTables.craftingStationContainer.get(), CraftingStationScreen::new);
-    MenuScreens.register(TinkerTables.tinkerStationContainer.get(), TinkerStationScreen::new);
-    MenuScreens.register(TinkerTables.partBuilderContainer.get(), PartBuilderScreen::new);
-    MenuScreens.register(TinkerTables.modifierWorktableContainer.get(), ModifierWorktableScreen::new);
-    MenuScreens.register(TinkerTables.tinkerChestContainer.get(), TinkerChestScreen::new);
-    MenuScreens.register(TinkerSmeltery.melterContainer.get(), MelterScreen::new);
-    MenuScreens.register(TinkerSmeltery.smelteryContainer.get(), HeatingStructureScreen::new);
-    MenuScreens.register(TinkerSmeltery.singleItemContainer.get(), new SingleItemScreenFactory());
-    MenuScreens.register(TinkerSmeltery.alloyerContainer.get(), AlloyerScreen::new);
-    MenuScreens.register(TinkerTools.toolContainer.get(), ToolContainerScreen::new);
+    @SuppressWarnings("unchecked")
+    WritableRegistry<MenuScreens.ScreenConstructor<?,?>> menus = (WritableRegistry<MenuScreens.ScreenConstructor<?,?>>) BuiltInClientRegistries.MENU_SCREEN;
+    MenuScreens.register(menus, TinkerTables.craftingStationContainer.get(), CraftingStationScreen::new);
+    MenuScreens.register(menus, TinkerTables.tinkerStationContainer.get(), TinkerStationScreen::new);
+    MenuScreens.register(menus, TinkerTables.partBuilderContainer.get(), PartBuilderScreen::new);
+    MenuScreens.register(menus, TinkerTables.modifierWorktableContainer.get(), ModifierWorktableScreen::new);
+    MenuScreens.register(menus, TinkerTables.tinkerChestContainer.get(), TinkerChestScreen::new);
+    MenuScreens.register(menus, TinkerSmeltery.melterContainer.get(), MelterScreen::new);
+    MenuScreens.register(menus, TinkerSmeltery.smelteryContainer.get(), HeatingStructureScreen::new);
+    MenuScreens.register(menus, TinkerSmeltery.singleItemContainer.get(), new SingleItemScreenFactory());
+    MenuScreens.register(menus, TinkerSmeltery.alloyerContainer.get(), AlloyerScreen::new);
+    MenuScreens.register(menus, TinkerTools.toolContainer.get(), ToolContainerScreen::new);
   }
 }

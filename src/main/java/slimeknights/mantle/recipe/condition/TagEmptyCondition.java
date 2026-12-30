@@ -1,5 +1,7 @@
 package slimeknights.mantle.recipe.condition;
 
+import net.minecraft.world.level.storage.loot.ValidationContext;
+import javax.annotation.Nullable;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
@@ -37,4 +39,13 @@ public class TagEmptyCondition<T> extends TagCondition<T> implements LootItemCon
     Registry<T> registry = registry(context);
     return registry != null && !registry.getTagOrEmpty(tag).iterator().hasNext();
   }
+
+  @Nullable
+  @Override
+  public Boolean constantValue(ConstantConditionEvaluationContext context) {
+    return null;
+  }
+
+  @Override
+  public void validate(ValidationContext context) {}
 }

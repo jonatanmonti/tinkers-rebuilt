@@ -1,6 +1,5 @@
 {
- "values": [
-  "tconstruct:molten_tin",
-  "tconstruct:flowing_molten_tin"
- ]
+  "values": [
+    "tconstruct:molten_tin"
+  ]
 }

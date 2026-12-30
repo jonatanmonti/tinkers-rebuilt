@@ -4,6 +4,7 @@
 
 package slimeknights.tconstruct.library.utils;
 
+import slimeknights.mantle.platform.common.DyeColors;
 import net.minecraft.locale.Language;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -175,7 +176,7 @@ public class Util {
 
   /** Calculates the given color */
   private static int calcColor(DyeColor color) {
-    return color.getTextureDiffuseColor();
+    return DyeColors.getTexture(color);
   }
 
   /** Array of tints for each dye color */

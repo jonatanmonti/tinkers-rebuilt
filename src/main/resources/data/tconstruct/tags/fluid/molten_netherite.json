@@ -1,6 +1,5 @@
 {
- "values": [
-  "tconstruct:molten_netherite",
-  "tconstruct:flowing_molten_netherite"
- ]
+  "values": [
+    "tconstruct:molten_netherite"
+  ]
 }

@@ -57,7 +57,7 @@ public record PlaceGlowModule(int damage) implements ModifierModule, BlockIntera
           if (damage > 0 && ToolDamageUtil.damage(tool, damage, player, context.getItemInHand(), modifier.getId()) && player != null) {
             player.broadcastBreakEvent(source.getSlot(context.getHand()));
           }
-          world.playSound(null, pos, world.getBlockState(pos).getSoundType().getPlaceSound(), SoundSource.BLOCKS, 1.0f, 1.0f);
+          world.getBlockState(pos).getSounds(world).placeSound().ifPresent(sound -> world.playSound(null, pos, sound.value(), SoundSource.BLOCKS, 1.0f, 1.0f));
         }
       }
       return InteractionResult.SUCCESS;

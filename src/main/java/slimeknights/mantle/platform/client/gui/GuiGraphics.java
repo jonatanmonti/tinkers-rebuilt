@@ -6,7 +6,7 @@ import lombok.RequiredArgsConstructor;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.data.AtlasIds;
 import net.minecraft.network.chat.Component;
@@ -67,7 +67,7 @@ public class GuiGraphics {
   }
 
   public void blit(Identifier texture, int x, int y, float u, float v, int width, int height, int textureWidth, int textureHeight) {
-    graphics.blit(RenderPipelines.GUI_TEXTURED, texture, x, y, u, v, width, height, textureWidth, textureHeight, color);
+    graphics.blit(GuiPipeline.TEXTURED, texture, x, y, u, v, width, height, textureWidth, textureHeight, color);
   }
 
   public void blit(Identifier texture, int x, int y, int z, float u, float v, int width, int height, int textureWidth, int textureHeight) {
@@ -75,16 +75,16 @@ public class GuiGraphics {
   }
 
   public void blit(Identifier texture, int x, int y, int width, int height, float u, float v, int regionWidth, int regionHeight, int textureWidth, int textureHeight) {
-    graphics.blit(RenderPipelines.GUI_TEXTURED, texture, x, y, u, v, width, height, regionWidth, regionHeight, textureWidth, textureHeight, color);
+    graphics.blit(GuiPipeline.TEXTURED, texture, x, y, u, v, width, height, regionWidth, regionHeight, textureWidth, textureHeight, color);
   }
 
   public void blit(int x, int y, int z, int width, int height, TextureAtlasSprite sprite) {
-    graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, x, y, width, height, color);
+    graphics.blitSprite(GuiPipeline.TEXTURED, sprite, x, y, width, height, color);
   }
 
   /** Draws part of a sprite, starting from its top left corner */
   public void blitPart(TextureAtlasSprite sprite, int x, int y, int width, int height, int spriteWidth, int spriteHeight) {
-    graphics.innerBlit(RenderPipelines.GUI_TEXTURED, sprite.atlasLocation(), x, x + width, y, y + height,
+    graphics.innerBlit(GuiPipeline.TEXTURED, sprite.atlasLocation(), x, x + width, y, y + height,
       sprite.getU0(), sprite.getU((float)width / spriteWidth), sprite.getV0(), sprite.getV((float)height / spriteHeight), color);
   }
 

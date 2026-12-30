@@ -1,6 +1,5 @@
 {
- "values": [
-  "tconstruct:molten_cinderslime",
-  "tconstruct:flowing_molten_cinderslime"
- ]
+  "values": [
+    "tconstruct:molten_cinderslime"
+  ]
 }

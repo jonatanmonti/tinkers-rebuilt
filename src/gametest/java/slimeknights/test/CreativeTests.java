@@ -59,7 +59,10 @@ final class CreativeTests {
       throw new AssertionError("Items that would crash the game: " + failed);
     }
     // search
-    context.runOnClient(client -> ((CreativeModeInventoryScreen) client.gui.screen()).setSelectedTab(CreativeModeTabs.searchTab()));
+    context.runOnClient(client -> ((CreativeModeInventoryScreen) client.gui.screen()).setSelectedTab(CreativeModeTabs.getDefaultTab()));
+    context.waitTicks(2);
+    // same as a player, the chat key moves to the search and leaves it ready to type
+    context.getInput().pressKey(options -> options.keyChat);
     context.waitTicks(2);
     for (String text : new String[]{"pattern", "catapult", "spitfire"}) {
       context.getInput().typeChars(text);
@@ -67,8 +70,8 @@ final class CreativeTests {
       int found = context.computeOnClient(client -> ((CreativeModeInventoryScreen) client.gui.screen()).getMenu().items.size());
       System.out.println("[creative] search " + text + ": " + found);
       context.takeScreenshot("creative_search_" + text);
-      if (found == 0 && text.equals("pattern")) {
-        throw new AssertionError("Pattern not found in the search");
+      if (text.equals("pattern") && (found == 0 || found > 100)) {
+        throw new AssertionError("Wrong search, found " + found);
       }
       for (int i = 0; i < text.length(); i++) {
         context.getInput().pressKey(InputConstants.KEY_BACKSPACE);

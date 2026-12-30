@@ -17,7 +17,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.Codec;
 /** Loot modifier to boost drops based on teh chrysophilite amount */
-public class ChrysophiliteBonusFunction extends LootItemConditionalFunction {
+public class ChrysophiliteBonusFunction extends LootItemConditionalFunction.ContextUser {
   public static final MapCodec<ChrysophiliteBonusFunction> CODEC = RecordCodecBuilder.mapCodec(instance -> commonFields(instance).and(instance.group(
     ApplyBonusCount.FORMULA_CODEC.forGetter(f -> f.formula),
     Codec.BOOL.optionalFieldOf("include_base", true).forGetter(f -> f.includeBase)
@@ -48,7 +48,7 @@ public class ChrysophiliteBonusFunction extends LootItemConditionalFunction {
   }
 
   @Override
-  public Set<ContextKey<?>> getReferencedContextParams() {
+  public Set<ContextKey<?>> getRequiredParams() {
     return Set.of(LootContextParams.THIS_ENTITY);
   }
 

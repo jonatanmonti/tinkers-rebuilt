@@ -1,5 +1,6 @@
 package slimeknights.tconstruct.shared.block.entity;
 
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -55,10 +56,10 @@ public abstract class TableBlockEntity extends InventoryBlockEntity {
   }
 
   @Override
-  public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+  public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
     CompoundTag nbt = super.getUpdateTag(registries);
     // inventory is already in main NBT, include it in update tag
-    writeInventoryToNBT(nbt, registries);
+    writeInventoryToNBT(nbt, registries());
     return nbt;
   }
 

@@ -1,6 +1,5 @@
 {
- "values": [
-  "tconstruct:molten_clay",
-  "tconstruct:flowing_molten_clay"
- ]
+  "values": [
+    "tconstruct:molten_clay"
+  ]
 }

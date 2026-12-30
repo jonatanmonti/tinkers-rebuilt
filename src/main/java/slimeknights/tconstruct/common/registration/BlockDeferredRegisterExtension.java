@@ -12,7 +12,9 @@ import java.util.function.Supplier;
 import java.util.function.Function;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.material.MapColor;
 import slimeknights.mantle.platform.registries.DeferredHolder;
 import slimeknights.mantle.registration.deferred.BlockDeferredRegister;
@@ -35,7 +37,7 @@ public class BlockDeferredRegisterExtension extends BlockDeferredRegister {
    * @param props        Item props
    * @return The geode block
    */
-  public GeodeItemObject registerGeode(String name, MapColor color, SoundType blockSound, SoundEvent chimeSound, Map<BudSize,SoundType> clusterSounds, int baseLight, Item.Properties props) {
+  public GeodeItemObject registerGeode(String name, MapColor color, ResourceKey<BlockSoundSet> blockSound, SoundEvent chimeSound, Map<BudSize,ResourceKey<BlockSoundSet>> clusterSounds, int baseLight, Item.Properties props) {
     DeferredItem<Item> shard = DeferredItem.createItem(itemRegister.<Item>register(name, () -> new Item(props)).getId());
     return new GeodeItemObject(shard, this, color, blockSound, chimeSound, clusterSounds, baseLight, props);
   }

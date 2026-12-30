@@ -1,6 +1,5 @@
 {
- "values": [
-  "tconstruct:molten_uranium",
-  "tconstruct:flowing_molten_uranium"
- ]
+  "values": [
+    "tconstruct:molten_uranium"
+  ]
 }

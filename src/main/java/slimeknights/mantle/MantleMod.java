@@ -2,9 +2,9 @@ package slimeknights.mantle;
 
 import slimeknights.mantle.platform.fluids.FluidBucketWrapper;
 import slimeknights.mantle.loot.MantleLoot;
-import fuzs.forgeconfigapiport.fabric.api.v5.ConfigRegistry;
+import fuzs.forgeconfigapiport.fabric.api.v6.ConfigRegistry;
 import net.minecraft.world.level.block.entity.BlockEntityTypes;
-import net.neoforged.fml.config.ModConfig.Type;
+import fuzs.forgeconfigapiport.fabric.fml.config.ModConfig.Type;
 import slimeknights.mantle.config.Config;
 import slimeknights.mantle.data.predicate.block.BlockPredicate;
 import slimeknights.mantle.data.predicate.block.BlockPropertiesPredicate;
@@ -48,9 +48,9 @@ public class MantleMod {
 
   /** Queues everything to register */
   public static void construct() {
-    ConfigRegistry.INSTANCE.register(Mantle.modId, Type.CLIENT, Config.CLIENT_SPEC);
-    ConfigRegistry.INSTANCE.register(Mantle.modId, Type.COMMON, Config.COMMON_SPEC);
-    ConfigRegistry.INSTANCE.register(Mantle.modId, Type.SERVER, Config.SERVER_SPEC);
+    ConfigRegistry.INSTANCE.register(Mantle.modId, Type.CLIENT, Config.CLIENT_SPEC, Mantle.modId + "-client.toml");
+    ConfigRegistry.INSTANCE.register(Mantle.modId, Type.LOCAL, Config.COMMON_SPEC, Mantle.modId + "-common.toml");
+    ConfigRegistry.INSTANCE.register(Mantle.modId, Type.SYNCED, Config.SERVER_SPEC, Mantle.modId + "-server.toml");
 
     Conditions.init();
     ICondition.REGISTRY.put(Mantle.getResource("tag_empty"), TagEmptyCondition.CODEC);

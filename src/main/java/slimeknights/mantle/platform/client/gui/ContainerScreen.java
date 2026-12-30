@@ -1,5 +1,6 @@
 package slimeknights.mantle.platform.client.gui;
 
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -20,7 +21,6 @@ public abstract class ContainerScreen<T extends AbstractContainerMenu> extends A
   private KeyEvent keyEvent;
   private boolean doubleClick;
   private double scrollX;
-  private int slotMouseX, slotMouseY;
 
   public ContainerScreen(T menu, Inventory inventory, Component title) {
     super(menu, inventory, title);
@@ -40,44 +40,98 @@ public abstract class ContainerScreen<T extends AbstractContainerMenu> extends A
   protected abstract void renderBg(GuiGraphics graphics, float partialTicks, int mouseX, int mouseY);
 
   @Override
-  public final void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-    render(new GuiGraphics(graphics), mouseX, mouseY, partialTicks);
+  public final void extractRenderState(GuiGraphicsExtractor graphics) {
+    render(new GuiGraphics(graphics), graphics.mouseX(), graphics.mouseY(), graphics.partialTicks());
     GuiGraphics.setShaderColor(-1);
   }
 
   public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
     renderBg(graphics, partialTicks, mouseX, mouseY);
     GuiGraphics.setShaderColor(-1);
-    super.extractRenderState(graphics.vanilla(), mouseX, mouseY, partialTicks);
+    super.extractRenderState(graphics.vanilla());
   }
 
   @Override
-  protected final void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-    renderLabels(new GuiGraphics(graphics), mouseX, mouseY);
+  protected final void extractLabels(GuiGraphicsExtractor graphics) {
+    renderLabels(new GuiGraphics(graphics), graphics.mouseX(), graphics.mouseY());
     GuiGraphics.setShaderColor(-1);
   }
 
   protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
-    super.extractLabels(graphics.vanilla(), mouseX, mouseY);
+    super.extractLabels(graphics.vanilla());
   }
+
+  /** The slots draw their own tooltips, this is for any others */
+  protected void renderTooltip(GuiGraphics graphics, int mouseX, int mouseY) {}
+
+
+  /* Slots */
 
   @Override
-  protected final void extractSlot(GuiGraphicsExtractor graphics, Slot slot, int mouseX, int mouseY) {
-    slotMouseX = mouseX;
-    slotMouseY = mouseY;
-    renderSlot(new GuiGraphics(graphics), slot);
+  protected void updateSlotWidgets() {
+    setSlotWidgets(menu.slots.stream().<SlotWidget>map(MovableSlotWidget::new).toList());
   }
 
+  /** Draws the slot, may be overridden to hide or move it */
   protected void renderSlot(GuiGraphics graphics, Slot slot) {
-    super.extractSlot(graphics.vanilla(), slot, slotMouseX, slotMouseY);
+    if (drawing != null) {
+      drawing.draw(graphics.vanilla());
+    }
   }
 
-  /** Screens call {@link #renderTooltip(GuiGraphics, int, int)} themselves */
-  @Override
-  protected final void extractTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {}
+  /** Checks if the mouse is over the slot, may be overridden to disable it */
+  public boolean isHovering(Slot slot, double mouseX, double mouseY) {
+    return isHovering(slot.x, slot.y, 16, 16, mouseX, mouseY);
+  }
 
-  protected void renderTooltip(GuiGraphics graphics, int mouseX, int mouseY) {
-    super.extractTooltip(graphics.vanilla(), mouseX, mouseY);
+  /** Slot groups cover the space between their slots, and slots may move later, so anything else goes first */
+  @Override
+  public java.util.Optional<net.minecraft.client.gui.components.events.GuiEventListener> getChildAt(double mouseX, double mouseY) {
+    for (net.minecraft.client.gui.components.events.GuiEventListener child : children()) {
+      if (!(child instanceof net.minecraft.client.gui.components.inventory.SlotGroup) && child.isMouseOver(mouseX, mouseY)) {
+        return java.util.Optional.of(child);
+      }
+    }
+    return super.getChildAt(mouseX, mouseY);
+  }
+
+  /** Slot being drawn */
+  @Nullable
+  private MovableSlotWidget drawing;
+
+  /** Slot that asks the screen if it can be seen and used, and follows the position of the menu slot */
+  private class MovableSlotWidget extends SlotWidget {
+    public MovableSlotWidget(Slot slot) {
+      super(slot, getMinecraft(), imageWidth, leftPos, topPos, defaultTooltip(getMinecraft()));
+    }
+
+    @Override
+    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
+      MovableSlotWidget previous = drawing;
+      drawing = this;
+      renderSlot(new GuiGraphics(graphics), slot());
+      drawing = previous;
+    }
+
+    /** Draws the slot at its current position */
+    private void draw(GuiGraphicsExtractor graphics) {
+      setX(slot().x + leftPos - 1);
+      setY(slot().y + topPos - 1);
+      isHovered = isHovered && ContainerScreen.this.isHovering(slot(), graphics.mouseX(), graphics.mouseY());
+      super.extractWidgetRenderState(graphics);
+    }
+
+    @Override
+    protected void extractTooltipForNextRenderPass(GuiGraphicsExtractor graphics) {
+      if (ContainerScreen.this.isHovering(slot(), graphics.mouseX(), graphics.mouseY()) || isFocused()) {
+        super.extractTooltipForNextRenderPass(graphics);
+      }
+    }
+
+    @Override
+    public boolean isMouseOver(double mouseX, double mouseY) {
+      return isActive() && ContainerScreen.this.isHovering(slot(), mouseX, mouseY);
+    }
   }
 
 
@@ -140,7 +194,7 @@ public abstract class ContainerScreen<T extends AbstractContainerMenu> extends A
   }
 
   public boolean keyPressed(int key, int scanCode, int modifiers) {
-    return super.keyPressed(keyEvent != null ? keyEvent : new KeyEvent(key, scanCode, modifiers));
+    return super.keyPressed(keyEvent != null ? keyEvent : new KeyEvent(key, scanCode, modifiers, false));
   }
 
   @Override
@@ -150,16 +204,16 @@ public abstract class ContainerScreen<T extends AbstractContainerMenu> extends A
   }
 
   public boolean keyReleased(int key, int scanCode, int modifiers) {
-    return super.keyReleased(keyEvent != null ? keyEvent : new KeyEvent(key, scanCode, modifiers));
+    return super.keyReleased(keyEvent != null ? keyEvent : new KeyEvent(key, scanCode, modifiers, false));
   }
 
   @Override
-  protected final boolean hasClickedOutside(double mouseX, double mouseY, int guiLeft, int guiTop) {
-    return hasClickedOutside(mouseX, mouseY, guiLeft, guiTop, mouseEvent != null ? MouseButtons.fromEvent(mouseEvent) : 0);
+  protected final boolean hasClickedOutside(double mouseX, double mouseY) {
+    return hasClickedOutside(mouseX, mouseY, leftPos, topPos, mouseEvent != null ? MouseButtons.fromEvent(mouseEvent) : 0);
   }
 
   protected boolean hasClickedOutside(double mouseX, double mouseY, int guiLeft, int guiTop, int button) {
-    return super.hasClickedOutside(mouseX, mouseY, guiLeft, guiTop);
+    return super.hasClickedOutside(mouseX, mouseY);
   }
 
   /** Prepares a screen that is shown inside of another */

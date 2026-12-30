@@ -41,7 +41,7 @@ public class ContentStructure extends PageContent {
 
   public TextData[] description;
 
-  public final transient StructureTemplate template = new StructureTemplate();
+  public transient StructureTemplate template = new StructureTemplate();
   public transient List<StructureTemplate.StructureBlockInfo> templateBlocks = new ArrayList<>();
 
   @Override
@@ -63,7 +63,7 @@ public class ContentStructure extends PageContent {
       CompoundTag compoundnbt = NbtIo.readCompressed(resource.open(), NbtAccounter.unlimitedHeap());
       // the game reads structures from older versions, but only after updating them
       compoundnbt = DataFixTypes.STRUCTURE.updateToCurrentVersion(Minecraft.getInstance().getFixerUpper(), compoundnbt, NbtUtils.getDataVersion(compoundnbt, 500));
-      this.template.load(BuiltInRegistries.BLOCK, compoundnbt);
+      this.template = StructureTemplate.load(BuiltInRegistries.BLOCK, compoundnbt);
     } catch (IOException e) {
       Mantle.logger.error("Failed to load structure from {}", location, e);
       return;

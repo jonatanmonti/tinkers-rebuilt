@@ -1,5 +1,6 @@
 package slimeknights.tconstruct.tables.client.inventory.widget;
 
+import net.minecraft.client.gui.narration.NarrationTrigger;
 import slimeknights.mantle.platform.client.gui.LegacyWidget;
 import com.google.common.collect.Lists;
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -104,7 +105,7 @@ public class TinkerTabsWidget implements LegacyWidget, NarratableEntry {
         TinkerNetwork.getInstance().sendToServer(new StationTabPacket(pos));
 
         // sound!
-        this.parent.getMinecraft().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+        this.parent.getMinecraft().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F, 0.25F));
       }
     }
   }
@@ -188,7 +189,7 @@ public class TinkerTabsWidget implements LegacyWidget, NarratableEntry {
   }
 
   @Override
-  public NarrationPriority narrationPriority() {
+  public NarrationPriority narrationPriority(NarrationTrigger trigger) {
     return NarrationPriority.NONE;
   }
 

@@ -1,11 +1,14 @@
 package slimeknights.tconstruct.gadgets.item;
 
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.sounds.SoundEvents;
+import com.mojang.serialization.MapCodec;
+import net.minecraft.core.dispenser.BlockSource;
+import net.minecraft.core.dispenser.DispenseBehavior;
 import net.minecraft.world.entity.EntitySpawnReason;
 import lombok.RequiredArgsConstructor;
-import net.minecraft.core.dispenser.BlockSource;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Position;
-import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrowableItemProjectile;
 import net.minecraft.world.item.ItemStack;
@@ -15,7 +18,11 @@ import net.minecraft.world.level.block.LevelEvent;
 
 /** Entity type based projectile shooting dispenser behavior */
 @RequiredArgsConstructor
-public class ShootProjectileDispenserBehavior extends DefaultDispenseItemBehavior {
+public class ShootProjectileDispenserBehavior implements DispenseBehavior {
+  @SuppressWarnings("unchecked")
+  public static final MapCodec<ShootProjectileDispenserBehavior> CODEC = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.byNameCodec().fieldOf("entity")
+    .xmap(type -> new ShootProjectileDispenserBehavior((EntityType<? extends ThrowableItemProjectile>) type), behavior -> behavior.entity);
+
   private final EntityType<? extends ThrowableItemProjectile> entity;
   private final float power;
   private final float inaccuracy;
@@ -25,7 +32,12 @@ public class ShootProjectileDispenserBehavior extends DefaultDispenseItemBehavio
   }
 
   @Override
-  public ItemStack execute(BlockSource source, ItemStack stack) {
+  public MapCodec<ShootProjectileDispenserBehavior> codec() {
+    return CODEC;
+  }
+
+  @Override
+  public DispenseResult execute(BlockSource source, ItemStack stack) {
     Level level = source.level();
     ThrowableItemProjectile projectile = entity.create(level, EntitySpawnReason.DISPENSER);
     if (projectile != null) {
@@ -37,11 +49,11 @@ public class ShootProjectileDispenserBehavior extends DefaultDispenseItemBehavio
       level.addFreshEntity(projectile);
       stack.shrink(1);
     }
-    return stack;
+    return DispenseResult.success(stack);
   }
 
   @Override
-  protected void playSound(BlockSource pSource) {
-    pSource.level().levelEvent(LevelEvent.SOUND_DISPENSER_PROJECTILE_LAUNCH, pSource.pos(), 0);
+  public void playSuccessSound(BlockSource pSource) {
+    pSource.level().playSound(null, pSource.pos(), SoundEvents.DISPENSER_LAUNCH, SoundSource.BLOCKS, 1.0f, 1.2f);
   }
 }

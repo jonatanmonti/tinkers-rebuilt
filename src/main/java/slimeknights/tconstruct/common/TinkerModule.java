@@ -12,7 +12,6 @@ import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.syncher.EntityDataSerializer;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.item.BlockItem;
@@ -25,7 +24,9 @@ import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
@@ -115,23 +116,23 @@ public abstract class TinkerModule {
    * It may be a bit less clear at first, since the actual builder methods tell you what each value means,
    * but as long as we don't statically import the enums it should be just as readable.
    */
-  protected static BlockBehaviour.Properties builder(SoundType soundType) {
+  protected static BlockBehaviour.Properties builder(ResourceKey<BlockSoundSet> soundType) {
     return Block.Properties.of().sound(soundType);
   }
 
   /** Same as above, but with a color */
-  protected static BlockBehaviour.Properties builder(MapColor color, SoundType soundType) {
+  protected static BlockBehaviour.Properties builder(MapColor color, ResourceKey<BlockSoundSet> soundType) {
     return builder(soundType).mapColor(color);
   }
 
   /** Builder that pre-supplies metal properties */
   protected static BlockBehaviour.Properties metalBuilder(MapColor color) {
-    return builder(color, SoundType.METAL).instrument(NoteBlockInstrument.IRON_XYLOPHONE).requiresCorrectToolForDrops().strength(5.0f);
+    return builder(color, BlockSoundSets.METAL).instrument(NoteBlockInstrument.IRON_XYLOPHONE).requiresCorrectToolForDrops().strength(5.0f);
   }
 
   /** Builder that pre-supplies glass properties */
   protected static BlockBehaviour.Properties glassBuilder(MapColor color) {
-    return builder(color, SoundType.GLASS)
+    return builder(color, BlockSoundSets.GLASS)
       .instrument(NoteBlockInstrument.HAT)
       .strength(0.3F).noOcclusion().isValidSpawn((state, level, pos, type) -> false)
       .isRedstoneConductor((state, level, pos) -> false).isSuffocating((state, level, pos) -> false).isViewBlocking((state, level, pos, viewer) -> false);
@@ -139,7 +140,7 @@ public abstract class TinkerModule {
 
   /** Builder that pre-supplies glass properties */
   protected static BlockBehaviour.Properties woodBuilder(MapColor color) {
-    return builder(color, SoundType.WOOD).instrument(NoteBlockInstrument.BASS).strength(2.0F, 7.0F).ignitedByLava();
+    return builder(color, BlockSoundSets.WOOD).instrument(NoteBlockInstrument.BASS).strength(2.0F, 7.0F).ignitedByLava();
   }
 
   /** Creates a new resource key for tinkers */

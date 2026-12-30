@@ -1,6 +1,6 @@
 package slimeknights.tconstruct.tools.modules.durability;
 
-import net.minecraft.util.Mth;
+import slimeknights.mantle.platform.common.Clamp;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import slimeknights.mantle.data.loadable.primitive.IntLoadable;
@@ -69,7 +69,7 @@ public record ToolDamageRangeModule(int min, int max, IJsonPredicate<ModifierId>
         return min;
       }
       // ensure amount is in the range
-      return Mth.clamp(amount, min, max);
+      return Clamp.clamp(amount, min, max);
     }
     return amount;
   }

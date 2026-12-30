@@ -5,6 +5,9 @@
   "name": "Tinkers tests",
   "environment": "*",
   "entrypoints": {
+    "preLaunch": [
+      "slimeknights.test.MixinAudit"
+    ],
     "fabric-gametest": [
       "slimeknights.test.MantleTests",
       "slimeknights.test.LegacyTests",
@@ -12,7 +15,8 @@
       "slimeknights.test.FullTests",
       "slimeknights.test.DataTests",
       "slimeknights.test.CompatTests",
-      "slimeknights.test.LevelTests"
+      "slimeknights.test.LevelTests",
+      "slimeknights.test.DispenserTests"
     ],
     "fabric-client-gametest": [
       "slimeknights.test.ClientTests"

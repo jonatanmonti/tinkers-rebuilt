@@ -19,7 +19,7 @@ import slimeknights.tconstruct.tools.client.ToolClientEvents;
 @Mixin(FirstPersonHandsAndItemsRenderer.class)
 public abstract class FirstPersonHandsMixin {
   @Shadow
-  protected abstract void renderPlayerArm(PoseStack poseStack, SubmitNodeCollector collector, int light, float inverseArmHeight, float attack, HumanoidArm arm, PlayerRenderState player);
+  protected abstract void submitPlayerArm(PoseStack poseStack, SubmitNodeCollector collector, int light, float inverseArmHeight, float attack, InteractionHand hand, HumanoidArm arm, PlayerRenderState player);
 
   @Inject(method = "submitArmWithItem", at = @At("HEAD"), cancellable = true)
   private void tconstruct$renderHand(PlayerRenderState player, FirstPersonHandsAndItemsRenderState state, float partialTicks, float xRot, InteractionHand hand, float attack, ItemStack stack, float inverseArmHeight, PoseStack poseStack, SubmitNodeCollector collector, int light, CallbackInfo ci) {
@@ -31,7 +31,7 @@ public abstract class FirstPersonHandsMixin {
     } else if (!player.avatarRenderState.isInvisible && ToolClientEvents.showArm(hand, stack)) {
       HumanoidArm arm = player.avatarRenderState.mainArm;
       poseStack.pushPose();
-      renderPlayerArm(poseStack, collector, light, inverseArmHeight, attack, hand == InteractionHand.MAIN_HAND ? arm : arm.getOpposite(), player);
+      submitPlayerArm(poseStack, collector, light, inverseArmHeight, attack, hand, hand == InteractionHand.MAIN_HAND ? arm : arm.getOpposite(), player);
       poseStack.popPose();
     }
   }

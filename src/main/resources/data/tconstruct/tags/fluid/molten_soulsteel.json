@@ -1,6 +1,5 @@
 {
- "values": [
-  "tconstruct:molten_soulsteel",
-  "tconstruct:flowing_molten_soulsteel"
- ]
+  "values": [
+    "tconstruct:molten_soulsteel"
+  ]
 }

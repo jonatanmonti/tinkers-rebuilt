@@ -112,7 +112,7 @@ public abstract class BookElement {
 
     // render the tooltip
     graphics.nextLayer();
-    graphics.vanilla().tooltip(font, components, mouseX, mouseY, POSITIONER, null, false);
+    graphics.vanilla().tooltip(font, components, mouseX, mouseY, POSITIONER, null, 0);
   }
 
   /**

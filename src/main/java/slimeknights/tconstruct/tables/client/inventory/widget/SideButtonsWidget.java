@@ -92,7 +92,7 @@ public class SideButtonsWidget<T extends Button> implements LegacyWidget {
   @Override
   public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
     for (T button : this.buttons) {
-      button.extractRenderState(graphics.vanilla(), mouseX, mouseY, partialTicks);
+      button.extractRenderState(graphics.vanilla());
     }
   }
 

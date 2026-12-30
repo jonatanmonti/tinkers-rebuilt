@@ -1,6 +1,5 @@
 {
- "values": [
-  "tconstruct:molten_invar",
-  "tconstruct:flowing_molten_invar"
- ]
+  "values": [
+    "tconstruct:molten_invar"
+  ]
 }

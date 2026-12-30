@@ -1,5 +1,6 @@
 package slimeknights.mantle.platform.fluids;
 
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.entity.Entity;
@@ -63,8 +64,8 @@ public class FluidType {
       return typed.getFluidType();
     }
     if (fluid == Fluids.EMPTY) return EMPTY;
-    if (fluid == Fluids.LAVA || fluid == Fluids.FLOWING_LAVA) return LAVA;
-    if (fluid == Fluids.WATER || fluid == Fluids.FLOWING_WATER) return WATER;
+    if (fluid == Fluids.LAVA) return LAVA;
+    if (fluid == Fluids.WATER) return WATER;
     return ForeignFluidTypes.get(fluid);
   }
 
@@ -107,9 +108,14 @@ public class FluidType {
     return getSound(action);
   }
 
+  /** Gets the bucket item for a fluid, air if it has none */
+  public static Item getBucketItem(Fluid fluid) {
+    return BuiltInRegistries.ITEM.getValue(fluid.getBucket());
+  }
+
   /** Gets the filled bucket for the given stack */
   public ItemStack getBucket(FluidStack stack) {
-    Item bucket = stack.getFluid().getBucket();
+    Item bucket = getBucketItem(stack.getFluid());
     ItemStack result = new ItemStack(bucket);
     result.applyComponents(stack.getComponentsPatch());
     return result;

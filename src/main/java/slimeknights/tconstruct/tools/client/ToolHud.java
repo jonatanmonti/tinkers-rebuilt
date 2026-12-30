@@ -3,10 +3,9 @@ package slimeknights.tconstruct.tools.client;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.renderer.state.MapRenderState;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.Identifier;
@@ -115,7 +114,7 @@ public class ToolHud {
   }
 
   private static void background(GuiGraphicsExtractor graphics, int x, int y, int u) {
-    graphics.blit(RenderPipelines.GUI_TEXTURED, ICONS, x, y, u, 0, SLOT_BACKGROUND_SIZE, SLOT_BACKGROUND_SIZE, 256, 256);
+    graphics.blit(GuiPipeline.TEXTURED, ICONS, x, y, u, 0, SLOT_BACKGROUND_SIZE, SLOT_BACKGROUND_SIZE, 256, 256);
   }
 
   private static void item(GuiGraphicsExtractor graphics, Player player, ItemStack stack, int x, int y, int seed) {
@@ -126,7 +125,7 @@ public class ToolHud {
   }
 
   /** Renders all items next to the hotbar */
-  private static void render(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
+  private static void render(GuiGraphicsExtractor graphics) {
     Minecraft minecraft = Minecraft.getInstance();
     Player player = minecraft.player;
     if (player == null || player != minecraft.getCameraEntity() || minecraft.gameMode == null || minecraft.gameMode.getPlayerMode() == GameType.SPECTATOR) {
@@ -182,7 +181,7 @@ public class ToolHud {
     graphics.pose().pushMatrix();
     graphics.pose().translate(x, y);
     graphics.pose().scale(scale, scale);
-    graphics.blit(RenderPipelines.GUI_TEXTURED, data == null ? MAP_BACKGROUND : MAP_BACKGROUND_CHECKERBOARD, 0, 0, 0, 0, MAP_SIZE, MAP_SIZE, MAP_SIZE, MAP_SIZE);
+    graphics.blit(GuiPipeline.TEXTURED, data == null ? MAP_BACKGROUND : MAP_BACKGROUND_CHECKERBOARD, 0, 0, 0, 0, MAP_SIZE, MAP_SIZE, MAP_SIZE, MAP_SIZE);
     if (data != null) {
       graphics.pose().translate(MAP_PADDING, MAP_PADDING);
       minecraft.getMapRenderer().extractRenderState(id, data, mapState);

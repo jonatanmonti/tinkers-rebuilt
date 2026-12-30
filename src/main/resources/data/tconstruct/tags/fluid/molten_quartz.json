@@ -1,6 +1,5 @@
 {
- "values": [
-  "tconstruct:molten_quartz",
-  "tconstruct:flowing_molten_quartz"
- ]
+  "values": [
+    "tconstruct:molten_quartz"
+  ]
 }

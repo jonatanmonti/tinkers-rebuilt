@@ -1,5 +1,6 @@
 package slimeknights.tconstruct.tools.client;
 
+import slimeknights.mantle.platform.common.Clamp;
 import slimeknights.tconstruct.library.tools.item.ranged.ModifiableBowItem;
 import slimeknights.tconstruct.library.modifiers.modules.technical.ArmorLevelModule;
 import slimeknights.tconstruct.library.tools.helper.ModifierUtil;
@@ -126,7 +127,7 @@ public class ToolClientEvents {
       speed += ToolStack.from(using).getStats().get(ToolStats.USE_ITEM_SPEED) - ToolStats.USE_ITEM_SPEED.getDefaultValue();
     }
     // next, add in deprecated key bonus, and multiply by 5 to cancel out the vanilla 20%
-    return (float)Mth.clamp(speed + ArmorStatModule.getStat(player, TinkerDataKeys.USE_ITEM_SPEED), 0, 1) * 5;
+    return (float)Clamp.clamp(speed + ArmorStatModule.getStat(player, TinkerDataKeys.USE_ITEM_SPEED), 0, 1) * 5;
   }
 
   /** Checks if the item in the hand is being fired by a ballista in the other hand */

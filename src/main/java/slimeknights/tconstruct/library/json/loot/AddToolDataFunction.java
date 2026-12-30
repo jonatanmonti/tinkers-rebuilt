@@ -1,5 +1,6 @@
 package slimeknights.tconstruct.library.json.loot;
 
+import net.minecraft.world.level.storage.loot.ValidationContext;
 import slimeknights.mantle.data.codec.LoadableCodec;
 import java.util.Optional;
 import net.minecraft.core.Holder;
@@ -62,6 +63,9 @@ public class AddToolDataFunction extends LootItemConditionalFunction {
   public MapCodec<AddToolDataFunction> codec() {
     return CODEC;
   }
+
+  @Override
+  protected void validateCustom(ValidationContext context) {}
 
   @Override
   protected ItemStack run(ItemStack stack, LootContext context) {

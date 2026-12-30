@@ -1,5 +1,7 @@
 package slimeknights.mantle.loot.condition;
 
+import net.minecraft.world.level.storage.loot.ValidationContext;
+import javax.annotation.Nullable;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.advancements.predicates.StatePropertiesPredicate;
@@ -30,4 +32,13 @@ public record BlockTagLootCondition(TagKey<Block> tag, Optional<StatePropertiesP
   public MapCodec<BlockTagLootCondition> codec() {
     return CODEC;
   }
+
+  @Nullable
+  @Override
+  public Boolean constantValue(ConstantConditionEvaluationContext context) {
+    return null;
+  }
+
+  @Override
+  public void validate(ValidationContext context) {}
 }

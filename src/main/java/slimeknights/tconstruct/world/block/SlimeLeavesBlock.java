@@ -1,6 +1,6 @@
 package slimeknights.tconstruct.world.block;
 
-import net.minecraft.world.level.block.sounds.AmbientLeavesBlockSoundPlayer;
+import java.util.Optional;
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.LevelReader;
 import lombok.Getter;
@@ -18,7 +18,7 @@ public class SlimeLeavesBlock extends LeavesBlock {
   @Getter
   private final FoliageType foliageType;
   public SlimeLeavesBlock(Properties properties, FoliageType foliageType) {
-    super(AmbientLeavesBlockSoundPlayer.noAmbientSound(), properties);
+    super(Optional.empty(), properties);
     this.foliageType = foliageType;
   }
 

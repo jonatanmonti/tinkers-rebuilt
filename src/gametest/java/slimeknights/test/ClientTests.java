@@ -799,7 +799,7 @@ public class ClientTests implements FabricClientGameTest {
     context.getInput().setCursorPos(window[0] * 482 / 854.0, window[1] * 330 / 480.0);
     context.waitTick();
     shot(context, "book_click_index");
-    context.getInput().pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
+    context.getInput().pressMouse(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT);
     context.waitTicks(3);
     check(context.computeOnClient(client -> ((BookScreen)client.gui.screen()).getPage_() > 1), "click in the index did not change the page");
     context.setScreen(() -> null);
@@ -989,7 +989,7 @@ public class ClientTests implements FabricClientGameTest {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
       int columns = width / 17;
       graphics.fill(0, 0, width, height, 0xFF8B8B8B);
       for (int i = 0; i < stacks.size(); i++) {

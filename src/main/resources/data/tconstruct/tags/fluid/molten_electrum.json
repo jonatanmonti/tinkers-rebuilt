@@ -1,6 +1,5 @@
 {
- "values": [
-  "tconstruct:molten_electrum",
-  "tconstruct:flowing_molten_electrum"
- ]
+  "values": [
+    "tconstruct:molten_electrum"
+  ]
 }

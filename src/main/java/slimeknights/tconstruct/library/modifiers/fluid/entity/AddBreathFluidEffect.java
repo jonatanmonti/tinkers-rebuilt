@@ -1,8 +1,8 @@
 package slimeknights.tconstruct.library.modifiers.fluid.entity;
 
+import slimeknights.mantle.platform.common.Clamp;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import slimeknights.mantle.platform.fluids.FluidStack;
 import slimeknights.mantle.platform.fluids.IFluidHandler.FluidAction;
@@ -35,7 +35,7 @@ public record AddBreathFluidEffect(int amount) implements FluidEffect<FluidEffec
       int max = target.getMaxAirSupply();
       int current = target.getAirSupply();
       if (action.execute()) {
-        target.setAirSupply(Mth.clamp(current + Math.round(amount * level.value()), -20, max));
+        target.setAirSupply(Clamp.clamp(current + Math.round(amount * level.value()), -20, max));
       }
       // based on whether we are increasing or decreasing breath, the max change varies
       // only consume fluid based on the air we got/lost

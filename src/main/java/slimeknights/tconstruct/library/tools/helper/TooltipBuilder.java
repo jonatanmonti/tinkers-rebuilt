@@ -1,5 +1,6 @@
 package slimeknights.tconstruct.library.tools.helper;
 
+import slimeknights.mantle.platform.common.Clamp;
 import net.minecraft.core.Holder;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
@@ -9,7 +10,6 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
 import net.minecraft.network.chat.TextColor;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.player.Player;
@@ -132,7 +132,7 @@ public class TooltipBuilder {
     // 0.0 -> 0 = red
     // 1.0 -> 1/3 = green
     // 1.5 -> 1/2 = aqua
-    float hue = Mth.clamp(((value / max) / 3), 0.01f, 0.5f);
+    float hue = Clamp.clamp(((value / max) / 3), 0.01f, 0.5f);
     return TextColor.fromRgb(HSBtoRGB(hue, 0.65f, 0.8f));
   }
 

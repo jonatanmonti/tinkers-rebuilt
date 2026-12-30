@@ -1,5 +1,6 @@
 package slimeknights.mantle.data.codec;
 
+import net.minecraft.core.HolderGetter;
 import java.util.List;
 import java.util.Collection;
 import net.minecraft.tags.TagKey;
@@ -36,8 +37,8 @@ public record LoadableCodec<T>(SimpleJsonDeserializer<? extends T> deserializer,
   public static <O> TypedMapBuilder prepareContext(DynamicOps<O> ops) {
     TypedMapBuilder builder = TypedMap.builder();
     if (ops instanceof RegistryOps<?> registryOps) {
-      builder.put(ContextKey.REGISTRY_LOOKUP, registryOps.lookupProvider);
-      builder.put(ContextKey.CONDITION_CONTEXT, new OpsContext(registryOps.lookupProvider));
+      builder.put(ContextKey.REGISTRY_LOOKUP, registryOps.getterProvider);
+      builder.put(ContextKey.CONDITION_CONTEXT, new OpsContext(registryOps.getterProvider));
     }
     return builder;
   }
@@ -60,7 +61,7 @@ public record LoadableCodec<T>(SimpleJsonDeserializer<? extends T> deserializer,
   }
 
   /** Tags of the registries being loaded */
-  private record OpsContext(RegistryOps.RegistryInfoLookup lookup) implements IContext {
+  private record OpsContext(HolderGetter.Provider lookup) implements IContext {
     @Override
     public <R> Collection<Holder<R>> getTag(TagKey<R> key) {
       return lookup.lookup(key.registry()).flatMap(getter -> getter.get(key)).map(set -> (Collection<Holder<R>>) set.stream().toList()).orElse(List.of());

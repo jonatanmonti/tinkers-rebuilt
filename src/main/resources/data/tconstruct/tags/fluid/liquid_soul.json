@@ -1,6 +1,5 @@
 {
- "values": [
-  "tconstruct:liquid_soul",
-  "tconstruct:flowing_liquid_soul"
- ]
+  "values": [
+    "tconstruct:liquid_soul"
+  ]
 }

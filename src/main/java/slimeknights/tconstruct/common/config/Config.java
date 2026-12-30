@@ -1,8 +1,8 @@
 package slimeknights.tconstruct.common.config;
 
-import fuzs.forgeconfigapiport.fabric.api.v5.ConfigRegistry;
+import fuzs.forgeconfigapiport.fabric.api.v6.ConfigRegistry;
 import slimeknights.tconstruct.TConstruct;
-import net.neoforged.fml.config.ModConfig;
+import fuzs.forgeconfigapiport.fabric.fml.config.ModConfig;
 import com.google.common.collect.ImmutableList;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.enchantment.Enchantments;
@@ -414,8 +414,8 @@ public class Config {
 
   /** Registers any relevant listeners for config */
   public static void init() {
-    ConfigRegistry.INSTANCE.register(TConstruct.MOD_ID, ModConfig.Type.COMMON, Config.commonSpec);
-    ConfigRegistry.INSTANCE.register(TConstruct.MOD_ID, ModConfig.Type.CLIENT, Config.clientSpec);
+    ConfigRegistry.INSTANCE.register(TConstruct.MOD_ID, ModConfig.Type.LOCAL, Config.commonSpec, TConstruct.MOD_ID + "-common.toml");
+    ConfigRegistry.INSTANCE.register(TConstruct.MOD_ID, ModConfig.Type.CLIENT, Config.clientSpec, TConstruct.MOD_ID + "-client.toml");
   }
 
   /** Method of syncing the tool inventory on open to prevent desyncs down the line. */

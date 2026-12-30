@@ -1,5 +1,6 @@
 package slimeknights.tconstruct.library.utils;
 
+import net.minecraft.network.protocol.game.ClientboundAddEntityMotionPacket;
 import java.util.function.Predicate;
 import java.util.Optional;
 import java.util.Objects;
@@ -103,8 +104,9 @@ public class CustomExplosion extends ServerExplosion {
         }
         Vec3 velocity = dir.scale(push / length);
         entity.pushFromExplosion(velocity);
-        if (entity instanceof Player player && (!player.isCreative() || !player.getAbilities().flying)) {
-          hitPlayers.put(player, velocity);
+        // the client moves the player, so it has to know
+        if (entity instanceof ServerPlayer player && (!player.isCreative() || !player.getAbilities().flying)) {
+          player.connection.send(new ClientboundAddEntityMotionPacket(player.getId(), velocity));
         }
       }
     }
@@ -123,6 +125,6 @@ public class CustomExplosion extends ServerExplosion {
 
   /** Creates the packet showing the explosion */
   protected ClientboundExplodePacket createPacket(ServerPlayer player, int blocks) {
-    return new ClientboundExplodePacket(center(), radius(), blocks, Optional.ofNullable(getHitPlayers().get(player)), isSmall() ? ParticleTypes.EXPLOSION : ParticleTypes.EXPLOSION_EMITTER, SoundEvents.GENERIC_EXPLODE, Level.DEFAULT_EXPLOSION_BLOCK_PARTICLES, true);
+    return new ClientboundExplodePacket(center(), radius(), blocks, Optional.of(isSmall() ? ParticleTypes.EXPLOSION : ParticleTypes.EXPLOSION_EMITTER), Optional.of(SoundEvents.GENERIC_EXPLODE), Level.DEFAULT_EXPLOSION_BLOCK_PARTICLES);
   }
 }

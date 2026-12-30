@@ -29,7 +29,7 @@ public class PotionFluidType extends FluidType {
 
   @Override
   public ItemStack getBucket(FluidStack fluidStack) {
-    ItemStack itemStack = new ItemStack(fluidStack.getFluid().getBucket());
+    ItemStack itemStack = new ItemStack(getBucketItem(fluidStack.getFluid()));
     return PotionUtils.setPotion(itemStack, fluidStack.getTag());
   }
 

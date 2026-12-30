@@ -1,5 +1,6 @@
 package slimeknights.mantle.platform.conditions;
 
+import net.minecraft.core.HolderGetter;
 import com.mojang.serialization.MapCodec;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditionType;
@@ -28,7 +29,7 @@ public record LegacyResourceCondition(List<ICondition> values) implements Resour
   }
 
   @Override
-  public boolean test(@Nullable RegistryOps.RegistryInfoLookup lookup) {
+  public boolean test(@Nullable HolderGetter.Provider lookup) {
     ICondition.IContext context = lookup == null ? ICondition.IContext.EMPTY : new ICondition.IContext() {
       @Override
       public <T> Collection<Holder<T>> getTag(TagKey<T> key) {

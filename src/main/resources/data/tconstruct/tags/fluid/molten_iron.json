@@ -1,6 +1,5 @@
 {
- "values": [
-  "tconstruct:molten_iron",
-  "tconstruct:flowing_molten_iron"
- ]
+  "values": [
+    "tconstruct:molten_iron"
+  ]
 }

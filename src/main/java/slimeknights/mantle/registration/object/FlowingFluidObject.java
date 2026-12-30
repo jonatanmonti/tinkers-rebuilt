@@ -27,15 +27,13 @@ public class FlowingFluidObject<F extends FlowingFluid> extends FluidObject<F> {
   /** Tag in the mod namespace, exact match */
   @Getter @Nonnull
   private final TagKey<Fluid> localTag;
-  private final DeferredHolder<Fluid,? extends Fluid> flowing;
   @Nullable
   private final Supplier<? extends LiquidBlock> block;
 
   /** Main constructor */
-  public FlowingFluidObject(Identifier id, @Nullable String tagName, Supplier<? extends FluidType> type, DeferredHolder<Fluid,F> still, DeferredHolder<Fluid,? extends Fluid> flowing, @Nullable Supplier<? extends LiquidBlock> block) {
+  public FlowingFluidObject(Identifier id, @Nullable String tagName, Supplier<? extends FluidType> type, DeferredHolder<Fluid,F> still, @Nullable Supplier<? extends LiquidBlock> block) {
     super(id, tagName, type, still);
     this.localTag = TagKey.create(Registries.FLUID, id);
-    this.flowing = flowing;
     this.block = block;
   }
 
@@ -46,17 +44,6 @@ public class FlowingFluidObject<F extends FlowingFluid> extends FluidObject<F> {
    */
   public F getStill() {
     return get();
-  }
-
-  /** {@return flowing form} */
-  @SuppressWarnings("unchecked")
-  public F getFlowing() {
-    return (F) flowing.value();
-  }
-
-  /** {@return holder of the flowing form} */
-  public Holder<Fluid> getFlowingHolder() {
-    return flowing.holder();
   }
 
   /**

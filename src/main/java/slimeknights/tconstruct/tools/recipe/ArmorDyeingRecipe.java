@@ -1,5 +1,6 @@
 package slimeknights.tconstruct.tools.recipe;
 
+import slimeknights.mantle.platform.common.DyeColors;
 import slimeknights.mantle.data.loadable.field.ContextKey;
 import slimeknights.mantle.data.loadable.record.RecordLoadable;
 import net.minecraft.tags.ItemTags;
@@ -99,7 +100,7 @@ public class ArmorDyeingRecipe implements ITinkerStationRecipe, IMultiRecipe<IDi
       if (!stack.isEmpty()) {
         DyeColor dye = stack.get(DataComponents.DYE);
         if (dye != null) {
-          int color = dye.getTextureDiffuseColor();
+          int color = DyeColors.getTexture(dye);
           int r = color >> 16 & 255;
           int g = color >>  8 & 255;
           int b = color       & 255;

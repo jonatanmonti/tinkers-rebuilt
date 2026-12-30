@@ -1,11 +1,12 @@
 package slimeknights.tconstruct.gadgets.entity;
 
+import com.mojang.serialization.MapCodec;
+import net.minecraft.core.dispenser.BlockSource;
+import net.minecraft.core.dispenser.DispenseBehavior;
 import net.minecraft.world.entity.PostSpawnProcessor;
 import lombok.RequiredArgsConstructor;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.dispenser.BlockSource;
 import net.minecraft.core.Direction;
-import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntitySpawnReason;
@@ -18,11 +19,18 @@ import java.util.function.Consumer;
 
 /** Dispenser behavior for fancy armor stand. Based on vanilla armor stand dispenser behavior */
 @RequiredArgsConstructor
-public class DispenseFancyArmorStand extends DefaultDispenseItemBehavior {
+public class DispenseFancyArmorStand implements DispenseBehavior {
+  public static final MapCodec<DispenseFancyArmorStand> CODEC = com.mojang.serialization.Codec.STRING.xmap(name -> StandType.valueOf(name.toUpperCase(java.util.Locale.ROOT)), type -> type.name().toLowerCase(java.util.Locale.ROOT)).fieldOf("stand").xmap(DispenseFancyArmorStand::new, behavior -> behavior.type);
+
   private final StandType type;
 
   @Override
-  protected ItemStack execute(BlockSource source, ItemStack stack) {
+  public MapCodec<DispenseFancyArmorStand> codec() {
+    return CODEC;
+  }
+
+  @Override
+  public DispenseResult execute(BlockSource source, ItemStack stack) {
     Direction direction = source.state().getValue(DispenserBlock.FACING);
     BlockPos blockpos = source.pos().relative(direction);
     ServerLevel server = source.level();
@@ -32,6 +40,6 @@ public class DispenseFancyArmorStand extends DefaultDispenseItemBehavior {
       stack.shrink(1);
       type.onPlace(stand);
     }
-    return stack;
+    return DispenseResult.success(stack);
   }
 }

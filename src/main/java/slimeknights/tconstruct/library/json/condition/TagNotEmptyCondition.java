@@ -1,5 +1,7 @@
 package slimeknights.tconstruct.library.json.condition;
 
+import net.minecraft.world.level.storage.loot.ValidationContext;
+import javax.annotation.Nullable;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.mojang.serialization.MapCodec;
 import com.google.gson.JsonDeserializationContext;
@@ -50,4 +52,13 @@ public class TagNotEmptyCondition<T> implements LootItemCondition, ICondition {
     Registry<T> registry = RegistryHelper.getRegistry(tag.registry());
     return registry != null && registry.getTagOrEmpty(tag).iterator().hasNext();
   }
+
+  @Nullable
+  @Override
+  public Boolean constantValue(ConstantConditionEvaluationContext context) {
+    return null;
+  }
+
+  @Override
+  public void validate(ValidationContext context) {}
 }

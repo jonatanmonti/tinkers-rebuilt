@@ -49,7 +49,7 @@ public class LayerBaker {
     if (key.mask != null) {
       bakeMask(builder, info, key.mask.contents());
     } else {
-      ItemModelGenerator.bakeExtrudedSprite(builder, INTERNER, BlockModelRotation.IDENTITY, info);
+      ItemModelGenerator.bakeExtrudedSprite(builder, INTERNER, BlockModelRotation.IDENTITY, info, 0);
     }
     return builder.build().getAll();
   }

@@ -1,5 +1,6 @@
 package slimeknights.tconstruct.library.tools.stat;
 
+import slimeknights.mantle.platform.common.Clamp;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonPrimitive;
 import lombok.Getter;
@@ -11,7 +12,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.TextColor;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.GsonHelper;
-import net.minecraft.util.Mth;
 import net.minecraft.world.item.Item;
 import slimeknights.mantle.data.predicate.IJsonPredicate;
 import slimeknights.mantle.data.predicate.item.ItemPredicate;
@@ -68,7 +68,7 @@ public class FloatToolStat implements INumericToolStat<Float> {
 
   @Override
   public Float clamp(Float value) {
-    return Mth.clamp(value, getMinValue(), getMaxValue());
+    return Clamp.clamp(value, getMinValue(), getMaxValue());
   }
 
   @Override

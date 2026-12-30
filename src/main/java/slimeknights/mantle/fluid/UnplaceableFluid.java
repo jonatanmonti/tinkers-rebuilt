@@ -1,8 +1,7 @@
 package slimeknights.mantle.fluid;
 
+import net.minecraft.resources.ResourceKey;
 import slimeknights.mantle.platform.fluids.ITypedFluid;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.Item;
@@ -23,22 +22,23 @@ import slimeknights.mantle.registration.FluidBuilder;
 import java.util.function.Supplier;
 
 /** Fluid with a bucket form, but no block form (hence no flowing) */
-@AllArgsConstructor
 public class UnplaceableFluid extends Fluid implements ITypedFluid {
   /** Forge fluid attributes builder */
   private final Supplier<? extends FluidType> type;
   /** Bucket form of the liquid, use a supplier to air if no bucket form */
   @Nullable
   private final Supplier<? extends Item> bucket;
-  @Getter
-  private final float explosionResistance;
   private final int tickRate;
 
+  public UnplaceableFluid(Supplier<? extends FluidType> type, @Nullable Supplier<? extends Item> bucket, float explosionResistance, int tickRate) {
+    super(Fluid.Properties.of().explosionResistance(explosionResistance));
+    this.type = type;
+    this.bucket = bucket;
+    this.tickRate = tickRate;
+  }
+
   public UnplaceableFluid(FluidBuilder<?> builder) {
-    type = builder.getType();
-    bucket = builder.getBucket();
-    explosionResistance = builder.getExplosionResistance();
-    tickRate = builder.getTickRate();
+    this(builder.getType(), builder.getBucket(), builder.getExplosionResistance(), builder.getTickRate());
   }
 
   @SuppressWarnings("unused")  // API
@@ -53,15 +53,12 @@ public class UnplaceableFluid extends Fluid implements ITypedFluid {
   }
 
   @Override
-  public Item getBucket() {
-    if (bucket == null) {
-      return Items.AIR;
-    }
-    return bucket.get();
+  public ResourceKey<Item> getBucket() {
+    return bucket == null ? super.getBucket() : bucket.get().builtInRegistryHolder().key();
   }
 
   @Override
-  protected boolean canBeReplacedWith(FluidState state, BlockGetter world, BlockPos pos, Fluid fluid, Direction side) {
+  protected boolean canBeReplacedWith(FluidState state, BlockGetter world, BlockPos pos, FluidState fluid, Direction side) {
     return false;
   }
 
@@ -86,6 +83,11 @@ public class UnplaceableFluid extends Fluid implements ITypedFluid {
   @Override
   public boolean isSource(FluidState state) {
     return true;
+  }
+
+  @Override
+  public boolean isFalling(FluidState state) {
+    return false;
   }
 
   @Override

@@ -1,5 +1,6 @@
 package slimeknights.tconstruct.library.tools.stat;
 
+import slimeknights.mantle.platform.common.Clamp;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonPrimitive;
 import lombok.AllArgsConstructor;
@@ -11,7 +12,6 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.GsonHelper;
-import net.minecraft.util.Mth;
 import net.minecraft.world.item.Item;
 import slimeknights.mantle.util.RegistryHelper;
 import slimeknights.tconstruct.library.utils.TagUtil;
@@ -48,7 +48,7 @@ public class MaxToolStat implements IToolStat<Integer> {
 
   @Override
   public Integer clamp(Integer value) {
-    return Mth.clamp(value, 0, Integer.MAX_VALUE);
+    return Clamp.clamp(value, 0, Integer.MAX_VALUE);
   }
 
   @Override

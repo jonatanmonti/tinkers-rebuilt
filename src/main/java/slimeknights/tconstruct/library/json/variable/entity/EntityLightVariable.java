@@ -1,5 +1,6 @@
 package slimeknights.tconstruct.library.json.variable.entity;
 
+import slimeknights.mantle.platform.common.Clamp;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
@@ -24,7 +25,7 @@ public record EntityLightVariable(@Nullable LightLayer lightLayer) implements En
       // TODO 26.1: should no longer be needed
       float rain = 1 - (level.getRainLevel(1) * 5) / 16;
       float thunder = 1 - (level.getThunderLevel(1) * 5) / 16;
-      float time = 0.5f + 2 * Mth.clamp(Mth.cos(level.environmentAttributes().getValue(net.minecraft.world.attribute.EnvironmentAttributes.SUN_ANGLE, pos) * Mth.DEG_TO_RAD), -0.25f, 0.25f);
+      float time = 0.5f + 2 * Clamp.clamp(Mth.cos(level.environmentAttributes().getValue(net.minecraft.world.attribute.EnvironmentAttributes.SUN_ANGLE, pos) * Mth.DEG_TO_RAD), -0.25f, 0.25f);
       return light - (int)((1 - time * rain * thunder) * 11);
     } else {
       return light - level.getSkyDarken();

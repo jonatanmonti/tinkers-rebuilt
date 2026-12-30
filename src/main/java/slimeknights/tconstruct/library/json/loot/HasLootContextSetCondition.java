@@ -1,5 +1,7 @@
 package slimeknights.tconstruct.library.json.loot;
 
+import net.minecraft.world.level.storage.loot.ValidationContext;
+import javax.annotation.Nullable;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.util.context.ContextKeySet;
 import net.minecraft.util.context.ContextKey;
@@ -32,4 +34,13 @@ public record HasLootContextSetCondition(ContextKeySet set) implements LootItemC
     }
     return true;
   }
+
+  @Nullable
+  @Override
+  public Boolean constantValue(ConstantConditionEvaluationContext context) {
+    return null;
+  }
+
+  @Override
+  public void validate(ValidationContext context) {}
 }

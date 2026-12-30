@@ -48,7 +48,7 @@ public class ToolStates {
     BlockTransformer transformer = level.registryAccess().lookupOrThrow(Registries.BLOCK_TRANSFORMER).getValue(key);
     if (transformer != null) {
       for (BlockTransformData data : transformer.transforms()) {
-        if ((sound == null || data.sound().value() == sound.value()) && !data.disallowedFaces().contains(context.getClickedFace())) {
+        if ((sound == null || data.sound().map(Holder::value).orElse(null) == sound.value()) && !data.disallowedFaces().contains(context.getClickedFace())) {
           BlockState result = data.blockStateProvider().value().getOptionalState(level, level.getRandom(), context.getClickedPos());
           if (result != null) {
             return result;

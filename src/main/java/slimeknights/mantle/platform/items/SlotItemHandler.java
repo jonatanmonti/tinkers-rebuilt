@@ -15,7 +15,11 @@ public class SlotItemHandler extends Slot {
   protected final int index;
 
   public SlotItemHandler(IItemHandler itemHandler, int index, int x, int y) {
-    super(EMPTY, index, x, y);
+    this(itemHandler, index, x, y, Section.INPUT);
+  }
+
+  public SlotItemHandler(IItemHandler itemHandler, int index, int x, int y, Section section) {
+    super(EMPTY, index, x, y, section);
     this.itemHandler = itemHandler;
     this.index = index;
   }

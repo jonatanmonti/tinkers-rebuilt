@@ -52,7 +52,7 @@ public interface EntityPredicate extends IJsonPredicate<Entity> {
 
   // water
   /** Entities with eyes in water */
-  EntityPredicate EYES_IN_WATER = simple(entity -> entity.wasEyeInWater);
+  EntityPredicate EYES_IN_WATER = simple(Entity::isUnderWater);
   /** Entities with feet in water */
   EntityPredicate FEET_IN_WATER = simple(Entity::isInWater);
   /** Entities with head and feet are in water */

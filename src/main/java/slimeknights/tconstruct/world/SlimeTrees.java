@@ -20,16 +20,16 @@ public class SlimeTrees {
   public static final ResourceKey<Feature> bloodSlimeFungus = key("blood_slime_fungus");
   public static final ResourceKey<Feature> ichorSlimeFungus = key("ichor_slime_fungus");
 
-  private static final TreeGrower EARTH = grower("earth_slime", WeightedList.of(earthSlimeTree), earthSlimeTree);
-  private static final TreeGrower SKY = grower("sky_slime", WeightedList.of(skySlimeTree), skySlimeTree);
-  private static final TreeGrower ENDER = grower("ender_slime", WeightedList.of(new Weighted<>(enderSlimeTreeTall, 85), new Weighted<>(enderSlimeTree, 15)), enderSlimeTree);
+  private static final TreeGrower EARTH = grower(WeightedList.of(earthSlimeTree), earthSlimeTree);
+  private static final TreeGrower SKY = grower(WeightedList.of(skySlimeTree), skySlimeTree);
+  private static final TreeGrower ENDER = grower(WeightedList.of(new Weighted<>(enderSlimeTreeTall, 85), new Weighted<>(enderSlimeTree, 15)), enderSlimeTree);
 
   private static ResourceKey<Feature> key(String name) {
     return ResourceKey.create(Registries.FEATURE, TConstruct.getResource(name));
   }
 
-  private static TreeGrower grower(String name, WeightedList<ResourceKey<Feature>> trees, ResourceKey<Feature> shortest) {
-    return new TreeGrower("tconstruct:" + name, trees, WeightedList.of(), WeightedList.of(), shortest);
+  private static TreeGrower grower(WeightedList<ResourceKey<Feature>> trees, ResourceKey<Feature> shortest) {
+    return new TreeGrower(trees, WeightedList.of(), WeightedList.of(), shortest);
   }
 
   /** Gets the tree for a foliage type */

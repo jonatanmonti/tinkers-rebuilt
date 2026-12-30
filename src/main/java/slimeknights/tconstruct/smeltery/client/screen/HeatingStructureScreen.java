@@ -175,7 +175,7 @@ public class HeatingStructureScreen extends MultiModuleScreen<HeatingStructureCo
       // clicking the bucket button toggles its mode
       if (button == 0 && bucketButtonHovered(checkX, checkY) && this.menu.clickMenuButton(minecraft.player, 0)) {
         minecraft.gameMode.handleInventoryButtonClick(this.menu.containerId, 0);
-        minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+        minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F, 0.25F));
         return true;
       }
 

@@ -1,6 +1,5 @@
 {
- "values": [
-  "tconstruct:venom",
-  "tconstruct:flowing_venom"
- ]
+  "values": [
+    "tconstruct:venom"
+  ]
 }

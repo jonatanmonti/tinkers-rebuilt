@@ -1,5 +1,6 @@
 package slimeknights.mantle.data.loadable.common;
 
+import net.minecraft.nbt.NbtAccounter;
 import com.google.gson.JsonElement;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DynamicOps;
@@ -60,9 +61,9 @@ public interface CodecLoadable<T> extends Loadable<T> {
   /** Parses the value directly without registry access */
   @SuppressWarnings("unused")  // API
   record Direct<T>(Codec<T> codec, @Nullable StreamCodec<? super RegistryFriendlyByteBuf,T> streamCodec) implements CodecLoadable<T> {
-    /** Uses {@link ByteBufCodecs#fromCodec(Codec)} for network. */
+    /** Uses {@link ByteBufCodecs#fromCodec} for network. */
     public Direct(Codec<T> codec) {
-      this(codec, ByteBufCodecs.fromCodec(codec));
+      this(codec, ByteBufCodecs.fromCodec(codec, NbtAccounter::defaultQuota));
     }
 
     @Override
@@ -73,7 +74,7 @@ public interface CodecLoadable<T> extends Loadable<T> {
 
   /** Uses registry access to parse the object. */
   record Registry<T>(Codec<T> codec, @Nullable StreamCodec<? super RegistryFriendlyByteBuf,T> streamCodec) implements CodecLoadable<T> {
-    /** Uses {@link ByteBufCodecs#fromCodec(Codec)} for network. */
+    /** Uses {@link ByteBufCodecs#fromCodec} for network. */
     public Registry(Codec<T> codec) {
       this(codec, ByteBufCodecs.fromCodecWithRegistries(codec));
     }

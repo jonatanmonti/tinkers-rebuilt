@@ -72,7 +72,7 @@ public class FluidObject<F extends Fluid> extends HolderWrapper<Fluid, F> implem
    */
   @Override
   public Item asItem() {
-    return get().getBucket();
+    return FluidType.getBucketItem(get());
   }
 
   /** Gets a holder set using either the fluid tag or the still value. */

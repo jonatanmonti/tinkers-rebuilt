@@ -1,5 +1,6 @@
 package slimeknights.tconstruct.tools.entity;
 
+import slimeknights.mantle.platform.common.Clamp;
 import slimeknights.mantle.platform.legacy.EntityNbt;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
@@ -94,7 +95,7 @@ public class CombatFishingHook extends FishingHook implements ProjectileWithKnoc
     float xAngle = -xRot * (PI / 180F);
     float yCos = -Mth.cos(xAngle);
     float ySin = Mth.sin(xAngle);
-    Vec3 deltaMovement = new Vec3(-dx, Mth.clamp(-ySin / yCos, -5f, 5f), -dz);
+    Vec3 deltaMovement = new Vec3(-dx, Clamp.clamp(-ySin / yCos, -5f, 5f), -dz);
     double length = deltaMovement.length();
     double maxRandom = 0.03 * inaccuracy * inaccuracy;
     deltaMovement = deltaMovement.multiply(
@@ -166,7 +167,7 @@ public class CombatFishingHook extends FishingHook implements ProjectileWithKnoc
     }
     // round to the nearest 0.1
     // we start by multiplying by 15 to make the damage approximately 1/2 of a bow (as bows multiply velocity by 3)
-    return Mth.ceil(Mth.clamp(velocity * this.power * 15, 0, Integer.MAX_VALUE)) / 10f;
+    return Mth.ceil(Clamp.clamp(velocity * this.power * 15, 0, Integer.MAX_VALUE)) / 10f;
   }
 
 
@@ -324,7 +325,7 @@ public class CombatFishingHook extends FishingHook implements ProjectileWithKnoc
         }
       }
       // do at least 2 damage, but not more than 3, practically this should always be 2
-      return Mth.clamp(super.retrieve(stack), 2, 3);
+      return Clamp.clamp(super.retrieve(stack), 2, 3);
     }
     // deal 3 damage for mob hooking instead of 5
     return Math.min(super.retrieve(stack), 3);

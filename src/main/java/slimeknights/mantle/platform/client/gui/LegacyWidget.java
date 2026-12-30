@@ -10,8 +10,8 @@ public interface LegacyWidget extends Renderable, GuiEventListener {
   void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks);
 
   @Override
-  default void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-    render(new GuiGraphics(graphics), mouseX, mouseY, partialTicks);
+  default void extractRenderState(GuiGraphicsExtractor graphics) {
+    render(new GuiGraphics(graphics), graphics.mouseX(), graphics.mouseY(), graphics.partialTicks());
     GuiGraphics.setShaderColor(-1);
   }
 

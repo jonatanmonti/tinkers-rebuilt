@@ -217,7 +217,7 @@ public class TinkersTests {
     zombie.setItemSlot(EquipmentSlot.OFFHAND, shield);
     helper.runAfterDelay(2, () -> zombie.startUsingItem(InteractionHand.OFF_HAND));
     helper.runAfterDelay(20, () -> {
-      helper.assertTrue(zombie.isBlocking(), "Shield should be blocking, alive " + zombie.isAlive() + " ticks " + zombie.tickCount + " using " + zombie.isUsingItem() + " health " + zombie.getHealth() + " offhand " + zombie.getOffhandItem() + " effects " + zombie.getActiveEffects() + " fire " + zombie.getRemainingFireTicks() + " at " + helper.relativePos(zombie.blockPosition()) + " last hit " + zombie.getLastDamageSource());
+      helper.assertTrue(zombie.isBlocking(), "Shield should be blocking");
       float health = zombie.getHealth();
       zombie.setYHeadRot(0);
       zombie.hurtServer(helper.getLevel(), helper.getLevel().damageSources().mobAttack(front), 4);
@@ -370,8 +370,8 @@ public class TinkersTests {
       for (int i = 0; i < 6; i++) {
         x += 64;
         StructureStart start = structure.value().generate(structure, level.dimension(), level.registryAccess(), generator, generator.getBiomeSource(), random.createClimateSampler(SamplerContext.EMPTY_UNCACHED), random,
-          level.getStructureTemplateManager(), level.getSeed(), ChunkPos.containing(new BlockPos(x, 0, 0)), 0, level, biome -> true);
-        helper.assertTrue(start.isValid(), name + " is not valid");
+          level.getStructureTemplateManager(), level.getSeed(), ChunkPos.containing(new BlockPos(x, 0, 0)), level, biome -> true);
+        helper.assertTrue(start != null, name + " is not valid");
         BoundingBox box = start.getBoundingBox();
         ChunkPos.rangeClosed(ChunkPos.containing(new BlockPos(box.minX(), 0, box.minZ())), ChunkPos.containing(new BlockPos(box.maxX(), 0, box.maxZ()))).forEach(chunk -> {
           level.getChunk(chunk.x(), chunk.z());

@@ -1,7 +1,7 @@
 package slimeknights.tconstruct.library.tools.capability;
 
+import slimeknights.mantle.platform.common.Clamp;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.Mth;
 import slimeknights.mantle.platform.legacy.Capability;
 import slimeknights.mantle.platform.legacy.ForgeCapabilities;
 import slimeknights.mantle.platform.legacy.LazyOptional;
@@ -49,7 +49,7 @@ public record ToolEnergyCapability(Supplier<? extends IToolStackView> tool) impl
 
   /** Sets the energy on the tool */
   public static void setEnergy(IToolStackView tool, int energy) {
-    setEnergyRaw(tool, Mth.clamp(energy, 0, getMaxEnergy(tool)));
+    setEnergyRaw(tool, Clamp.clamp(energy, 0, getMaxEnergy(tool)));
   }
 
   /** Adds the given amount of energy to the tool. Can use negative to subtract energy. */

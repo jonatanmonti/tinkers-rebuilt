@@ -143,7 +143,7 @@ public class FancyItemFrameRenderer extends EntityRenderer<FancyItemFrameEntity,
       matrices.rotateDegrees(Axis.ZP, (state.rotation + 2) % 4 * 90);
       matrices.scale(0.0078125F, 0.0078125F, 0.0078125F);
       matrices.translate(-64, -64, -1);
-      this.mapRenderer.render(state.mapRenderState, matrices, collector, true, light);
+      this.mapRenderer.submit(state.mapRenderState, matrices, collector, true, light);
     } else if (!state.item.isEmpty()) {
       matrices.rotateDegrees(Axis.ZP, state.rotation * step);
       float scale = state.type == FrameType.CLEAR ? 0.75f : 0.5f;

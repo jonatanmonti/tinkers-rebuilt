@@ -29,6 +29,7 @@ public class TinkerStartup {
 
   /** Creates the mod and queues its registries */
   public static void construct() {
+    TinkerDispensers.init();
     // must be listening before the registries are filled
     Platform.MOD_BUS.register(Sounds.class);
     Platform.MOD_BUS.register(TConstruct.class);

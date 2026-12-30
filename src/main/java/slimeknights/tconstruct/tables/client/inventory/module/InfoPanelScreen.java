@@ -1,5 +1,6 @@
 package slimeknights.tconstruct.tables.client.inventory.module;
 
+import slimeknights.mantle.platform.common.Clamp;
 import slimeknights.mantle.platform.client.gui.GuiPose;
 import com.google.common.collect.Lists;
 import lombok.Setter;
@@ -8,7 +9,6 @@ import slimeknights.mantle.platform.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.FormattedCharSequence;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import slimeknights.mantle.client.screen.ElementScreen;
@@ -302,7 +302,7 @@ public class InfoPanelScreen<P extends MultiModuleScreen<?>, C extends AbstractC
       return;
     }
 
-    int w = Mth.clamp(this.width - mouseX - 12, 0, 200);
+    int w = Clamp.clamp(this.width - mouseX - 12, 0, 200);
 
     if (w < 100) {
       mouseX -= 100 - w;

@@ -1,12 +1,12 @@
 package slimeknights.tconstruct.tables.client.inventory;
 
+import slimeknights.mantle.platform.common.Clamp;
 import com.mojang.blaze3d.systems.RenderSystem;
 import slimeknights.mantle.platform.client.gui.GuiGraphics;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.inventory.Slot;
@@ -282,7 +282,7 @@ public class ModifierWorktableScreen extends ToolTableScreen<ModifierWorktableBl
       int index = getButtonAt((int)mouseX, (int)mouseY);
       assert this.minecraft != null && this.minecraft.player != null;
       if (index >= 0 && this.getMenu().clickMenuButton(this.minecraft.player, index)) {
-        this.minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_STONECUTTER_SELECT_RECIPE, 1.0F));
+        this.minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_STONECUTTER_SELECT_RECIPE, 1.0F, 0.25F));
         assert this.minecraft.gameMode != null;
         this.minecraft.gameMode.handleInventoryButtonClick(this.getMenu().containerId, index);
         return true;
@@ -310,7 +310,7 @@ public class ModifierWorktableScreen extends ToolTableScreen<ModifierWorktableBl
       int barStart = this.cornerY + SLIDER_TOP;
       int barEnd = barStart + BAR_HEIGHT;
       this.sliderProgress = ((float) mouseY - barStart - 7.5F) / (barEnd - barStart - SLIDER_TOP);
-      this.sliderProgress = Mth.clamp(this.sliderProgress, 0.0F, 1.0F);
+      this.sliderProgress = Clamp.clamp(this.sliderProgress, 0.0F, 1.0F);
       this.modifierIndexOffset = Math.round(this.sliderProgress * this.getHiddenRows()) * 4;
       return true;
     }
@@ -330,7 +330,7 @@ public class ModifierWorktableScreen extends ToolTableScreen<ModifierWorktableBl
 
     if (this.canScroll()) {
       int hidden = this.getHiddenRows();
-      this.sliderProgress = Mth.clamp((float) (this.sliderProgress - delta / hidden), 0, 1);
+      this.sliderProgress = Clamp.clamp((float) (this.sliderProgress - delta / hidden), 0, 1);
       this.modifierIndexOffset = Math.round(this.sliderProgress * hidden) * 4;
       return true;
     }

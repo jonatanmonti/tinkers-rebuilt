@@ -1,5 +1,6 @@
 package slimeknights.mantle.mixin;
 
+import java.util.Optional;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
@@ -181,18 +182,23 @@ public abstract class LivingEntityEventsMixin {
     return value;
   }
 
-  @WrapOperation(method = "applyItemBlocking", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/component/BlocksAttacks;resolveBlockedDamage(Lnet/minecraft/world/damagesource/DamageSource;FD)F"))
-  private float mantle$shieldBlock(BlocksAttacks component, DamageSource source, float damage, double angle, Operation<Float> original, @Share("keepShield") LocalBooleanRef keepShield) {
-    // items with their own logic check the angle on their own
-    boolean custom = useItem.getItem().hasStackBehavior();
-    float blocked = original.call(component, source, damage, custom ? 0d : angle);
-    if (blocked > 0) {
-      ShieldBlockEvent event = Platform.EVENT_BUS.post(new ShieldBlockEvent(mantle$self(), source, damage, blocked));
+  /** Items with their own logic check the angle on their own */
+  @ModifyArg(method = "applyItemBlocking", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/component/BlocksAttacks;resolveBlockedDamage(Lnet/minecraft/world/damagesource/DamageSource;FD)Ljava/util/Optional;"), index = 2)
+  private double mantle$blockAngle(double angle) {
+    return useItem.getItem().hasStackBehavior() ? 0d : angle;
+  }
+
+  /** The first call is for attacks that deal no damage, those have nothing to change */
+  @WrapOperation(method = "applyItemBlocking", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/component/BlocksAttacks;resolveBlockedDamage(Lnet/minecraft/world/damagesource/DamageSource;FD)Ljava/util/Optional;", ordinal = 1))
+  private Optional<Float> mantle$shieldBlock(BlocksAttacks component, DamageSource source, float damage, double angle, Operation<Optional<Float>> original, @Share("keepShield") LocalBooleanRef keepShield) {
+    Optional<Float> blocked = original.call(component, source, damage, angle);
+    if (blocked.isPresent()) {
+      ShieldBlockEvent event = Platform.EVENT_BUS.post(new ShieldBlockEvent(mantle$self(), source, damage, blocked.get()));
       if (event.isCanceled()) {
-        return 0;
+        return Optional.empty();
       }
       keepShield.set(!event.isShieldTakesDamage());
-      return event.getBlockedDamage();
+      return Optional.of(event.getBlockedDamage());
     }
     return blocked;
   }

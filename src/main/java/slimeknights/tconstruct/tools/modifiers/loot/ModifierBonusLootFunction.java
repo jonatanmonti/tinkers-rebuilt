@@ -18,7 +18,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.Codec;
 /** Boosts drop rates based on modifier level */
-public class ModifierBonusLootFunction extends LootItemConditionalFunction {
+public class ModifierBonusLootFunction extends LootItemConditionalFunction.ContextUser {
   public static final MapCodec<ModifierBonusLootFunction> CODEC = RecordCodecBuilder.mapCodec(instance -> commonFields(instance).and(instance.group(
     Identifier.CODEC.fieldOf("modifier").xmap(ModifierId::new, id -> (Identifier) id).forGetter(f -> f.modifier),
     ApplyBonusCount.FORMULA_CODEC.forGetter(f -> f.formula),
@@ -44,7 +44,7 @@ public class ModifierBonusLootFunction extends LootItemConditionalFunction {
   }
 
   @Override
-  public Set<ContextKey<?>> getReferencedContextParams() {
+  public Set<ContextKey<?>> getRequiredParams() {
     return Set.of(LootContextParams.TOOL);
   }
 

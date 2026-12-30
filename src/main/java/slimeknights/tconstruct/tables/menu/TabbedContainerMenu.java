@@ -1,5 +1,6 @@
 package slimeknights.tconstruct.tables.menu;
 
+import slimeknights.mantle.platform.common.Clamp;
 import slimeknights.tconstruct.library.client.ClientHooks;
 import net.minecraft.world.entity.EntityTypes;
 import com.google.common.collect.Lists;
@@ -8,7 +9,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.util.Mth;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -144,7 +144,7 @@ public class TabbedContainerMenu<TILE extends BlockEntity> extends TriggeringMul
       // if we found something, add the side inventory
       if (inventoryTE != null) {
         int invSlots = inventoryTE.getCapability(ForgeCapabilities.ITEM_HANDLER, accessDir).orElse(EmptyItemHandler.INSTANCE).getSlots();
-        int columns = Mth.clamp((invSlots - 1) / 9 + 1, 3, 6);
+        int columns = Clamp.clamp((invSlots - 1) / 9 + 1, 3, 6);
         this.addSubContainer(new SideInventoryContainer<>(TinkerTables.craftingStationContainer.get(), containerId, inv, inventoryTE, accessDir, -6 - 18 * 6, 8, columns), false);
       }
     }

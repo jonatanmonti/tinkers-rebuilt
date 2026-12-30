@@ -30,7 +30,8 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTab.ItemDisplayParameters;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.DispenserBlock;
+import slimeknights.mantle.platform.common.DispenserBehaviors;
+import slimeknights.tconstruct.common.TinkerDispensers;
 import slimeknights.mantle.platform.legacy.CraftingHelper;
 import slimeknights.mantle.platform.event.SubscribeEvent;
 import slimeknights.mantle.platform.legacy.ModList;
@@ -142,8 +143,6 @@ import slimeknights.tconstruct.tools.item.CrystalshotItem.CrystalshotEntity;
 import slimeknights.tconstruct.tools.item.ModifiableSwordItem;
 import slimeknights.tconstruct.tools.item.SlimeskullItem;
 import slimeknights.tconstruct.tools.logic.EquipmentChangeWatcher;
-import slimeknights.tconstruct.tools.logic.ModifiableArrowDispenserBehavior;
-import slimeknights.tconstruct.tools.logic.ModifiableShurikenDispenserBehavior;
 import slimeknights.tconstruct.tools.menu.ToolContainerMenu;
 import slimeknights.tconstruct.tools.modules.MeltingFluidEffectiveModule;
 
@@ -286,9 +285,9 @@ public final class TinkerTools extends TinkerModule {
       event.enqueueWork(action);
     }
     event.enqueueWork(() -> {
-      DispenserBlock.registerBehavior(TinkerTools.arrow.get(), ModifiableArrowDispenserBehavior.INSTANCE);
-      DispenserBlock.registerBehavior(TinkerTools.shuriken.get(), ModifiableShurikenDispenserBehavior.INSTANCE);
-      DispenserBlock.registerBehavior(TinkerTools.throwingAxe.get(), ModifiableShurikenDispenserBehavior.INSTANCE);
+      DispenserBehaviors.register(TinkerTools.arrow.get(), TinkerDispensers.key("arrow"));
+      DispenserBehaviors.register(TinkerTools.shuriken.get(), TinkerDispensers.key("shuriken"));
+      DispenserBehaviors.register(TinkerTools.throwingAxe.get(), TinkerDispensers.key("shuriken"));
       ModifierUtil.registerShieldDisabler(entity -> {
         if (entity instanceof Player player && player.isBlocking()) {
           ItemStack shield = player.getItemBlockingWith();

@@ -1,5 +1,7 @@
 package slimeknights.mantle.platform.client;
 
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.core.Registry;
 import java.util.function.BiConsumer;
 import slimeknights.mantle.platform.network.IPayloadContext;
 import slimeknights.mantle.platform.network.PayloadRegistrar;
@@ -8,7 +10,6 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.api.ClientModInitializer;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.item.ItemModels;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import org.jspecify.annotations.Nullable;
@@ -27,10 +28,10 @@ public class ClientEntry implements ClientModInitializer {
   @Override
   public void onInitializeClient() {
     SafeClientAccess.access = new ClientAccess();
-    ItemModels.ID_MAPPER.put(Mantle.getResource("overrides"), OverridesItemModel.Unbaked.MAP_CODEC);
-    ItemModels.ID_MAPPER.put(Mantle.getResource("sprites"), SpriteItemModel.Unbaked.MAP_CODEC);
-    ItemModels.ID_MAPPER.put(Mantle.getResource("fluid_container"), FluidContainerItemModel.Unbaked.MAP_CODEC);
-    ItemModels.ID_MAPPER.put(Mantle.getResource("nbt_key"), NbtKeyItemModel.Unbaked.MAP_CODEC);
+    Registry.register(BuiltInClientRegistries.ITEM_MODEL_TYPE, Mantle.getResource("overrides"), OverridesItemModel.Unbaked.MAP_CODEC);
+    Registry.register(BuiltInClientRegistries.ITEM_MODEL_TYPE, Mantle.getResource("sprites"), SpriteItemModel.Unbaked.MAP_CODEC);
+    Registry.register(BuiltInClientRegistries.ITEM_MODEL_TYPE, Mantle.getResource("fluid_container"), FluidContainerItemModel.Unbaked.MAP_CODEC);
+    Registry.register(BuiltInClientRegistries.ITEM_MODEL_TYPE, Mantle.getResource("nbt_key"), NbtKeyItemModel.Unbaked.MAP_CODEC);
     EarlyResources.register(FluidTextureManager.INSTANCE::onReloadSafe);
     TinkerClient.init();
     PacketDistributor.clientSender = ClientPlayNetworking::send;

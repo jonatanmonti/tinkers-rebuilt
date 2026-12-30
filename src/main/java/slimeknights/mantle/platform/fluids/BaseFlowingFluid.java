@@ -1,5 +1,6 @@
 package slimeknights.mantle.platform.fluids;
 
+import net.minecraft.resources.ResourceKey;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.Accessors;
@@ -28,26 +29,17 @@ import java.util.Optional;
 import java.util.function.Supplier;
 
 /** Fluid which can be placed in the world, using a {@link FluidType} for its properties */
-public abstract class BaseFlowingFluid extends FlowingFluid implements ITypedFluid {
+public class BaseFlowingFluid extends FlowingFluid implements ITypedFluid {
   private final Properties properties;
 
-  protected BaseFlowingFluid(Properties properties) {
+  public BaseFlowingFluid(Properties properties) {
+    super(Fluid.Properties.of().explosionResistance(properties.explosionResistance));
     this.properties = properties;
   }
 
   @Override
   public FluidType getFluidType() {
     return properties.type.get();
-  }
-
-  @Override
-  public Fluid getFlowing() {
-    return properties.flowing.get();
-  }
-
-  @Override
-  public Fluid getSource() {
-    return properties.still.get();
   }
 
   @Override
@@ -72,23 +64,18 @@ public abstract class BaseFlowingFluid extends FlowingFluid implements ITypedFlu
   }
 
   @Override
-  public Item getBucket() {
-    return properties.bucket != null ? properties.bucket.get() : Items.AIR;
+  public ResourceKey<Item> getBucket() {
+    return properties.bucket != null ? properties.bucket.get().builtInRegistryHolder().key() : super.getBucket();
   }
 
   @Override
-  protected boolean canBeReplacedWith(FluidState state, BlockGetter level, BlockPos pos, Fluid fluid, Direction direction) {
-    return direction == Direction.DOWN && !isSame(fluid);
+  protected boolean canBeReplacedWith(FluidState state, BlockGetter level, BlockPos pos, FluidState fluid, Direction direction) {
+    return direction == Direction.DOWN && !fluid.is(this);
   }
 
   @Override
   public int getTickDelay(LevelReader level) {
     return properties.tickRate;
-  }
-
-  @Override
-  protected float getExplosionResistance() {
-    return properties.explosionResistance;
   }
 
   @Override
@@ -100,60 +87,14 @@ public abstract class BaseFlowingFluid extends FlowingFluid implements ITypedFlu
   }
 
   @Override
-  public boolean isSame(Fluid fluid) {
-    return fluid == getSource() || fluid == getFlowing();
-  }
-
-  @Override
   public Optional<SoundEvent> getPickupSound() {
     return Optional.ofNullable(getFluidType().getSound(SoundActions.BUCKET_FILL));
-  }
-
-  public static class Flowing extends BaseFlowingFluid {
-    public Flowing(Properties properties) {
-      super(properties);
-      registerDefaultState(getStateDefinition().any().setValue(LEVEL, 7));
-    }
-
-    @Override
-    protected void createFluidStateDefinition(StateDefinition.Builder<Fluid,FluidState> builder) {
-      super.createFluidStateDefinition(builder);
-      builder.add(LEVEL);
-    }
-
-    @Override
-    public int getAmount(FluidState state) {
-      return state.getValue(LEVEL);
-    }
-
-    @Override
-    public boolean isSource(FluidState state) {
-      return false;
-    }
-  }
-
-  public static class Source extends BaseFlowingFluid {
-    public Source(Properties properties) {
-      super(properties);
-    }
-
-    @Override
-    public int getAmount(FluidState state) {
-      return 8;
-    }
-
-    @Override
-    public boolean isSource(FluidState state) {
-      return true;
-    }
   }
 
   @Setter
   @Accessors(fluent = true)
   public static class Properties {
     private final Supplier<? extends FluidType> type;
-    private final Supplier<? extends Fluid> still;
-    private final Supplier<? extends Fluid> flowing;
     @Nullable
     private Supplier<? extends Item> bucket;
     @Nullable
@@ -163,10 +104,8 @@ public abstract class BaseFlowingFluid extends FlowingFluid implements ITypedFlu
     private float explosionResistance = 1;
     private int tickRate = 5;
 
-    public Properties(Supplier<? extends FluidType> type, Supplier<? extends Fluid> still, Supplier<? extends Fluid> flowing) {
+    public Properties(Supplier<? extends FluidType> type) {
       this.type = type;
-      this.still = still;
-      this.flowing = flowing;
     }
   }
 }

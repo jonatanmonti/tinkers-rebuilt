@@ -90,16 +90,16 @@ public class ArmorLayerRenderer {
 
   /**
    * Draws the armor
-   * @return  True if this is one of our armors, so nothing else should draw
+   * @return  Order for the next thing to draw, or -1 if this is not one of our armors and the game should draw it
    */
-  public static <S> boolean submit(LayerType layer, Model<? super S> model, S state, ItemStack stack, PoseStack matrices, SubmitNodeCollector collector, int light, int outline, int order) {
+  public static <S> int submit(LayerType layer, Model<? super S> model, S state, ItemStack stack, PoseStack matrices, SubmitNodeCollector collector, int light, int outline, int order) {
     Identifier name = getModelName(stack);
     if (name == null) {
-      return false;
+      return -1;
     }
     TextureType type = TextureType.fromLayer(layer);
     if (type == null || type == TextureType.WINGS && !ModifierUtil.checkVolatileFlag(stack, ModifiableArmorItem.ELYTRA)) {
-      return true;
+      return order;
     }
     boolean glint = stack.hasFoil();
     boolean slimeskull = stack.getItem() instanceof SlimeskullItem;
@@ -121,7 +121,7 @@ public class ArmorLayerRenderer {
     if (slimeskull) {
       matrices.popPose();
     }
-    return true;
+    return order;
   }
 
   /** Draws the head inside a slimeskull */

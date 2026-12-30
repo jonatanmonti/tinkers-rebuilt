@@ -1,5 +1,6 @@
 package slimeknights.mantle.platform.conditions;
 
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.Registry;
@@ -26,7 +27,7 @@ public class PendingTagContents {
 
   /** Gets the values in a tag, empty if missing */
   @SuppressWarnings("unchecked")
-  public static <T> Collection<Holder<T>> get(RegistryOps.RegistryInfoLookup lookup, TagKey<T> key) {
+  public static <T> Collection<Holder<T>> get(HolderGetter.Provider lookup, TagKey<T> key) {
     Optional<HolderSet.Named<T>> set = lookup.lookup(key.registry()).flatMap(info -> info.get(key));
     if (set.isEmpty()) {
       return List.of();

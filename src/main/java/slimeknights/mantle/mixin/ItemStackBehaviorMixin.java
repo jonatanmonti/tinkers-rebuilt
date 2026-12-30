@@ -1,9 +1,9 @@
 package slimeknights.mantle.mixin;
 
+import slimeknights.mantle.platform.common.Clamp;
 import net.minecraft.core.Holder;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.EquipmentSlotGroup;
@@ -67,7 +67,7 @@ public abstract class ItemStackBehaviorMixin implements ItemInstance {
   @Inject(method = "getDamageValue", at = @At("HEAD"), cancellable = true)
   private void mantle$getDamage(CallbackInfoReturnable<Integer> cir) {
     if (mantle$custom()) {
-      cir.setReturnValue(Mth.clamp(getItem().getDamage(mantle$self()), 0, getItem().getMaxDamage(mantle$self())));
+      cir.setReturnValue(Clamp.clamp(getItem().getDamage(mantle$self()), 0, getItem().getMaxDamage(mantle$self())));
     }
   }
 

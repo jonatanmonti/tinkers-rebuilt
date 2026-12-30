@@ -1,6 +1,5 @@
 {
- "values": [
-  "tconstruct:molten_amethyst_bronze",
-  "tconstruct:flowing_molten_amethyst_bronze"
- ]
+  "values": [
+    "tconstruct:molten_amethyst_bronze"
+  ]
 }

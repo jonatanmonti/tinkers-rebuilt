@@ -1,6 +1,5 @@
 {
- "values": [
-  "tconstruct:molten_knightmetal",
-  "tconstruct:flowing_molten_knightmetal"
- ]
+  "values": [
+    "tconstruct:molten_knightmetal"
+  ]
 }

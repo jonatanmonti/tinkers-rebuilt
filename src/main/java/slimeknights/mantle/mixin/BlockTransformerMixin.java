@@ -1,5 +1,6 @@
 package slimeknights.mantle.mixin;
 
+import net.minecraft.core.Holder;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.component.BlockTransformer;
@@ -24,7 +25,7 @@ public class BlockTransformerMixin {
       return modified;
     }
     // the sound is the only thing that says what the tool is doing
-    SoundEvent sound = data.sound().value();
+    SoundEvent sound = data.sound().map(Holder::value).orElse(null);
     ItemAbility action = sound == SoundEvents.AXE_STRIP.value() ? ItemAbilities.AXE_STRIP
       : sound == SoundEvents.AXE_SCRAPE.value() ? ItemAbilities.AXE_SCRAPE
       : sound == SoundEvents.AXE_WAX_OFF.value() ? ItemAbilities.AXE_WAX_OFF : null;

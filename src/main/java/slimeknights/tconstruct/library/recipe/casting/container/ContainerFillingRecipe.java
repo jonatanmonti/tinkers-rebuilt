@@ -1,5 +1,6 @@
 package slimeknights.tconstruct.library.recipe.casting.container;
 
+import slimeknights.mantle.platform.fluids.FluidType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
@@ -115,10 +116,10 @@ public class ContainerFillingRecipe implements ICastingRecipe, IMultiRecipe<IDis
       // filter fluid registry to just fluids we care about
       List<FluidStack> fluids = BuiltInRegistries.FLUID.stream().toList().stream()
         .filter(fluid -> {
-          // skip flowing fluids (redundant to source), fluids with no bucket (probably internal), and fluids hidden from recipe viewers (they be hidden)
-          if (fluid.isSource(fluid.defaultFluidState()) && !fluid.is(TinkerTags.Fluids.HIDE_IN_CREATIVE_TANKS)) {
+          // skip fluids with no bucket (probably internal), and fluids hidden from recipe viewers (they be hidden)
+          if (fluid.isSource(fluid.defaultFluidState()) && !fluid.builtInRegistryHolder().is(TinkerTags.Fluids.HIDE_IN_CREATIVE_TANKS)) {
             try {
-              Item bucket = fluid.getBucket();
+              Item bucket = FluidType.getBucketItem(fluid);
               return bucket != Items.AIR && !bucket.builtInRegistryHolder().is(TinkerTags.Items.HIDDEN_IN_RECIPE_VIEWERS);
             } catch (Exception e) {
               // Registrate (popular dependency for making registration easier) is broken and throws in getBucket for fluids with no bucket

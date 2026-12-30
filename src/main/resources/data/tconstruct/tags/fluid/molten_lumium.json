@@ -1,6 +1,5 @@
 {
- "values": [
-  "tconstruct:molten_lumium",
-  "tconstruct:flowing_molten_lumium"
- ]
+  "values": [
+    "tconstruct:molten_lumium"
+  ]
 }

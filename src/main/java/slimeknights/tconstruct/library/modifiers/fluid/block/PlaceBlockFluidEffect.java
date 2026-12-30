@@ -1,5 +1,7 @@
 package slimeknights.tconstruct.library.modifiers.fluid.block;
 
+import net.minecraft.core.Holder;
+import java.util.Optional;
 import net.minecraft.advancements.triggers.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -17,7 +19,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -144,10 +148,9 @@ public record PlaceBlockFluidEffect(@Nullable Block block, @Nullable SoundEvent 
       if (blockItem.place(placeContext).consumesAction()) {
         if (player instanceof ServerPlayer serverPlayer) {
           BlockState placed = world.getBlockState(clicked);
-          SoundType soundType = placed.getSoundType();
-          serverPlayer.connection.send(new ClientboundSoundPacket(
-            BuiltInRegistries.SOUND_EVENT.wrapAsHolder(Objects.requireNonNullElse(sound, soundType.getPlaceSound())),
-            SoundSource.BLOCKS, clicked.getX(), clicked.getY(), clicked.getZ(), (soundType.getVolume() + 1.0F) / 2.0F, soundType.getPitch() * 0.8F, TConstruct.RANDOM.nextLong()));
+          BlockSoundSet soundType = placed.getSounds(world);
+          Optional.ofNullable(sound).map(BuiltInRegistries.SOUND_EVENT::wrapAsHolder).or(soundType::placeSound).ifPresent(event -> serverPlayer.connection.send(new ClientboundSoundPacket(
+            event, SoundSource.BLOCKS, clicked.getX(), clicked.getY(), clicked.getZ(), (soundType.volume() + 1.0F) / 2.0F, soundType.pitch() * 0.8F, TConstruct.RANDOM.nextLong())));
         }
         return 1;
       }
@@ -203,8 +206,8 @@ public record PlaceBlockFluidEffect(@Nullable Block block, @Nullable SoundEvent 
       // resulting events
       LivingEntity placer = context.getEntity(); // possible that living is nonnull when player is null
       world.gameEvent(GameEvent.BLOCK_PLACE, clicked, GameEvent.Context.of(placer, placed));
-      SoundType sound = placed.getSoundType();
-      world.playSound(null, clicked, Objects.requireNonNullElse(this.sound, sound.getPlaceSound()), SoundSource.BLOCKS, (sound.getVolume() + 1.0F) / 2.0F, sound.getPitch() * 0.8F);
+      BlockSoundSet sounds = placed.getSounds(world);
+      Optional.ofNullable(this.sound).or(() -> sounds.placeSound().map(Holder::value)).ifPresent(event -> world.playSound(null, clicked, event, SoundSource.BLOCKS, (sounds.volume() + 1.0F) / 2.0F, sounds.pitch() * 0.8F));
 
       // stack might be empty if we failed to find an item form; only matters in null block form anyways
       if ((player == null || !player.getAbilities().instabuild) && !stack.isEmpty()) {

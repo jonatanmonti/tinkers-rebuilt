@@ -64,8 +64,8 @@ public class ArrowButton extends Button {
   }
 
   @Override
-  protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-    renderButton(new GuiGraphics(graphics), mouseX, mouseY, partialTick, bookData);
+  protected void extractContents(GuiGraphicsExtractor graphics) {
+    renderButton(new GuiGraphics(graphics), graphics.mouseX(), graphics.mouseY(), graphics.partialTicks(), bookData);
   }
 
   public enum ArrowType {

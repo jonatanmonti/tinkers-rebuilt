@@ -5,10 +5,8 @@ import com.mojang.serialization.DynamicOps;
 import com.mojang.serialization.JsonOps;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.resources.RegistryOps;
-import net.minecraft.resources.RegistryOps.RegistryInfoLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.resources.Identifier;
 import slimeknights.mantle.platform.conditions.ICondition.IContext;
 import slimeknights.mantle.data.loadable.ErrorFactory;
@@ -31,8 +29,8 @@ public class ContextKey<T> implements Key<T> {
   public static final ContextKey<String> DEBUG = new ContextKey<>("debug info");
   /** Key for adding condition context, used in {@link slimeknights.mantle.data.loadable.mapping.ConditionalLoadable} */
   public static final ContextKey<IContext> CONDITION_CONTEXT = new ContextKey<>("condition context");
-  /** Context field for fetching registries. Uses {@link RegistryInfoLookup} as that is easiest to fetch during datagen. See {@link #lookupContext(Provider)} to construct. */
-  public static final ContextKey<RegistryInfoLookup> REGISTRY_LOOKUP = new ContextKey<>("registry lookup");
+  /** Context field for fetching registries. Uses {@link HolderGetter.Provider} as that is easiest to fetch during datagen. See {@link #lookupContext(HolderGetter.Provider)} to construct. */
+  public static final ContextKey<HolderGetter.Provider> REGISTRY_LOOKUP = new ContextKey<>("registry lookup");
 
   /** Name of the field, used primarily for debug */
   @Getter
@@ -49,14 +47,14 @@ public class ContextKey<T> implements Key<T> {
   /* Helpers */
 
   /** Builds a context from the given registry lookup */
-  public static TypedMapBuilder lookupContext(HolderLookup.Provider lookup) {
+  public static TypedMapBuilder lookupContext(HolderGetter.Provider lookup) {
     // we need the actual lookup provider from the context for serialization to work, but it's all anonymous classes in RegistrySetBuilder
     // the easiest way is to just create a serialization context and extract it
-    return TypedMapBuilder.builder().put(REGISTRY_LOOKUP, lookup.createSerializationContext(JsonOps.INSTANCE).lookupProvider);
+    return TypedMapBuilder.builder().put(REGISTRY_LOOKUP, lookup);
   }
 
   /** Creates the context for the given holder lookup provider */
-  private static RegistryOps<JsonElement> createSerializationContext(TypedMap context, RegistryInfoLookup lookup) {
+  private static RegistryOps<JsonElement> createSerializationContext(TypedMap context, HolderGetter.Provider lookup) {
     return RegistryOps.create(JsonOps.INSTANCE, lookup);
   }
 
@@ -67,7 +65,7 @@ public class ContextKey<T> implements Key<T> {
 
   /** Gets dynamic ops for the given context. If no registry ops are provided will skip. */
   public static DynamicOps<JsonElement> optionalRegistryOps(TypedMap context) {
-    RegistryInfoLookup lookup = context.get(REGISTRY_LOOKUP);
+    HolderGetter.Provider lookup = context.get(REGISTRY_LOOKUP);
     if (lookup != null) {
       return createSerializationContext(context, lookup);
     } else {

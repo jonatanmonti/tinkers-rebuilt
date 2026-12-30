@@ -1,5 +1,6 @@
 package slimeknights.mantle.recipe.ingredient;
 
+import net.minecraft.core.WritableRegistry;
 import net.minecraft.core.HolderGetter;
 import java.util.stream.Stream;
 import net.minecraft.core.HolderSet;
@@ -83,7 +84,7 @@ public class IngredientHelper {
   public static <T> HolderSet<T> tagSet(Registry<T> registry, TagKey<T> tag) {
     HolderGetter<T> lookup;
     try {
-      lookup = BuiltInRegistries.acquireBootstrapRegistrationLookup(registry);
+      lookup = ((WritableRegistry<T>) registry).createRegistrationLookup();
     } catch (IllegalStateException e) {
       // registry is already frozen, so tags are present
       return registry.get(tag).orElseGet(() -> HolderSet.emptyNamed(registry, tag));
