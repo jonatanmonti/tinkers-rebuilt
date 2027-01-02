@@ -1,0 +1,14 @@
+{
+  "title": "Cambio de materiales entre herramientas",
+  "image": {
+    "file": "tconstruct:book/images/material_swapping.png",
+    "width": 129,
+    "height": 62
+  },
+  "text": [
+    {
+      "text": "También se pueden cambiar piezas sacrificando otra herramienta del mismo tipo, siempre que no tenga mejoras. El espacio donde se coloca la herramienta decide qué material se cambia. Sirve para cambiar los materiales de herramientas que no se pueden fabricar de otra forma.",
+      "paragraph": false
+    }
+  ]
+}

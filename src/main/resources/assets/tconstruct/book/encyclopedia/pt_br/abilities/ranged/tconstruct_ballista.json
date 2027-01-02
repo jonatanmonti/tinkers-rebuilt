@@ -1,0 +1,17 @@
+{
+  "modifier_id": "tconstruct:ballista",
+  "text": [
+    {
+      "text": "Permite que o arco dispare armas corpo a corpo da outra mão ou da aljava. Disparar uma arma corpo a corpo causa 3 de dano."
+    },
+    {
+      "text": "As armas corpo a corpo disparadas ignoram o poder do projétil e usam seu dano corpo a corpo. A velocidade do arco aumenta o dano, e a velocidade de ataque da ferramenta reduz a velocidade de movimento.",
+      "paragraph": true
+    }
+  ],
+  "more_text_space": true,
+  "effects": [
+    "Nível único",
+    "Requer 1 slot de habilidade"
+  ]
+}

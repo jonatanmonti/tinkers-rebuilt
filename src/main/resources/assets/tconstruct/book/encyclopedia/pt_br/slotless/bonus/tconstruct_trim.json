@@ -1,0 +1,17 @@
+{
+  "modifier_id": "tconstruct:trim",
+  "text": [
+    {
+      "text": "Combine moldes de acabamento de armadura com um material de acabamento para adicionar +1 slot de defesa e uma variante colorida de uma textura única à armadura."
+    },
+    {
+      "text": "No traje de slime, concede uma cópia extra do traço da parte de criatura em vez de um slot de defesa.",
+      "paragraph": true
+    }
+  ],
+  "more_text_space": true,
+  "effects": [
+    "Substituível",
+    "Sem slot"
+  ]
+}

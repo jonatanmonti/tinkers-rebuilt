@@ -1,0 +1,15 @@
+{
+  "modifier_id": "tconstruct:returning",
+  "text": [
+    {
+      "text": "Como o Mjolnir!"
+    }
+  ],
+  "effects": [
+    "A ferramenta arremessada volta sozinha",
+    "Níveis maiores voltam mais rápido",
+    "1 slot de habilidade no nível 1",
+    "Depois, 1 slot de melhoria",
+    "Requer arremesso ou balista"
+  ]
+}

@@ -13,3 +13,8 @@ armor.subtext=A armadura básica oferece proteção simples sem a necessidade de
 
 modifiers=Modificadores
 further_reading=Leitura Adicional
+ammo_materials=Materiais Básicos de Munição
+ammo_materials.subtext=Esses materiais são ideais para fabricar suas primeiras flechas e shurikens.
+tools.group_general=Geral
+tools.group_ranged=Longo Alcance
+tools.group_info=Informações

@@ -1,0 +1,13 @@
+{
+  "title": "Tanques de Ferramentas",
+  "image": {
+    "file": "tconstruct:book/images/smeltergui.png",
+    "width": 179,
+    "height": 82
+  },
+  "text": [
+    {
+      "text": "Modificadores como cuspe, derretimento e quebradiço dão um tanque à ferramenta. O fluido pode ser colocado ou retirado interagindo com um tanque com a ferramenta na mão. Você também pode enchê-la e esvaziá-la na tela da fundição usando o slot do balde (4) ou clicando com a ferramenta em um fluido do tanque (2)."
+    }
+  ]
+}

@@ -147,7 +147,7 @@ public class MantleBlockEntity extends BlockEntity implements RenderDataBlockEnt
   public void preRemoveSideEffects(BlockPos pos, BlockState state) {
     super.preRemoveSideEffects(pos, state);
     if (level != null && state.getBlock() instanceof InventoryBlock block) {
-      block.onBlockEntityRemoved(state, level, pos);
+      block.onBlockEntityRemoved(state, level, pos, this);
     }
   }
 }

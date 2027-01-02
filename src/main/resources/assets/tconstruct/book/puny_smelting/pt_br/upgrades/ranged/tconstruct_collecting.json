@@ -1,0 +1,13 @@
+{
+  "modifier_id": "tconstruct:collecting",
+  "text": [
+    {
+      "text": "É MEU!"
+    }
+  ],
+  "effects": [
+    "Permite fisgar itens, orbes de XP, flechas e ferramentas arremessadas",
+    "Nível único",
+    "Requer 1 slot de melhoria"
+  ]
+}

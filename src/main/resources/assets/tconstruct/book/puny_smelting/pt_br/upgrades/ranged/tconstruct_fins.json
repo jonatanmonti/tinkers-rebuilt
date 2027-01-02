@@ -1,0 +1,14 @@
+{
+  "modifier_id": "tconstruct:fins",
+  "text": [
+    {
+      "text": "Transforma sua espada em um peixe. Um peixe-espada?"
+    }
+  ],
+  "effects": [
+    "Permite que a ferramenta arremessada ou o fluido cuspido se mova livremente debaixo d'água",
+    "Nível único",
+    "Requer 1 slot de melhoria",
+    "Requer arremesso ou um arco com balista"
+  ]
+}

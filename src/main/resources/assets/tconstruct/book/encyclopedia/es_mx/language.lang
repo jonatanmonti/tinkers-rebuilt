@@ -62,3 +62,6 @@ abilities.group_armor.shield=Escudo
 
 fluid_effects=Efectos de fluidos
 fluid_effects.subtext=Los efectos de fluidos definen el comportamiento cuando un líquido golpea un bloque o entidad mediante modificadores de escupitajo, derrame o salpicadura.
+materials_slime=Materiales del traje de slime
+materials_slime.subtext=Esta sección describe los efectos de todos los materiales que se usan para crear un traje de slime.
+upgrades.boots.tconstruct.feather_fall=Caída de pluma

@@ -123,12 +123,13 @@ public interface RecipeLookup {
     return matching(type, input, level).findFirst();
   }
 
+  /** Gets all recipes matching the input. The list can be changed by the caller, the smeltery removes the alloys that no longer match */
   default <I extends RecipeInput, T extends Recipe<I>> List<T> getRecipesFor(RecipeType<T> type, I input, Level level) {
-    return matching(type, input, level).toList();
+    return matching(type, input, level).collect(java.util.stream.Collectors.toCollection(java.util.ArrayList::new));
   }
 
   default <I extends RecipeInput, T extends Recipe<I>> List<T> getAllRecipesFor(RecipeType<T> type) {
-    return holders(type).stream().map(RecipeHolder::value).toList();
+    return holders(type).stream().map(RecipeHolder::value).collect(java.util.stream.Collectors.toCollection(java.util.ArrayList::new));
   }
 
   /** Mutable holder for the client recipes */

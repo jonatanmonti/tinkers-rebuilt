@@ -59,3 +59,10 @@ abilities.group_armor.shield=Escudo
 
 fluid_effects=Efeitos de Fluidos
 fluid_effects.subtext=Efeitos de fluidos definem o comportamento quando um fluido atinge um bloco ou entidade através de vários modificadores, como cuspir, derramar e espirrar.
+tools.group_ranged=Longo Alcance
+materials_ammo=Materiais de Munição
+materials_ammo.subtext=Materiais usados para criar flechas e shurikens.
+materials_slime=Materiais do Traje de Slime
+materials_slime.subtext=Esta seção descreve os efeitos de todos os materiais usados para criar um traje de slime.
+upgrades.boots.tconstruct.feather_fall=Queda Suave
+slotless.group_cosmetic=Cosméticos

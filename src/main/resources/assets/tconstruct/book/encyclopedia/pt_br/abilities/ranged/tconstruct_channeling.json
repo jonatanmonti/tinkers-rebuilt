@@ -1,0 +1,14 @@
+{
+  "modifier_id": "tconstruct:channeling",
+  "text": [
+    {
+      "text": "Adiciona uma chance de um raio atingir ferramentas arremessadas e anzóis conforme o clima. Com céu limpo, 15% de chance; 65% na chuva; e 100% em tempestades."
+    }
+  ],
+  "more_text_space": true,
+  "effects": [
+    "Sem nível máximo",
+    "Requer 1 slot de habilidade por nível",
+    "Requer arremesso, pesca ou um arco com balista"
+  ]
+}

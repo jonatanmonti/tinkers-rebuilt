@@ -1,0 +1,17 @@
+{
+  "modifier_id": "tconstruct:slimeball",
+  "text": [
+    {
+      "text": "Permite disparar bolas de slime. O dano e a recarga usam os atributos de longo alcance."
+    },
+    {
+      "text": "Terra: menos dano físico, com puxão. Céu: dano de frio. Icor: dano de fogo. Ender: dano mágico e teleporta. Magma: explode.",
+      "paragraph": true
+    }
+  ],
+  "more_text_space": true,
+  "effects": [
+    "Nível único",
+    "Requer 1 slot de habilidade"
+  ]
+}

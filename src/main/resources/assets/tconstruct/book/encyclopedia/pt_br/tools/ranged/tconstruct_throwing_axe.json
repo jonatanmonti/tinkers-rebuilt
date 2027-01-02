@@ -1,0 +1,19 @@
+{
+  "tool": "tconstruct:throwing_axe",
+  "text": [
+    {
+      "text": "Os machados de arremesso são uma munição de uso único, de curto alcance e muito dano, que pode ser arremessada sem outra ferramenta."
+    },
+    {
+      "text": "Ideais quando você quer um golpe um pouco mais forte que o de uma shuriken.",
+      "paragraph": true
+    }
+  ],
+  "properties": [
+    "0.75 de Velocidade",
+    "1.5 de Dano de Projétil",
+    "Multiplicador de Dano de 300%",
+    "0.5 de Precisão",
+    "1 Traço de Ponta, 1 Traço de Haste"
+  ]
+}

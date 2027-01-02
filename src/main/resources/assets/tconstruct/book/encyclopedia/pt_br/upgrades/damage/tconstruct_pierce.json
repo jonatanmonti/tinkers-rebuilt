@@ -1,5 +1,5 @@
 {
-  "modifier_id": "tconstruct:piercing",
+  "modifier_id": "tconstruct:pierce",
   "text": [
     {
       "text": "Adiciona +0,5 de dano perfurante nas armas. Ataques com armas cancelam 1 ponto de armadura por nível."

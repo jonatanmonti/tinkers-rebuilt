@@ -9,5 +9,6 @@
     "Queima alvos em golpes",
     "Múltiplos níveis, níveis mais altos aumentam a duração das chamas",
     "Requer 1 slot de melhoria por nível"
-  ]
+  ],
+  "tool_filter": "tconstruct:modifiable/melee"
 }

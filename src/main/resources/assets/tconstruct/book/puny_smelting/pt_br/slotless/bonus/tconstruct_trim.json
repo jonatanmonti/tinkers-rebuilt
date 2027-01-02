@@ -1,0 +1,15 @@
+{
+  "modifier_id": "tconstruct:trim",
+  "text": [
+    {
+      "text": "Um jeito caro de deixar sua armadura cheia de estilo."
+    }
+  ],
+  "effects": [
+    "Adiciona um slot de defesa ou melhora os traços",
+    "Adiciona bordas decorativas à sua armadura",
+    "A combinação de molde e material escolhe o desenho",
+    "Substituível",
+    "Sem slot"
+  ]
+}

@@ -2,13 +2,18 @@
   "modifier_id": "tconstruct:returning",
   "text": [
     {
-      "text": "El arma lanzada regresa a ti tras un tiempo, atravesando obstáculos.\nLa velocidad de regreso escala con el nivel del modificador. Requiere lanzamiento o balista"
+      "text": "El arma lanzada regresa a ti tras un tiempo, atravesando cualquier obstáculo."
+    },
+    {
+      "paragraph": true,
+      "text": "La velocidad de regreso se multiplica por el nivel de la mejora."
     }
   ],
   "more_text_space": true,
   "effects": [
-    "Lvl 1: 1 ranura habilidad",
-    "Lvl 2-4: 1 ranura mejora",
-    "Máximo 4 niveles"
+    "Nivel 1: 1 ranura de habilidad",
+    "Después: 1 ranura de mejora",
+    "Máximo de 4 niveles",
+    "Requiere lanzamiento o balista"
   ]
 }

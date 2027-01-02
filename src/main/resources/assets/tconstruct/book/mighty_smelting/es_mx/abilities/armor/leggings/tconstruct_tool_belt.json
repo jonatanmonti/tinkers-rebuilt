@@ -6,7 +6,9 @@
     }
   ],
   "effects": [
-    "Intercambia con la hotbar: Ctrl + interacción de pantalones",
-    "4 ranuras base (+1/nivel) | 1 ranura de habilidad (Nvl 1)"
+    "Cambia con la barra rápida: Ctrl + tecla de las grebas",
+    "4 ranuras, +1 por nivel",
+    "Receta distinta por nivel",
+    "El nivel 1 requiere 1 ranura de habilidad"
   ]
 }

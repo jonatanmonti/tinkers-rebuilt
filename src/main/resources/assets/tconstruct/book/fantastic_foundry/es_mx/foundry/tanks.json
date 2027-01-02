@@ -4,8 +4,8 @@
     "tag": "tconstruct:scorched_tanks"
   },
   "text": [
-     {
-      "text": "Los tanques son ideales para almacenar combustibles o fluidos fundidos. ¡Si quieres fundir metales en tu fundición, necesitarás uno! Ten en cuenta que los tanques no pueden usarse para el suelo de la fundición.",
+    {
+      "text": "Los tanques son ideales para almacenar combustibles o fluidos fundidos. ¡Necesitas uno para fundir metales! No pueden usarse en el suelo de la fundición.",
       "paragraph": true
     },
     {

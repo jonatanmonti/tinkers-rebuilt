@@ -1,0 +1,16 @@
+{
+  "title": "Icor",
+  "item": [
+    "tconstruct:ichor_slime_ball",
+    "tconstruct:ichor_congealed_slime",
+    "tconstruct:ichor_slime",
+    "tconstruct:ichor_slime_crystal",
+    "tconstruct:ichor_slime_crystal_block"
+  ],
+  "text": [
+    {
+      "text": "Você pode conseguir sangue de blaze derretendo icor, embora não seja o ideal, pois é preciso um combustível mais quente para derretê-lo. No fim ainda há um ganho, então pode ser uma boa forma de aumentar seu estoque depois de conseguir sangue de blaze de outra fonte.",
+      "paragraph": true
+    }
+  ]
+}

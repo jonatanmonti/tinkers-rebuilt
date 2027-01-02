@@ -1,0 +1,17 @@
+{
+  "modifier_id": "tconstruct:trim",
+  "text": [
+    {
+      "text": "Combina un molde de adorno de armadura con un material de adorno para sumar +1 espacio de defensa y una variante de color de una textura única en la armadura."
+    },
+    {
+      "text": "En el traje de slime otorga una copia más del rasgo de la parte de mob, en lugar del espacio de defensa.",
+      "paragraph": true
+    }
+  ],
+  "more_text_space": true,
+  "effects": [
+    "Intercambiable",
+    "No usa espacios"
+  ]
+}

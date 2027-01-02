@@ -1,0 +1,14 @@
+{
+  "modifier_id": "tconstruct:channeling",
+  "text": [
+    {
+      "text": "Como o Mjolnir!"
+    }
+  ],
+  "effects": [
+    "Adiciona uma chance de um raio atingir os projéteis conforme o clima",
+    "Nível único",
+    "Requer 1 slot de habilidade",
+    "Requer arremesso, pesca ou um arco com balista"
+  ]
+}

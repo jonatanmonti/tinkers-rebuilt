@@ -2,10 +2,11 @@
   "modifier_id": "tconstruct:wetting",
   "text": [
     {
-      "text": "No pasa nada por mojarse un poco al recibir daño. Espera, ¿no pusiste este modificador en tus pantalones?"
+      "text": "No pasa nada por mojarse un poco. Espera, ¿no lo habrás puesto en tus pantalones?"
     },
     {
-      "text": "Haz clic derecho en un tanque con la pieza para llenarla.", "paragraph": true
+      "text": "Haz clic derecho en un tanque con la pieza para llenarla.",
+      "paragraph": true
     }
   ],
   "effects": [

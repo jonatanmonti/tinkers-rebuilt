@@ -6,8 +6,9 @@
     }
   ],
   "effects": [
-    "Aumenta a altura do salto e a altura da queda segura",
-    "Múltiplos níveis, cada nível aumenta ainda mais a altura do salto e da queda segura",
-    "Requer 1 slot de melhoria por nível"
+    "Aumenta a altura do salto e da queda segura",
+    "Vários níveis, cada um aumenta mais",
+    "Nível 1: 1 slot de melhoria",
+    "Nível 2: 1 slot de habilidade"
   ]
 }

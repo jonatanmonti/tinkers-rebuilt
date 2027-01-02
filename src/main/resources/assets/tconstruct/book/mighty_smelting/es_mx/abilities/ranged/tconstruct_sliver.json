@@ -1,0 +1,14 @@
+{
+  "modifier_id": "tconstruct:sliver",
+  "text": [
+    {
+      "text": "¡Sorprende a tus rivales con tipos de daño inesperados!"
+    }
+  ],
+  "effects": [
+    "Cada nivel agrega 3 espacios de bolas de slime",
+    "Se cambian al interactuar y se configuran en el banco de mejoras",
+    "Requiere 1 espacio de habilidad por nivel",
+    "Requiere Bola de slime"
+  ]
+}

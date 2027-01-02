@@ -29,3 +29,11 @@ ancient_tools.subtext=Ferramentas antigas são encontradas raramente em saques p
 
 materials=Materiais de Crânio
 materials.subtext=Colocar um desses crânios em uma bacia de fundição e adicionar slime-do-ender pode melhorar sua utilidade como capacete.
+melee_harvest_materials=Materiais de Coleta e Combate
+melee_harvest_materials.subtext=Esses materiais são encontrados ao explorar lugares distantes e podem ser usados para criar partes de ferramentas para armas de combate ou ferramentas de coleta.
+ranged_materials=Materiais de Longo Alcance
+ranged_materials.subtext=Esses materiais são encontrados ao explorar lugares distantes e podem ser usados para criar partes de ferramentas para armas de longo alcance, como arcos.
+armor_materials=Materiais de Armadura
+armor_materials.subtext=Esses materiais são encontrados ao explorar lugares distantes e podem ser usados para fabricar armaduras e escudos.
+ammo_materials=Materiais Avançados de Munição
+ammo_materials.subtext=Esses materiais mais raros são usados para fabricar munição melhor.

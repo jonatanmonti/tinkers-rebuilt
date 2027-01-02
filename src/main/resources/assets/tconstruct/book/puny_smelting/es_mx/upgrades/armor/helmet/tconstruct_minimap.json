@@ -6,8 +6,9 @@
     }
   ],
   "effects": [
-    "Añade ranuras al casco para mapear el mundo",
-    "Ctrl + interactuar para cambiar de mapa",
-    "Consume 1 ranura de mejora por nivel"
+    "Añade ranuras al casco, interactúa para abrirlo",
+    "El casco explora el mapa al llevarlo puesto",
+    "Ctrl + tecla del casco cambia de mapa",
+    "Requiere 1 ranura de mejora por nivel"
   ]
 }

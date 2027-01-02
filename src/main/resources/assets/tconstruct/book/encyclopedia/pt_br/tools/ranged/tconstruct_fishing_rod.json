@@ -1,0 +1,20 @@
+{
+  "tool": "tconstruct:fishing_rod",
+  "text": [
+    {
+      "text": "A Vara de Pesca é uma arma de curta distância que não requer munição. Ela fere os monstros puxados, e é útil para pescar."
+    },
+    {
+      "text": "Os modificadores de interação agem com o botão esquerdo, o que pode ser mudado na bancada de modificadores.",
+      "paragraph": true
+    }
+  ],
+  "properties": [
+    "2.0 vel. de ataque",
+    "1.0 vel. de puxada",
+    "1.00 vel. da boia",
+    "0.75 de Precisão",
+    "150% durabilidade",
+    "Pega peixes"
+  ]
+}

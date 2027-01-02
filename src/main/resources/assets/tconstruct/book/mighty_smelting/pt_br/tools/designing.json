@@ -1,0 +1,16 @@
+{
+  "title": "Projetando Ferramentas",
+  "text": [
+    {
+      "text": "Sem ideias para o projeto? Deixe-me ensinar o método Thruul! Comece com um objetivo: quer uma arma corpo a corpo forte? um minerador? um matador de withers? Quanto mais preciso, melhor."
+    },
+    {
+      "text": "Depois, identifique os atributos e modificadores mais importantes para o objetivo. Corpo a corpo: dano, ou dano por segundo. Minérios: sorte ou velocidade. Não esqueça o indispensável, como um reparo barato.",
+      "paragraph": true
+    },
+    {
+      "text": "Por fim, combine o tipo de ferramenta, os materiais e os modificadores com o que importa. Para os materiais, veja o ícone de dica no canto superior. Modificadores condicionais como julgamento podem ser mais fortes que simples aumentos, se você cumprir suas condições.",
+      "paragraph": true
+    }
+  ]
+}

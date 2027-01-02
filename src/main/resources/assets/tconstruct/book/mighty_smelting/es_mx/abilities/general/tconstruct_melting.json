@@ -9,7 +9,7 @@
     }
   ],
   "effects": [
-    "Fundite a los mobs en el tanque del arma",
+    "Fundite a los criaturas en el tanque del arma",
     "Derrite los objetos soltados si es posible",
     "Se vacía en tanques o drenajes de fundición",
     "Requiere 1 ranura de habilidad"

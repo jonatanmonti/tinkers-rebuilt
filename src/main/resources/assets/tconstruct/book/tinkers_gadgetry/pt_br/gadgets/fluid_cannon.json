@@ -1,0 +1,14 @@
+{
+  "title": "Canhão de Fluido",
+  "item": "tconstruct:end_fluid_cannon",
+  "text": [
+    {
+      "text": "O canhão de fluido do Thruul é bem legal, mas a capacidade me limita. Combinar shulker e metal-de-cavaleiro me permitiu disparar mais rápido e guardar mais fluido, embora não seja tão forte quanto o projeto da Nemea.",
+      "paragraph": true
+    },
+    {
+      "text": "O projeto original ainda deve ser melhor para colocar blocos, pois usa menos fluido, mas o meu ainda consegue usar ferramentas muito bem.",
+      "paragraph": true
+    }
+  ]
+}

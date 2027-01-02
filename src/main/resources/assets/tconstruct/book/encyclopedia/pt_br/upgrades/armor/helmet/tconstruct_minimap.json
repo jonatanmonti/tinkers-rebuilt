@@ -1,0 +1,16 @@
+{
+  "modifier_id": "tconstruct:minimap",
+  "text": [
+    {
+      "text": "Adiciona 3 slots por nível para mapas, para ver enquanto explora. Use control mais a tecla de interação do capacete para trocar o mapa ativo."
+    },
+    {
+      "text": "O inventário do capacete pode ser aberto interagindo com ele na mão.",
+      "paragraph": true
+    }
+  ],
+  "more_text_space": true,
+  "effects": [
+    "Requer 1 slot de melhoria por nível"
+  ]
+}

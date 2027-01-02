@@ -2,10 +2,10 @@
   "modifier_id": "tconstruct:emerald",
   "text": [
     {
-      "text": "Concede +50% de durabilidade, +0,1 de precisão e +1 de robustez. Aumenta o nível de coleta da ferramenta para o nível do ferro e aumenta o dano de ataque condicional e a velocidade de mineração em 25%."
+      "text": "Concede +50% de durabilidade, +0,1 de precisão e +1 de robustez. O nível de coleta sobe para o do ferro, e o dano condicional e a velocidade de mineração aumentam em 25%."
     },
     {
-      "text": "Ferramentas e armaduras receberão apenas aumentos de status aplicáveis, por exemplo, ferramentas seguradas não receberão resistência contra repulsão.",
+      "text": "Só recebem os aumentos aplicáveis: ferramentas seguradas não ganham resistência a repulsão.",
       "paragraph": true
     }
   ],

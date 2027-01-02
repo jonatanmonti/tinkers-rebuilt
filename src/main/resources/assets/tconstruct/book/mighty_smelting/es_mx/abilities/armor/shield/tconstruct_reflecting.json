@@ -6,8 +6,8 @@
     }
   ],
   "effects": [
-    "Rebota proyectiles al bloquear en el momento justo",
-    "Más niveles aumentan el margen de tiempo para reflejar",
-    "Requiere 1 ranura de habilidad"
+    "Rebota proyectiles durante 2 segundos tras bloquear",
+    "Varios niveles, cada uno suma 2 segundos",
+    "Requiere 1 ranura de habilidad por nivel"
   ]
 }

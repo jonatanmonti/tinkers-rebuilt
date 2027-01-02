@@ -2,11 +2,7 @@
   "modifier_id": "tconstruct:luck",
   "text": [
     {
-      "text": "Aumenta as taxas de drop tanto de blocos (somente para ferramentas de coleta) quanto de monstros. A 'Sorte' requer uma receita diferente para cada nível, aplicada em ordem."
-    },
-    {
-      "text": "As calças podem receber um único nível de sorte, que aumenta os drops de mobs e de blocos ao usar ferramentas do Tinkers.",
-      "paragraph": true
+      "text": "Aumenta os drops de blocos (ferramentas de coleta), de monstros (armas) e da pesca (varas). A 'Sorte' requer uma receita diferente para cada nível, aplicada em ordem."
     }
   ],
   "more_text_space": true,

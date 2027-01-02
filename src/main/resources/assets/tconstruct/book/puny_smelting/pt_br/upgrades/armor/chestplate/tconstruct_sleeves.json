@@ -1,0 +1,15 @@
+{
+  "modifier_id": "tconstruct:sleeves",
+  "text": [
+    {
+      "text": "Shurikens escondidas, o truque ninja clássico."
+    }
+  ],
+  "effects": [
+    "Arremesse itens ao interagir com a mão vazia",
+    "Agache para alternar o item selecionado",
+    "Clique direito no peitoral para acessar",
+    "Vários níveis, cada nível adiciona mais slots",
+    "Requer 1 slot de melhoria por nível"
+  ]
+}

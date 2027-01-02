@@ -2,12 +2,17 @@
   "modifier_id": "tconstruct:glowing",
   "text": [
     {
-      "text": "Faz com que o lado do bloco alvo brilhe, emitindo luz. Colocar um brilho consome 5 de durabilidade."
+      "text": "Coloca brilhos ao custo de 5 de durabilidade, que emitem luz até serem quebrados. Podem ser colocados ao interagir ou com um projétil, que é consumido ao acertar."
+    },
+    {
+      "paragraph": true,
+      "text": "Também servem no lugar de blocos para troca ou efeitos de fluido, com isto na mão secundária ou ela vazia."
     }
   ],
   "more_text_space": true,
   "effects": [
     "Máximo de 1 nível",
     "Requer 1 slot de habilidade"
-  ]
+  ],
+  "tool_filter": "tconstruct:modifiable/interactable"
 }

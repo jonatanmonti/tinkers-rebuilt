@@ -3,6 +3,7 @@ package slimeknights.tconstruct.common;
 import slimeknights.mantle.loot.LootDataManager;
 import slimeknights.tconstruct.fluids.TinkerFluids;
 import net.minecraft.world.item.Items;
+import slimeknights.mantle.platform.fluids.FluidAttributes;
 import slimeknights.mantle.platform.fluids.FluidBucketWrapper;
 import slimeknights.tconstruct.common.recipe.RecipeCacheInvalidator;
 import slimeknights.mantle.recipe.helper.RecipeIdContext;
@@ -42,6 +43,7 @@ public class TinkerStartup {
   /** Runs once all objects are registered */
   public static void setup() {
     RecipeIdContext.beforeLoad(RecipeCacheInvalidator::beforeRecipes);
+    FluidAttributes.register(TConstruct.MOD_ID);
     FluidBucketWrapper.registerSpecial(Items.MILK_BUCKET, TinkerFluids.milk::get);
     FluidBucketWrapper.registerSpecial(Items.POWDER_SNOW_BUCKET, TinkerFluids.powderedSnow::get);
     Platform.MOD_BUS.post(new EntityAttributeCreationEvent());

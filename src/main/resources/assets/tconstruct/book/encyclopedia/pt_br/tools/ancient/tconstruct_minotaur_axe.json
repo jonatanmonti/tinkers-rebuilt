@@ -1,0 +1,16 @@
+{
+  "tool": "tconstruct:minotaur_axe",
+  "text": [
+    {
+      "text": "O machado do minotauro é um machado especial obtido dos minotauros da Twilight Forest. O machado concede dano extra ao atingir alvos enquanto corre, muitas vezes causando mais dano que golpes críticos. Ele também quebra madeira em coluna."
+    }
+  ],
+  "properties": [
+    "+3 de Dano de Ataque",
+    "+7 de Dano em Carga",
+    "0.9 vel. de ataque",
+    "Atributos completos das duas cabeças",
+    "3 Slots de Melhoria",
+    "1 Slot de Habilidade"
+  ]
+}

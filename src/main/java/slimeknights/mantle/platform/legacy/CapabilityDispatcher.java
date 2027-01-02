@@ -5,6 +5,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import slimeknights.mantle.Mantle;
@@ -15,7 +16,7 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.function.Supplier;
 
-/** Holds all capabilities attached to an entity */
+/** Holds all capabilities attached to an entity or stack */
 public class CapabilityDispatcher implements ICapabilityProvider {
   private static final String TAG_CAPABILITIES = "mantle:capabilities";
 
@@ -27,6 +28,12 @@ public class CapabilityDispatcher implements ICapabilityProvider {
   /** Creates the capabilities for the given entity */
   public static CapabilityDispatcher gather(Entity entity) {
     AttachCapabilitiesEvent<Entity> event = Platform.EVENT_BUS.post(new AttachCapabilitiesEvent<>(entity));
+    return new CapabilityDispatcher(event.getCapabilities());
+  }
+
+  /** Creates the capabilities for the given stack */
+  public static CapabilityDispatcher gather(ItemStack stack) {
+    AttachCapabilitiesEvent<ItemStack> event = Platform.EVENT_BUS.post(new AttachCapabilitiesEvent<>(stack));
     return new CapabilityDispatcher(event.getCapabilities());
   }
 

@@ -30,3 +30,7 @@ slotless=Modificador sem Slot
 slotless.subtext=Esses modificadores não requerem slots para serem aplicados, você pode ter todos eles se desejar.
 slotless.group_slotless=Sem Slot
 slotless.group_bonus_upgrades=Slots++
+worktable=Bancada de Modificadores
+upgrades.group_ranged=Longo Alcance
+upgrades.boots.tconstruct.feather_fall=Queda Suave
+slotless.group_cosmetic=Cosméticos

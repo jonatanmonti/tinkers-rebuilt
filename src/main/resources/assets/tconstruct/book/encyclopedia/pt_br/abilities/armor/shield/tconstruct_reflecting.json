@@ -7,6 +7,8 @@
   ],
   "more_text_space": true,
   "effects": [
-    "Requer 1 slot de habilidade"
+    "O primeiro nível requer 1 slot de habilidade",
+    "Cada nível seguinte, 1 slot de habilidade",
+    "Máximo de 3 níveis"
   ]
 }

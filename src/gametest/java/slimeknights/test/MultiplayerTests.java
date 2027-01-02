@@ -68,33 +68,6 @@ class MultiplayerTests {
 
   private MultiplayerTests() {}
 
-  /** Makes a list of everything the server sends, one thing per line */
-  private static List<String> describe(Level level) {
-    TreeMap<String,String> data = new TreeMap<>();
-    var materials = MaterialRegistry.getInstance();
-    for (IMaterial material : materials.getAllMaterials()) {
-      data.put("material " + material.getIdentifier(), "tier " + material.getTier() + " order " + material.getSortOrder() + " hidden " + material.isHidden() + " craftable " + material.isCraftable()
-        + " stats " + materials.getAllStats(material.getIdentifier()).stream().map(stats -> stats.getIdentifier() + "=" + stats.getLocalizedInfo().stream().map(text -> text.getString()).toList()).sorted().toList()
-        + " traits " + materials.getDefaultTraits(material.getIdentifier()));
-    }
-    ModifierManager.INSTANCE.getAllValues().forEach(modifier -> data.put("modifier " + modifier.getId(), modifier.getClass().getSimpleName() + " " + modifier.getHooks().getAllModules().size() + " modules, priority " + modifier.getPriority()));
-    BuiltInRegistries.ITEM.stream().filter(item -> item instanceof IModifiable).forEach(item -> {
-      var definition = ((IModifiable)item).getToolDefinition();
-      data.put("tool " + BuiltInRegistries.ITEM.getKey(item), "loaded " + definition.isDataLoaded() + ", " + definition.getData().getHooks().getAllModules().size() + " modules, slots " + StationSlotLayoutLoader.getInstance().get(BuiltInRegistries.ITEM.getKey(item)).getInputSlots().size());
-    });
-    BuiltInRegistries.FLUID.forEach(fluid -> {
-      var effects = FluidEffectManager.INSTANCE.find(fluid);
-      if (effects.hasEffects()) {
-        data.put("fluid " + BuiltInRegistries.FLUID.getKey(fluid), effects.hasEntityEffects() + " " + effects.hasBlockEffects());
-      }
-    });
-    RecipeLookup.of(level).getRecipes().stream().filter(recipe -> recipe.id().identifier().getNamespace().equals("tconstruct"))
-      // nothing in the client uses these
-      .filter(recipe -> recipe.value().getType() != RecipeType.BREWING && recipe.value().getType() != RecipeType.STONECUTTING)
-      .forEach(recipe -> data.put("recipe " + recipe.id().identifier(), recipe.value().getClass().getSimpleName()));
-    return data.entrySet().stream().map(entry -> entry.getKey() + ": " + entry.getValue()).toList();
-  }
-
   private static void check(boolean condition, String message) {
     if (!condition) {
       throw new AssertionError(message);
@@ -116,7 +89,7 @@ class MultiplayerTests {
       context.setScreen(() -> null);
       Path folder = Path.of("multi").toAbsolutePath();
       Files.createDirectories(folder);
-      Files.write(folder.resolve("server.txt"), server.<List<String>,RuntimeException>computeOnServer(s -> describe(s.overworld())));
+      Files.write(folder.resolve("server.txt"), server.<List<String>,RuntimeException>computeOnServer(s -> DedicatedTests.describe(s.overworld())));
       server.runCommand("fill -8 -60 -8 8 -54 8 air");
       server.runCommand("setblock 0 -60 2 tconstruct:tinker_station");
       server.runCommand("setblock 0 -60 -2 tconstruct:crafting_station");
@@ -223,13 +196,37 @@ class MultiplayerTests {
   }
 
   /** Runs in the second game: joins the server and plays with only what it sends */
+  /** The commands of the server and those of the client, connected to a server */
+  private static void commands(ClientGameTestContext context, Path folder) throws IOException {
+    Files.writeString(folder.resolve("op"), "");
+    context.waitFor(client -> client.player.permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER), 400);
+    context.waitTicks(5);
+    CommandTests tests = new CommandTests(context, null);
+    tests.check("tconstruct generate melting_recipes minecraft:crafting", "Successfully generated");
+    tests.check("tconstruct generate hidden_fluids_tag", "Successfully added");
+    tests.check("tconstruct generate part_textures all tconstruct:cobalt", "Successfully generated");
+    tests.check("mantle tags view minecraft:item c:ingots", "tconstruct:cobalt_ingot");
+    tests.check("mantle tags for id tconstruct:materials tconstruct:iron", "tconstruct:");
+    tests.check("mantle tags dump minecraft:block", "minecraft:block");
+    tests.check("mantle tags add minecraft:item c:ingots minecraft:dirt", "SlimeKnightsGenerated");
+    tests.check("mantle sources data recipe tconstruct:tables/pattern", "tconstruct");
+    tests.check("mantle sources assets path tconstruct:lang/es_es.json", "* tconstruct");
+    tests.check("mantle hunger set @s 10 4", "10");
+    tests.check("mantle hunger add @s 10 4", "+10");
+    tests.check("mantle harvest_tiers list", "minecraft:wood");
+    tests.check("mantle harvest_tiers save", "item_tier_ordering");
+    tests.check("mantle clear_book_cache tconstruct:nada", "tconstruct:nada");
+    tests.export("mantle book export_images tconstruct:materials_and_you 2", 6000);
+    EverythingTests.finish();
+  }
+
   static void join(ClientGameTestContext context) {
     Path folder = Path.of(System.getenv("TC_FOLDER"));
     context.runOnClient(client -> ConnectScreen.startConnecting(new TitleScreen(), client, ServerAddress.parseString("127.0.0.1:" + PORT), new ServerData("test", "127.0.0.1:" + PORT, ServerData.Type.OTHER), false, null));
     context.waitFor(client -> client.player != null && client.level != null && client.gui.screen() == null && client.player.getItemBySlot(EquipmentSlot.CHEST).is(TinkerTools.plateArmor.get(ArmorType.CHESTPLATE)), 2400);
     context.waitTicks(60);
     try {
-      compare(folder, context.computeOnClient(client -> describe(client.level)));
+      compare(folder, context.computeOnClient(client -> DedicatedTests.describe(client.level)));
       context.takeScreenshot("multi_join");
 
       // build the pickaxe in the station
@@ -281,6 +278,19 @@ class MultiplayerTests {
         }
         check(shuriken != null && shuriken.getItem().is(TinkerGadgets.quartzShuriken.get()), "the shuriken did not arrive");
       });
+      commands(context, folder);
+      if (net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("jei")) {
+        JeiTests.waitForJei(context);
+        context.runOnClient(client -> JeiTests.counts().forEach((type, count) -> System.out.println("MULTI JEI " + type + " " + count)));
+        JeiTests.waitForJei(context);
+        context.runOnClient(client -> JeiTests.show());
+        context.waitTicks(10);
+        context.takeScreenshot("multi_jei");
+        context.setScreen(() -> null);
+        context.waitTicks(3);
+      } else {
+        System.out.println("MULTI sin JEI");
+      }
       Files.writeString(folder.resolve("ready"), "");
       context.waitFor(client -> Files.exists(folder.resolve("end")), 2400);
       context.takeScreenshot("multi_end");

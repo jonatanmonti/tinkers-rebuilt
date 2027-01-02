@@ -1,0 +1,17 @@
+{
+  "modifier_id": "tconstruct:slimeball",
+  "text": [
+    {
+      "text": "Permite disparar bolas de slime. El daño y la espera usan las estadísticas a distancia."
+    },
+    {
+      "text": "Terrestre: menos daño físico, y atrae. Celestial: daño de frío. Icor: daño de fuego. Ender: daño mágico y teletransporta. Magma: explota.",
+      "paragraph": true
+    }
+  ],
+  "more_text_space": true,
+  "effects": [
+    "Un solo nivel",
+    "Requiere 1 espacio de habilidad"
+  ]
+}

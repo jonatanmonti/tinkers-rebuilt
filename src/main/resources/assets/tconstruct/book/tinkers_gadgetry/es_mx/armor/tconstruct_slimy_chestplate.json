@@ -1,0 +1,20 @@
+{
+  "tool": "tconstruct:slimy_chestplate",
+  "text": [
+    {
+      "text": "¡Vuélvete el mejor boxeador vertiendo slime sobre un costillar en una palangana!"
+    },
+    {
+      "text": "Da muchos rasgos útiles de cuerpo a cuerpo para mejorar los golpes sin armas.",
+      "paragraph": true
+    }
+  ],
+  "properties": [
+    "Poca armadura",
+    "0 espacios de defensa",
+    "3 espacios de mejora",
+    "2 espacios de habilidad",
+    "Ideal para pelear sin armas",
+    "Alcance"
+  ]
+}

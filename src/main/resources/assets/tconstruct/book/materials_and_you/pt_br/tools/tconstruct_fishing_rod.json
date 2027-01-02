@@ -1,0 +1,14 @@
+{
+  "tool": "tconstruct:fishing_rod",
+  "text": [
+    {
+      "text": "A vara de pesca é útil para lutar contra alvos próximos sem gastar munição. Como bônus, também pega peixes se for usada na água."
+    }
+  ],
+  "properties": [
+    "Arma de curta distância",
+    "Fere os monstros ao puxar",
+    "Não requer munição",
+    "Pode pegar peixes"
+  ]
+}

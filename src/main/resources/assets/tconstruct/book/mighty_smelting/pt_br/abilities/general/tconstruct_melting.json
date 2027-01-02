@@ -2,10 +2,11 @@
   "modifier_id": "tconstruct:melting",
   "text": [
     {
-      "text": "A fundição não é portátil o suficiente? Tente transformar sua ferramenta em uma fundição portátil!"
+      "text": "Quer uma fundição portátil? Use sua ferramenta!"
     },
     {
-      "text": "Clique com o botão direito do mouse em um tanque enquanto segura a ferramenta para esvaziar o fluido.", "paragraph": true
+      "text": "Clique com o botão direito em um tanque para esvaziar o fluido.",
+      "paragraph": true
     }
   ],
   "effects": [

@@ -5,15 +5,14 @@ import com.google.common.collect.Lists;
 import com.google.gson.annotations.SerializedName;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.resources.language.I18n;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraft.client.resources.language.I18n;
 import slimeknights.mantle.platform.fluids.FluidStack;
 import slimeknights.mantle.client.book.HTMLUtils;
 import slimeknights.mantle.client.book.data.BookData;
@@ -517,7 +516,8 @@ public abstract class AbstractMaterialContent extends PageContent {
       .add(makeTitleHTML().classes("format-custom").color(rgb))
       .add(makeStatsHtml(book));
     HtmlElement description = HtmlElement.p().classes("trait");
-    String text = I18n.get(getTextKey(getMaterialVariant().getId()));
+    // not I18n, as that one fails with the percentages in the text
+    String text = Language.getInstance().getOrDefault(getTextKey(getMaterialVariant().getId()));
     page.add(description);
     if (!detailed) {
       description.style("font-style", "italic");

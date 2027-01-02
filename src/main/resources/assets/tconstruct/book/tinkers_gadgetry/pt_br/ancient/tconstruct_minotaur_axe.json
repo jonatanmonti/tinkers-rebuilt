@@ -1,0 +1,15 @@
+{
+  "tool": "tconstruct:minotaur_axe",
+  "text": [
+    {
+      "text": "O machado do minotauro é uma arma especial que aumenta o dano ao atacar enquanto corre. Pode ser encontrado nas mãos dos minotauros dos labirintos."
+    }
+  ],
+  "properties": [
+    "Dano Alto",
+    "Velocidade de Ataque Baixa",
+    "Dano extra em carga",
+    "3 Slots de Melhoria",
+    "1 Slot de Habilidade"
+  ]
+}

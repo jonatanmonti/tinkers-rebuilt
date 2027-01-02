@@ -1,13 +1,19 @@
 {
-  "tool": "tconstruct:slime_helmet",
+  "tool": "tconstruct:slime_leggings",
   "text": [
-    { "text": "He descubierto que el enderslime puede usarse para imitar los efectos de ciertos monstruos si se usa el foco adecuado, como un cráneo." },
-    { "text": "Los cráneos que he probado se describen en la siguiente sección del libro.", "paragraph": true }
+    {
+      "text": "He descubierto que el enderslime puede usarse para imitar los efectos de ciertos monstruos si se usa el foco adecuado, como un cráneo."
+    },
+    {
+      "text": "Los cráneos que he probado se describen en la siguiente sección del libro.",
+      "paragraph": true
+    }
   ],
   "properties": [
-    "Durabilidad alta",
-    "5 Espacios de mejora",
-    "0 Espacios de defensa",
-    "1 Espacio de habilidad"
+    "Poca armadura",
+    "0 espacios de defensa",
+    "3 espacios de mejora",
+    "2 espacios de habilidad",
+    "Guarda objetos"
   ]
 }

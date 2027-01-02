@@ -182,6 +182,8 @@ public final class TinkerCommons extends TinkerModule {
   @SubscribeEvent
   void commonSetupEvent(FMLCommonSetupEvent event) {
     SlimeBounceHandler.init();
+    slimeknights.mantle.command.MantleCommand.init();
+    slimeknights.tconstruct.shared.command.TConstructCommand.init();
   }
 
   @SuppressWarnings("removal")

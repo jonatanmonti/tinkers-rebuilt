@@ -1,0 +1,21 @@
+{
+  "title": "Soportes para armadura decorativos",
+  "text": [
+    {
+      "text": "• Transparente: se vuelve invisible al ponerle un objeto.",
+      "linebreak": true
+    },
+    {
+      "text": "• Bambú: más pequeño, para guardar armaduras en poco lugar.",
+      "linebreak": true
+    },
+    {
+      "text": "• Hueso: ¡tiene brazos! Al interactuar con la base se colocan objetos, y puede sostener escudos en la otra mano.",
+      "linebreak": true
+    },
+    {
+      "text": "• Hueso necrótico: siempre se ve iluminado, incluso en la oscuridad.",
+      "linebreak": true
+    }
+  ]
+}

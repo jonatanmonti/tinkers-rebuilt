@@ -1,15 +1,19 @@
 {
-  "tool": "tconstruct:slime_leggings",
   "text": [
-    { "text": "A Calça de Slime aproveita o poder do shulker, aumentando o inventário e a defesa." },
-    { "text": "Eles são criados despejando fluido de Slime-do-Ender sobre uma casca de shulker, é reparado com fruta do coro.", "paragraph": true }
+    {
+      "text": "A Calça de Slime melhora o armazenamento e concede bônus únicos."
+    },
+    {
+      "text": " É criada ao despejar slime sobre uma concha."
+    }
   ],
   "properties": [
-    "630 Durabilidade",
-    "5 Slots de Melhoria",
+    "Defesa baixa",
+    "3 Slots de Melhoria",
     "0 Slots de Defesa",
-    "1 Slot de Habilidade",
+    "2 Slots de Habilidade",
+    "Traços de Slime e Concha",
     "Bolsos"
-    "Shulkerando I"
-  ]
+  ],
+  "tool": "tconstruct:slime_leggings"
 }

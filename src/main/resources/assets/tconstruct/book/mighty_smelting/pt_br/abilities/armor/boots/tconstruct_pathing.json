@@ -1,5 +1,5 @@
 {
-  "modifier_id": "tconstruct:path_maker",
+  "modifier_id": "tconstruct:pathing",
   "text": [
     {
       "text": "Cansado de esquecer o caminho para casa? Por que não deixar um caminho contínuo? Caminhe pela terra e nunca se esqueça de onde esteve!"
@@ -10,5 +10,6 @@
     "Pode aumentar a área através de expansores",
     "Nível único",
     "Requer 1 slot de habilidade"
-  ]
+  ],
+  "tool_filter": "tconstruct:modifiable/armor/boots"
 }

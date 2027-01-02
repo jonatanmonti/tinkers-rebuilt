@@ -5,7 +5,9 @@ import net.minecraft.world.item.crafting.RecipeBookCategory;
 import net.minecraft.world.item.crafting.PlacementInfo;
 import slimeknights.mantle.client.SafeClientAccess;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.NonNullList;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeInput;
 
@@ -14,6 +16,11 @@ import net.minecraft.world.item.crafting.RecipeInput;
  * @param <I>  Input type
  */
 public interface ICommonRecipe<I extends RecipeInput> extends Recipe<I> {
+  /** Gets the ingredients which are known without a table, used to search the recipes by input */
+  default NonNullList<Ingredient> getIngredients() {
+    return NonNullList.create();
+  }
+
   /** Gets the result of the recipe for display */
   ItemStack getResultItem(HolderLookup.Provider provider);
 

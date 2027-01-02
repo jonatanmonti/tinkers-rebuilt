@@ -3,7 +3,7 @@
   "text": [
     {
       "text": "O martelo de mineração é uma ferramenta grande de mineração. Ele é util para coletar veias inteiras do mesmo tipo."
-  },
+    },
     {
       "text": "\n"
     },
@@ -14,7 +14,7 @@
       "text": "\n"
     },
     {
-      "text": "Aviso: A Thruul Industries não se responsabiliza pela mineração em massa de propriedades."
+      "text": "Aviso: A Thruul Industries não se responsabiliza por danos."
     }
   ],
   "properties": [
@@ -24,4 +24,3 @@
     "Dano bônus de perfuração"
   ]
 }
-

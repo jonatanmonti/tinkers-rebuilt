@@ -111,6 +111,13 @@ public class ClientTests implements FabricClientGameTest {
 
   @Override
   public void runTest(ClientGameTestContext context) {
+    EverythingTests.watchDeaths();
+    // a tick per frame, and the game goes down to 10 frames when nobody touches it
+    context.runOnClient(client -> {
+      client.options.inactivityFpsLimit().set(net.minecraft.client.InactivityFpsLimit.MINIMIZED);
+      client.options.enableVsync().set(false);
+      client.options.framerateLimit().set(240);
+    });
     if (ONLY.equals("join")) {
       MultiplayerTests.join(context);
       return;
@@ -122,24 +129,69 @@ public class ClientTests implements FabricClientGameTest {
         return;
       }
     }
+    // to look at the other parts in another language
+    String language = System.getenv().getOrDefault("TC_IDIOMA", "");
+    if (!language.isEmpty()) {
+      LanguageTests.select(context, language);
+    }
+    if (shouldRun("idiomas")) {
+      LanguageTests.run(context);
+    }
+    if (shouldRun("comandos")) {
+      CommandTests.run(context);
+    }
     if (shouldRun("world")) {
       world(context);
+    }
+    // only useful with other mods, so only when asked
+    if (List.of(ONLY.split(",")).contains("juntos")) {
+      TogetherTests.run(context);
     }
     if (shouldRun("tanks")) {
       SurvivalTests.tanks(context);
       SurvivalTests.frames(context);
     }
+    if (shouldRun("alloys")) {
+      AlloyTests.run(context);
+    }
+    if (shouldRun("armar")) {
+      BuildEverything.run(context);
+    }
+    if (shouldRun("enganches")) {
+      HookTests.run(context);
+    }
+    if (shouldRun("agregados")) {
+      AddedTests.run(context);
+    }
+    if (shouldRun("limites")) {
+      LimitTests.run(context);
+    }
+    if (shouldRun("mundo")) {
+      WorldEverything.run(context);
+    }
+    if (shouldRun("todo")) {
+      EverythingTests.run(context);
+    }
     if (shouldRun("survival")) {
       SurvivalTests.run(context);
     }
-    if (ONLY.equals("world") || ONLY.equals("survival") || ONLY.equals("tanks")) {
+    if (ONLY.equals("world") || ONLY.equals("comandos") || ONLY.equals("idiomas") || ONLY.equals("survival") || ONLY.equals("tanks") || ONLY.equals("alloys") || ONLY.equals("todo") || ONLY.equals("limites") || ONLY.equals("enganches") || ONLY.equals("agregados") || ONLY.equals("mundo") || ONLY.equals("armar") || ONLY.equals("juntos")) {
       return;
     }
     try (TestSingleplayerContext game = context.worldBuilder().create()) {
       game.getServer().runCommand("gamemode creative @a");
       BlockPos origin = game.getServer().computeOnServer(server -> server.getPlayerList().getPlayers().getFirst().blockPosition());
+      if (List.of(ONLY.split(",")).contains("jei")) {
+        JeiTests.run(context, game);
+      }
       if (shouldRun("creative")) {
         CreativeTests.run(context);
+      }
+      if (shouldRun("recetas")) {
+        VariantTests.recipes(game);
+      }
+      if (shouldRun("variantes")) {
+        VariantTests.run(context, game);
       }
       if (shouldRun("names")) {
         names(context);
@@ -197,6 +249,7 @@ public class ClientTests implements FabricClientGameTest {
 
   static void shot(ClientGameTestContext context, String name) {
     if (!PHOTOS) {
+      context.runOnClient(client -> client.gui.toastManager().clear());
       context.takeScreenshot(name);
       return;
     }

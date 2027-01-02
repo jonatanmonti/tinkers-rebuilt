@@ -1,0 +1,17 @@
+{
+  "tool": "tconstruct:slimy_chestplate",
+  "text": [
+    {
+      "text": "O peitoral de slime é a melhor arma para o combate desarmado, com os traços da caixa torácica aumentando os ataques desarmados. Criado ao derramar slime em uma caixa torácica."
+    }
+  ],
+  "properties": [
+    "Defesa baixa",
+    "75% de Ataque Desarmado",
+    "3 Slots de Melhoria",
+    "0 Slots de Defesa",
+    "2 Slots de Habilidade",
+    "Traços de Slime e de 2 Caixas Torácicas",
+    "Alcance"
+  ]
+}

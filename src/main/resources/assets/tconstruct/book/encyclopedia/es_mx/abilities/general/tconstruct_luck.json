@@ -2,11 +2,7 @@
   "modifier_id": "tconstruct:luck",
   "text": [
     {
-      "text": "Aumenta el botín de bloques y monstruos. Requiere una receta distinta para cada nivel, aplicadas en orden."
-    },
-    {
-      "text": "Las grebas admiten un nivel de suerte, afectando botín de criaturas y bloques minados.",
-      "paragraph": true
+      "text": "Aumenta el botín de los bloques (herramientas de recolección), de los monstruos (armas) y de la pesca (cañas). Requiere una receta distinta para cada nivel, en orden."
     }
   ],
   "more_text_space": true,

@@ -1,5 +1,7 @@
 package slimeknights.mantle.mixin;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.MultiPlayerGameMode;
 import net.minecraft.client.player.LocalPlayer;
@@ -40,5 +42,11 @@ public class MultiPlayerGameModeMixin {
         cir.setReturnValue(result);
       }
     }
+  }
+
+  /** Tools that only lost durability keep digging the same block */
+  @WrapOperation(method = "sameDestroyTarget", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;isSameItemSameComponents(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemStack;)Z"))
+  private boolean mantle$keepBreaking(ItemStack selected, ItemStack destroying, Operation<Boolean> original) {
+    return original.call(selected, destroying) || !destroying.isEmpty() && selected.is(destroying.getItem()) && !destroying.getItem().shouldCauseBlockBreakReset(destroying, selected);
   }
 }

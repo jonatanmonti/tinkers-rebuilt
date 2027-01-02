@@ -1,5 +1,12 @@
 package slimeknights.mantle.network.codec;
 
+import slimeknights.mantle.recipe.helper.RecipeIdContext;
+import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.core.registries.BuiltInRegistries;
+import io.netty.handler.codec.DecoderException;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
@@ -28,6 +35,22 @@ import java.util.function.ToIntFunction;
 /** Extra stream codecs used by Mantle for packets and alike */
 public class MantleStreamCodecs {
   private MantleStreamCodecs() {}
+
+  /**
+   * Recipe with its ID. The vanilla codec sends the type of recipe as a number, but nobody makes those numbers match between the server and the client,
+   * so a mod which is only in one of them (such as JEI) makes the client read another type of recipe. This one sends the name.
+   */
+  public static final StreamCodec<RegistryFriendlyByteBuf, RecipeHolder<?>> RECIPE = StreamCodec.composite(
+    ResourceKey.streamCodec(Registries.RECIPE).map(key -> {
+      // our recipes need it to be read
+      RecipeIdContext.set(key);
+      return key;
+    }, key -> key), RecipeHolder::id,
+    Identifier.STREAM_CODEC.<RegistryFriendlyByteBuf>cast().<RecipeSerializer<?>>map(
+      name -> BuiltInRegistries.RECIPE_SERIALIZER.getOptional(name).orElseThrow(() -> new DecoderException("Unknown recipe type " + name)),
+      BuiltInRegistries.RECIPE_SERIALIZER::getKey
+    ).dispatch(Recipe::getSerializer, RecipeSerializer::streamCodec), RecipeHolder::value,
+    RecipeHolder::new);
 
   /** Stream codec for player hands. */
   public static final StreamCodec<ByteBuf, InteractionHand> INTERACTION_HAND = enumCodec(InteractionHand.class, OutOfBoundsStrategy.ZERO);

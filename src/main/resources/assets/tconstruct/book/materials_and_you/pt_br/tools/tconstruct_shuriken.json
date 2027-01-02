@@ -1,0 +1,19 @@
+{
+  "tool": "tconstruct:shuriken",
+  "text": [
+    {
+      "text": "As shurikens são uma munição rápida e descartável, feita para manter os monstros longe."
+    },
+    {
+      "text": "\n"
+    },
+    {
+      "text": "Elas não podem receber muitos modificadores, mas ainda causam um dano decente.",
+      "paragraph": true
+    }
+  ],
+  "properties": [
+    "Opção rápida e descartável de longo alcance",
+    "Não requer outra ferramenta para disparar"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "title": "Extrair Encantamento",
+  "image": {
+    "file": "tconstruct:book/images/worktable/extract_enchantment.png",
+    "width": 147,
+    "height": 64
+  },
+  "text": [
+    {
+      "text": "Seu amigo lhe deu uma ferramenta com aquele \"encantamento\" inferior? Não é um desperdício total. Você pode usar cristais de slime-do-ender e bafo do dragão para transformar um encantamento de uma ferramenta ou livro em um cristal de modificador de melhoria. Pode repetir até tirar cada encantamento do item."
+    }
+  ]
+}

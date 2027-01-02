@@ -96,8 +96,16 @@ import slimeknights.tconstruct.library.client.armor.texture.FirstArmorTextureSup
 import slimeknights.tconstruct.library.client.armor.texture.MaterialArmorTextureSupplier;
 import slimeknights.tconstruct.library.client.armor.texture.MaterialHasFallbackTextureSupplier;
 import slimeknights.tconstruct.library.client.armor.texture.TrimArmorTextureSupplier;
+import slimeknights.tconstruct.library.client.data.spritetransformer.FramesSpriteTransformer;
+import slimeknights.tconstruct.library.client.data.spritetransformer.GreyToColorMapping;
+import slimeknights.tconstruct.library.client.data.spritetransformer.GreyToSpriteTransformer;
+import slimeknights.tconstruct.library.client.data.spritetransformer.IColorMapping;
+import slimeknights.tconstruct.library.client.data.spritetransformer.ISpriteTransformer;
+import slimeknights.tconstruct.library.client.data.spritetransformer.OffsettingSpriteTransformer;
+import slimeknights.tconstruct.library.client.data.spritetransformer.RecolorSpriteTransformer;
 import slimeknights.tconstruct.library.client.materials.MaterialRenderInfoLoader;
 import slimeknights.tconstruct.library.client.model.TinkerItemProperties;
+import slimeknights.tconstruct.library.client.model.block.TankItemModel;
 import slimeknights.tconstruct.library.client.model.tools.MaterialItemModel;
 import slimeknights.tconstruct.library.client.model.tools.ToolItemModel;
 import slimeknights.tconstruct.library.client.modifiers.DyedModifierModel;
@@ -123,8 +131,18 @@ public class TinkerClient {
   private TinkerClient() {}
 
   public static void init() {
+    // used by the command that generates textures
+    ISpriteTransformer.SERIALIZER.registerDeserializer(RecolorSpriteTransformer.NAME, RecolorSpriteTransformer.DESERIALIZER);
+    GreyToSpriteTransformer.init();
+    ISpriteTransformer.SERIALIZER.registerDeserializer(OffsettingSpriteTransformer.NAME, OffsettingSpriteTransformer.DESERIALIZER);
+    ISpriteTransformer.SERIALIZER.registerDeserializer(FramesSpriteTransformer.NAME, FramesSpriteTransformer.DESERIALIZER);
+    IColorMapping.SERIALIZER.registerDeserializer(GreyToColorMapping.NAME, GreyToColorMapping.DESERIALIZER);
+
     Registry.register(BuiltInClientRegistries.ITEM_MODEL_TYPE, getResource("tool"), ToolItemModel.Unbaked.MAP_CODEC);
     Registry.register(BuiltInClientRegistries.ITEM_MODEL_TYPE, getResource("material"), MaterialItemModel.Unbaked.MAP_CODEC);
+    Registry.register(BuiltInClientRegistries.ITEM_MODEL_TYPE, getResource("tank"), TankItemModel.Unbaked.MAP_CODEC);
+    Registry.register(BuiltInClientRegistries.ITEM_MODEL_TYPE, getResource("retextured"), slimeknights.tconstruct.library.client.model.block.RetexturedItemModel.Unbaked.MAP_CODEC);
+    Registry.register(BuiltInClientRegistries.ITEM_TINT_SOURCE_TYPE, getResource("modifier"), slimeknights.tconstruct.library.client.model.ModifierTintSource.MAP_CODEC);
     TinkerItemProperties.register();
 
     ModifierModel.LOADER.register(getResource("empty"), ModifierModel.EMPTY.getLoader());
@@ -186,6 +204,15 @@ public class TinkerClient {
       Identifier id = BuiltInRegistries.BLOCK.getKey(state.getBlock());
       return id.getNamespace().equals(TConstruct.MOD_ID) && id.getPath().contains("glass");
     });
+    // blocks made from another block or a material, and those that show their fluid
+    java.util.Set<String> anvils = java.util.Set.of("tinkers_anvil", "scorched_anvil", "fake_storage_block");
+    java.util.Set<String> retextured = java.util.Set.of(
+      "crafting_station", "tinker_station", "part_builder", "modifier_worktable", "smeltery_controller", "foundry_controller",
+      "seared_drain", "seared_duct", "seared_chute", "scorched_drain", "scorched_duct", "scorched_chute");
+    slimeknights.tconstruct.library.client.model.block.RetexturedBlockModel.register(state -> {
+      Identifier id = BuiltInRegistries.BLOCK.getKey(state.getBlock());
+      return id.getNamespace().equals(TConstruct.MOD_ID) && (retextured.contains(id.getPath()) || anvils.contains(id.getPath()));
+    }, state -> anvils.contains(BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath()));
     registerBooks();
     registerColors();
     registerScreens();
@@ -278,6 +305,7 @@ public class TinkerClient {
     BlockEntityRenderers.register(registry, TinkerTables.modifierWorktableTile.get(), InventoryBlockEntityRenderer::new);
     BlockEntityRenderers.register(registry, TinkerTables.partBuilderTile.get(), InventoryBlockEntityRenderer::new);
     BlockEntityRenderers.register(registry, TinkerSmeltery.tank.get(), TankBlockEntityRenderer::new);
+    BlockEntityRenderers.register(registry, TinkerSmeltery.lantern.get(), TankBlockEntityRenderer::new);
     BlockEntityRenderers.register(registry, TinkerSmeltery.fluidCannon.get(), context -> new TankInventoryBlockEntityRenderer<>(BlockStateProperties.FACING));
     BlockEntityRenderers.register(registry, TinkerSmeltery.faucet.get(), FaucetBlockEntityRenderer::new);
     BlockEntityRenderers.register(registry, TinkerSmeltery.channel.get(), ChannelBlockEntityRenderer::new);

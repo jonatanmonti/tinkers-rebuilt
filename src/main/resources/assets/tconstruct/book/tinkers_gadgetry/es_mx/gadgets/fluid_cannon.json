@@ -1,0 +1,14 @@
+{
+  "title": "Cañón de fluidos",
+  "item": "tconstruct:end_fluid_cannon",
+  "text": [
+    {
+      "text": "El cañón de fluidos de Thruul es muy bueno, pero la capacidad me queda corta. Al combinar shulker y metal de caballero puedo disparar más rápido y guardar más fluido, aunque no es tan potente como el diseño de Nemea.",
+      "paragraph": true
+    },
+    {
+      "text": "El diseño original sigue siendo mejor para colocar bloques porque usa menos fluido, pero el mío también puede usar bastante bien las herramientas.",
+      "paragraph": true
+    }
+  ]
+}

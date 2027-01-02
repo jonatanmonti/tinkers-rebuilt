@@ -1,9 +1,7 @@
 package slimeknights.tconstruct.tools.modifiers.effect;
 
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.Gui;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.world.entity.player.Player;
+import slimeknights.mantle.platform.inject.CustomEffect;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
@@ -19,12 +17,45 @@ import slimeknights.tconstruct.tools.TinkerModifiers;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.function.Consumer;
 
 /** Effect for rendering the charge up when you start using a helmet */
-public class HelmetChargingEffect extends MobEffect {
+public class HelmetChargingEffect extends MobEffect implements CustomEffect {
+  private static final Identifier BAR = TConstruct.getResource("mob_effect/helmet_charging_bar");
+
   public HelmetChargingEffect() {
     super(MobEffectCategory.NEUTRAL, -1);
+  }
+
+  @Override
+  public List<ItemStack> getCurativeItems() {
+    return new ArrayList<>();
+  }
+
+  @Override
+  public boolean isVisibleInInventory(MobEffectInstance instance) {
+    return false;
+  }
+
+  /** Gets the time to charge the helmet, 0 if it is not charging */
+  private static int getDrawtime(Player player) {
+    ItemStack helmet = player.getItemBySlot(EquipmentSlot.HEAD);
+    return helmet.isEmpty() ? 0 : ModifierUtil.getPersistentInt(helmet, GeneralInteractionModifierHook.KEY_DRAWTIME, 0);
+  }
+
+  @Override
+  public Identifier getOverlay(MobEffectInstance instance, Player player) {
+    int drawtime = getDrawtime(player);
+    return drawtime > 0 && instance.getDuration() < drawtime + 20 ? BAR : null;
+  }
+
+  @Override
+  public int getOverlayHeight(MobEffectInstance instance, Player player) {
+    int duration = instance.getDuration();
+    if (duration < 20) {
+      return 18;
+    }
+    int drawtime = getDrawtime(player);
+    return (drawtime + 20 - duration) * 18 / drawtime;
   }
 
   /* Helpers */

@@ -1,5 +1,7 @@
 package slimeknights.mantle.inventory;
 
+import net.minecraft.world.inventory.DataSlot;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
 import net.minecraft.network.FriendlyByteBuf;
@@ -29,6 +31,9 @@ public class BaseContainerMenu<TILE extends BlockEntity> extends AbstractContain
 
   @Nullable
   protected final Inventory inv;
+
+  /** Number of data slots added */
+  private int dataSlotCount = 0;
 
   protected BaseContainerMenu(MenuType<?> type, int id, @Nullable Inventory inv, @Nullable TILE tile) {
     super(type, id);
@@ -82,6 +87,41 @@ public class BaseContainerMenu<TILE extends BlockEntity> extends AbstractContain
     }
 
     return this.tile == otherContainer.tile;
+  }
+
+  /*
+   * If the block was removed before the client opened the screen, the client has no block entity and less slots than the server.
+   * The server closes the screen soon after, so ignore the missing slots as an error here disconnects the player.
+   */
+
+  @Override
+  public void initializeContents(int stateId, List<ItemStack> items, ItemStack carried) {
+    super.initializeContents(stateId, items.size() > this.slots.size() ? items.subList(0, this.slots.size()) : items, carried);
+  }
+
+  @Override
+  public void setItem(int slot, int stateId, ItemStack stack) {
+    if (slot < this.slots.size()) {
+      super.setItem(slot, stateId, stack);
+    }
+  }
+
+  @Override
+  public void setData(int id, int value) {
+    if (this.tile != null || !isMissingData(id)) {
+      super.setData(id, value);
+    }
+  }
+
+  /** Checks if the given data slot was not added due to the missing block entity */
+  private boolean isMissingData(int id) {
+    return id >= this.dataSlotCount;
+  }
+
+  @Override
+  protected DataSlot addDataSlot(DataSlot slot) {
+    this.dataSlotCount++;
+    return super.addDataSlot(slot);
   }
 
   @Override

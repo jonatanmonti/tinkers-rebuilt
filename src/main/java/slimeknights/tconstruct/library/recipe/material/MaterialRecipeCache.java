@@ -109,12 +109,11 @@ public class MaterialRecipeCache {
       return MaterialRecipe.EMPTY;
     }
     return RECIPE_BY_ITEM.computeIfAbsent(stack.getItem(), item -> {
-      for (MaterialRecipe recipe : RECIPES) {
-        if (recipe.getIngredient().test(stack)) {
-          return recipe;
-        }
-      }
-      return MaterialRecipe.EMPTY;
+      // recipes load in any order, so when several match pick the same one as the part builder, which has them by ID
+      return RECIPES.stream()
+        .filter(recipe -> recipe.getIngredient().test(stack))
+        .min(java.util.Comparator.comparing(MaterialRecipe::getId))
+        .orElse(MaterialRecipe.EMPTY);
     });
   }
   

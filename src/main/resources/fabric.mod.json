@@ -18,6 +18,10 @@
     ],
     "client": [
       "slimeknights.mantle.platform.client.ClientEntry"
+    ],
+    "jei_mod_plugin": [
+      "slimeknights.mantle.plugin.jei.JEIPlugin",
+      "slimeknights.tconstruct.plugin.jei.JEIPlugin"
     ]
   },
   "mixins": [
@@ -31,5 +35,8 @@
     "java": ">=25",
     "fabric-api": "*",
     "forgeconfigapiport": "*"
+  },
+  "suggests": {
+    "jei": "*"
   }
 }

@@ -1,0 +1,13 @@
+{
+  "modifier_id": "tconstruct:forecast",
+  "text": [
+    {
+      "text": "O sonho dos mineradores: transformar seus blocos de minério em slots de melhoria."
+    }
+  ],
+  "effects": [
+    "Adiciona um slot de melhoria",
+    "Nível único",
+    "Sem slot"
+  ]
+}

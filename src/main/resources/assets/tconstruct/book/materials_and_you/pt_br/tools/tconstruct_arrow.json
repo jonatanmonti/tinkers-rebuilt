@@ -1,0 +1,13 @@
+{
+  "tool": "tconstruct:arrow",
+  "text": [
+    {
+      "text": "As flechas são o projétil básico da maioria dos arcos. Embora você possa usar as flechas simples dos esqueletos, estas são melhores."
+    }
+  ],
+  "properties": [
+    "Requer um arco ou uma besta",
+    "Melhores que as flechas de esqueleto",
+    "Têm efeitos diferentes conforme os materiais"
+  ]
+}

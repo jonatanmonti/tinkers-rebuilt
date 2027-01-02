@@ -1,0 +1,17 @@
+{
+  "tool": "tconstruct:javelin",
+  "text": [
+    {
+      "text": "A Azagaia é uma arma híbrida, com ataques fortes tanto de perto quanto à distância."
+    },
+    {
+      "text": "Só tome cuidado ao arremessar, pois você ficará sem arma!",
+      "paragraph": true
+    }
+  ],
+  "properties": [
+    "Dano Médio",
+    "Velocidade Média",
+    "Arremessável"
+  ]
+}

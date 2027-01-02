@@ -2,11 +2,7 @@
   "tool": "tconstruct:slime_helmet",
   "text": [
     {
-      "text": "Cráneo que copia habilidades de monstruos al verter enderslime sobre una cabeza de criatura."
-    },
-    {
-      "text": "Consulta la sección del libro para ver todas las variantes.",
-      "paragraph": true
+      "text": "Casco que copia habilidades de los monstruos. Se crea al verter slime sobre una cabeza de criatura, y el tipo de cabeza determina los efectos."
     }
   ],
   "properties": [

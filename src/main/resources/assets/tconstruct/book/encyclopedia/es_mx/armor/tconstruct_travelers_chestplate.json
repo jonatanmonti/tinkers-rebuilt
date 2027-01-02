@@ -1,11 +1,14 @@
 {
   "tool": "tconstruct:travelers_chestplate",
   "text": [
-    { "text": "El chaleco de viajero es un peto equilibrado, con una protección media y una cantidad promedio de ranuras de mejora y defensa." }
+    {
+      "text": "El chaleco de viajero es un peto equilibrado, con una protección media y una cantidad promedio de ranuras de mejora y defensa."
+    }
   ],
   "properties": [
-    "75% multiplicador de durabilidad",
-    "75% estadísticas de chapado",
+    "75% durabilidad",
+    "75% stats de chapado",
+    "60% ataque sin armas",
     "2 ranuras de mejora",
     "2 ranuras de defensa",
     "1 ranura de habilidad",

@@ -34,3 +34,6 @@ defense=Defesa
 defense.subtext=Os modificadores de defesa só podem ser aplicados a armaduras, usando slots de defesa.
 defense.group_protection=Proteção
 defense.group_special=Especial
+tools.group_general=Geral
+tools.group_ranged=Longo Alcance
+tools.group_info=Informações
