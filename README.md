@@ -20,7 +20,7 @@ Needs Java 25. Run `./gradlew build -x test`, and the jar will be in `build/libs
 
 ## Use of AI
 
-The code that ports the mod to Fabric and adds to it (about 18% of the total), the Spanish and Brazilian Portuguese texts that were missing or outdated, some other in-game texts and this page were written with an AI assistant. No image generator was used, but a few textures were adapted from existing ones with AI-written scripts. None of this AI-generated content comes from the source work.
+The code that ports the mod to Fabric and adds to it (about 24% of the total), the Spanish and Brazilian Portuguese texts that were missing or outdated, some other in-game texts and this page were written with an AI assistant. No image generator was used, but a few textures were adapted from existing ones with AI-written scripts. None of this AI-generated content comes from the source work.
 
 ## License
 
