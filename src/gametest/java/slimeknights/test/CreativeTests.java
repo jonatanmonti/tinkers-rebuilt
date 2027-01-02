@@ -18,12 +18,31 @@ import java.util.Set;
 final class CreativeTests {
   private CreativeTests() {}
 
+  /** Pixels with the color of a missing texture */
+  private static int missing(java.nio.file.Path file) {
+    try {
+      java.awt.image.BufferedImage image = javax.imageio.ImageIO.read(file.toFile());
+      int count = 0;
+      for (int y = 0; y < image.getHeight(); y++) {
+        for (int x = 0; x < image.getWidth(); x++) {
+          int color = image.getRGB(x, y);
+          if ((color >> 16 & 255) > 225 && (color >> 8 & 255) < 30 && (color & 255) > 225) count++;
+        }
+      }
+      return count;
+    } catch (java.io.IOException e) {
+      throw new java.io.UncheckedIOException(e);
+    }
+  }
+
   static void run(ClientGameTestContext context) {
     context.getInput().pressKey(InputConstants.KEY_E);
     context.waitTicks(5);
     context.waitForScreen(CreativeModeInventoryScreen.class);
     List<CreativeModeTab> tabs = context.computeOnClient(client -> List.copyOf(CreativeModeTabs.tabs()));
     Set<String> failed = new LinkedHashSet<>();
+    Set<String> untextured = new LinkedHashSet<>();
+    int pages = 0;
     for (CreativeModeTab tab : tabs) {
       String id = String.valueOf(BuiltInRegistries.CREATIVE_MODE_TAB.getKey(tab));
       int size = context.computeOnClient(client -> {
@@ -53,7 +72,16 @@ final class CreativeTests {
         float scroll = (float) i / steps;
         context.runOnClient(client -> ((CreativeModeInventoryScreen) client.gui.screen()).getMenu().scrollTo(scroll));
         context.waitTick();
+        if (id.startsWith("tconstruct:")) {
+          int missing = missing(context.takeScreenshot("all_" + id.substring(11) + "_" + i));
+          pages++;
+          if (missing > 0) untextured.add(id + " page " + i + ": " + missing);
+        }
       }
+    }
+    System.out.println("[creative] pages " + pages + ", without texture " + untextured);
+    if (!untextured.isEmpty()) {
+      throw new AssertionError("Items without texture: " + untextured);
     }
     if (!failed.isEmpty()) {
       throw new AssertionError("Items that would crash the game: " + failed);

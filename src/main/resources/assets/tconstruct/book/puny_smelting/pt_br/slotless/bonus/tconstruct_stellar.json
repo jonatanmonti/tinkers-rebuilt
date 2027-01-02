@@ -1,0 +1,13 @@
+{
+  "modifier_id": "tconstruct:stellar",
+  "text": [
+    {
+      "text": "Concede +1 slot de melhoria."
+    }
+  ],
+  "more_text_space": true,
+  "effects": [
+    "Máximo de 1 nível",
+    "Sem slot"
+  ]
+}

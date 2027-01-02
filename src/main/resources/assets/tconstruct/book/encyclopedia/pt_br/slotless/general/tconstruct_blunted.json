@@ -1,0 +1,13 @@
+{
+  "modifier_id": "tconstruct:blunted",
+  "text": [
+    {
+      "text": "Impede a ferramenta de fazer ataques corpo a corpo, fazendo interações gerais no lugar."
+    }
+  ],
+  "more_text_space": true,
+  "effects": [
+    "Máximo de 1 nível",
+    "Sem slot"
+  ]
+}

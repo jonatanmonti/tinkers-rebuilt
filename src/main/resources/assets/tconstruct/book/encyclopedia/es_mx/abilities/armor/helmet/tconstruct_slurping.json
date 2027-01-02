@@ -5,10 +5,11 @@
       "text": "Permite beber el fluido contenido en el casco para obtener efectos usando la tecla de acceso del casco, como prenderte fuego, limpiar estados alterados o restaurar el hambre."
     },
     {
-      "text": "Los niveles más altos consumen más fluido para producir efectos más potentes.", "paragraph": true
+      "text": "Los niveles más altos consumen más fluido para producir efectos más potentes.",
+      "paragraph": true
     }
   ],
-  "tool_filter": "tconstruct:modifiable/armor",
+  "tool_filter": "tconstruct:modifiable/armor/helmets",
   "more_text_space": true,
   "effects": [
     "Sin nivel máximo",

@@ -6,8 +6,9 @@
     }
   ],
   "effects": [
-     "Permite você arar a terra com sua ferramenta",
+    "Permite você arar a terra com sua ferramenta",
     "Nível único",
     "Requer 1 Slot de Habilidade"
-  ]
+  ],
+  "tool_filter": "tconstruct:modifiable/interactable"
 }

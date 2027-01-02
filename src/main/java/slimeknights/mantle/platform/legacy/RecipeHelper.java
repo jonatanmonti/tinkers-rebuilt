@@ -1,5 +1,7 @@
 package slimeknights.mantle.platform.legacy;
 
+import java.util.ArrayList;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import java.util.Comparator;
 import slimeknights.mantle.Mantle;
@@ -26,7 +28,7 @@ public class RecipeHelper {
 
   /** Gets all recipes of the given type which are an instance of the class */
   public static <I extends RecipeInput, T extends Recipe<I>, C> List<C> getRecipes(RecipeLookup recipes, RecipeType<T> type, Class<C> clazz) {
-    return recipes.getAllRecipesFor(type).stream().filter(clazz::isInstance).map(clazz::cast).toList();
+    return recipes.getAllRecipesFor(type).stream().filter(clazz::isInstance).map(clazz::cast).collect(Collectors.toCollection(ArrayList::new));
   }
 
   /** Gets all recipes of the given type to show them, replacing those which stand for several. Sorted by ID with the multiple ones last */
@@ -44,6 +46,6 @@ public class RecipeHelper {
         }
         return Stream.of(holder.value());
       })
-      .filter(clazz::isInstance).map(clazz::cast).toList();
+      .filter(clazz::isInstance).map(clazz::cast).collect(Collectors.toCollection(ArrayList::new));
   }
 }

@@ -78,8 +78,9 @@ public abstract class InventoryBlock extends Block implements EntityBlock {
   }
 
   /** Called by the block entity right before its removed */
-  public void onBlockEntityRemoved(BlockState state, Level level, BlockPos pos) {
-    IItemHandler inventory = Capabilities.ItemHandler.BLOCK.find(level, pos, null);
+  public void onBlockEntityRemoved(BlockState state, Level level, BlockPos pos, BlockEntity be) {
+    // the block was already replaced in the level, so the lookup needs the old state and its block entity
+    IItemHandler inventory = Capabilities.ItemHandler.BLOCK.find(level, pos, state, be, null);
     if (inventory != null) {
       dropInventoryItems(state, level, pos, inventory);
     }

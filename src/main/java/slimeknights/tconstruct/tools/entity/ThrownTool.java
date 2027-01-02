@@ -1,5 +1,12 @@
 package slimeknights.tconstruct.tools.entity;
 
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.LightningBolt;
+import net.minecraft.world.level.block.LightningRodBlock;
+import net.minecraft.server.level.ServerLevel;
 import slimeknights.mantle.platform.legacy.EntityNbt;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
@@ -339,6 +346,19 @@ public class ThrownTool extends ThrownTrident implements ToolProjectile {
               }
             }
           }
+        }
+      }
+    }
+    // tridents only call lightning on rods with the enchantment, so handle the modifier
+    if (level() instanceof ServerLevel level && level.isThundering() && isChanneling()) {
+      BlockPos rod = result.getBlockPos();
+      if (level.getBlockState(rod).getBlock() instanceof LightningRodBlock && level.canSeeSky(rod)) {
+        LightningBolt lightning = EntityTypes.LIGHTNING_BOLT.create(level, EntitySpawnReason.TRIGGERED);
+        if (lightning != null) {
+          lightning.snapTo(Vec3.atBottomCenterOf(rod.above()));
+          lightning.setCause(getOwner() instanceof ServerPlayer player ? player : null);
+          level.addFreshEntity(lightning);
+          level.playSound(null, rod, SoundEvents.TRIDENT_THUNDER.value(), SoundSource.WEATHER, 5, 1);
         }
       }
     }

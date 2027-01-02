@@ -99,6 +99,11 @@ public final class Capability<T> {
         return optional;
       }
     }
+    // capabilities added to items of the game or other mods
+    LazyOptional<T> attached = CapabilityDispatcher.gather(stack).getCapability(capability, null);
+    if (attached.isPresent()) {
+      return attached;
+    }
     if (capability.itemLookup != null) {
       return LazyOptional.ofNullable(capability.itemLookup.find(stack, null));
     }

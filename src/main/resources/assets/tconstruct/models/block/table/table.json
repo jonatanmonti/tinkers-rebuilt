@@ -94,7 +94,8 @@
             16
           ],
           "texture": "#legBottom",
-          "cullface": "down"
+          "cullface": "down",
+          "tintindex": 100
         },
         "north": {
           "uv": [
@@ -104,7 +105,8 @@
             16
           ],
           "texture": "#leg",
-          "cullface": "north"
+          "cullface": "north",
+          "tintindex": 100
         },
         "south": {
           "uv": [
@@ -113,7 +115,8 @@
             16,
             16
           ],
-          "texture": "#leg"
+          "texture": "#leg",
+          "tintindex": 100
         },
         "west": {
           "uv": [
@@ -123,7 +126,8 @@
             16
           ],
           "texture": "#leg",
-          "cullface": "west"
+          "cullface": "west",
+          "tintindex": 100
         },
         "east": {
           "uv": [
@@ -132,7 +136,8 @@
             4,
             16
           ],
-          "texture": "#leg"
+          "texture": "#leg",
+          "tintindex": 100
         }
       }
     },
@@ -156,7 +161,8 @@
             16
           ],
           "texture": "#legBottom",
-          "cullface": "down"
+          "cullface": "down",
+          "tintindex": 100
         },
         "east": {
           "uv": [
@@ -166,7 +172,8 @@
             16
           ],
           "texture": "#leg",
-          "cullface": "east"
+          "cullface": "east",
+          "tintindex": 100
         },
         "west": {
           "uv": [
@@ -175,7 +182,8 @@
             16,
             16
           ],
-          "texture": "#leg"
+          "texture": "#leg",
+          "tintindex": 100
         },
         "north": {
           "uv": [
@@ -185,7 +193,8 @@
             16
           ],
           "texture": "#leg",
-          "cullface": "north"
+          "cullface": "north",
+          "tintindex": 100
         },
         "south": {
           "uv": [
@@ -194,7 +203,8 @@
             4,
             16
           ],
-          "texture": "#leg"
+          "texture": "#leg",
+          "tintindex": 100
         }
       }
     },
@@ -218,7 +228,8 @@
             4
           ],
           "texture": "#legBottom",
-          "cullface": "down"
+          "cullface": "down",
+          "tintindex": 100
         },
         "south": {
           "uv": [
@@ -228,7 +239,8 @@
             16
           ],
           "texture": "#leg",
-          "cullface": "south"
+          "cullface": "south",
+          "tintindex": 100
         },
         "north": {
           "uv": [
@@ -237,7 +249,8 @@
             16,
             16
           ],
-          "texture": "#leg"
+          "texture": "#leg",
+          "tintindex": 100
         },
         "east": {
           "uv": [
@@ -247,7 +260,8 @@
             16
           ],
           "texture": "#leg",
-          "cullface": "east"
+          "cullface": "east",
+          "tintindex": 100
         },
         "west": {
           "uv": [
@@ -256,7 +270,8 @@
             4,
             16
           ],
-          "texture": "#leg"
+          "texture": "#leg",
+          "tintindex": 100
         }
       }
     },
@@ -280,7 +295,8 @@
             4
           ],
           "texture": "#legBottom",
-          "cullface": "down"
+          "cullface": "down",
+          "tintindex": 100
         },
         "west": {
           "uv": [
@@ -290,7 +306,8 @@
             16
           ],
           "texture": "#leg",
-          "cullface": "west"
+          "cullface": "west",
+          "tintindex": 100
         },
         "east": {
           "uv": [
@@ -299,7 +316,8 @@
             16,
             16
           ],
-          "texture": "#leg"
+          "texture": "#leg",
+          "tintindex": 100
         },
         "south": {
           "uv": [
@@ -309,7 +327,8 @@
             16
           ],
           "texture": "#leg",
-          "cullface": "south"
+          "cullface": "south",
+          "tintindex": 100
         },
         "north": {
           "uv": [
@@ -318,7 +337,8 @@
             4,
             16
           ],
-          "texture": "#leg"
+          "texture": "#leg",
+          "tintindex": 100
         }
       }
     }

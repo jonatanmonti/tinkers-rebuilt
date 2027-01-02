@@ -48,6 +48,8 @@ public class KeyTests extends Mouse {
       for (KeyMapping key : ours) {
         System.out.println("[mouse] key " + key.getTranslatedKeyMessage().getString() + " = " + net.minecraft.network.chat.Component.translatable(key.getName()).getString());
         for (KeyMapping other : all) {
+          // keys from other mods are listed in TogetherTests
+          if (!List.of("minecraft", "tconstruct").contains(other.getCategory().id().getNamespace())) continue;
           // debug keys only work while holding F3
           if (other != key && !other.getName().startsWith("key.debug.") && !other.isUnbound() && other.same(key)) list.add(key.getName() + " is the same as " + other.getName());
         }

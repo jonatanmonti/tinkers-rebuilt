@@ -1,6 +1,12 @@
 {
   "title": "Modificadores de Protección",
   "text": [
-    { "text": "Estos modificadores aumentan la resistencia contra un tipo de daño específico. Todas las fuentes de daño deberían encajar en uno de los cinco tipos; puedes combinarlos libremente en armaduras y escudos para obtener protección pasiva." }
+    {
+      "text": "Estos modificadores aumentan la resistencia contra un tipo de daño específico. Todas las fuentes de daño deberían encajar en uno de los cinco tipos; puedes combinarlos libremente en armaduras y escudos para obtener protección pasiva."
+    },
+    {
+      "paragraph": true,
+      "text": "La protección se puede aumentar con la habilidad Protección, pero cada pieza admite un solo nivel. Para protegerte de todo, usa un equilibrio de los 5 tipos: con armadura de placas superarás fácilmente a la insignificante mesa de encantamientos."
+    }
   ]
 }

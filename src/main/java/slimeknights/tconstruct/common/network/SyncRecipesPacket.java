@@ -6,6 +6,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.item.crafting.RecipeHolder;
+import slimeknights.mantle.network.codec.MantleStreamCodecs;
 import slimeknights.mantle.Mantle;
 import slimeknights.mantle.platform.Platform;
 import slimeknights.mantle.platform.event.OnDatapackSyncEvent;
@@ -41,7 +42,7 @@ public class SyncRecipesPacket implements IThreadsafePacket {
     int size = buffer.readVarInt();
     this.recipes = new ArrayList<>(Math.min(size, PACKET_SIZE));
     for (int i = 0; i < size; i++) {
-      recipes.add(RecipeHolder.STREAM_CODEC.decode(buffer));
+      recipes.add(MantleStreamCodecs.RECIPE.decode(buffer));
     }
   }
 
@@ -51,7 +52,7 @@ public class SyncRecipesPacket implements IThreadsafePacket {
     buffer.writeBoolean(last);
     buffer.writeVarInt(recipes.size());
     for (RecipeHolder<?> recipe : recipes) {
-      RecipeHolder.STREAM_CODEC.encode(buffer, recipe);
+      MantleStreamCodecs.RECIPE.encode(buffer, recipe);
     }
   }
 

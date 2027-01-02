@@ -1,0 +1,11 @@
+{
+  "text": "Todo el estruendo y ninguna de las consecuencias.",
+  "entity": [
+    "Explosión de poder 1, +1 de poder por nivel",
+    "Hasta 4 de daño de explosión por nivel",
+    "La explosión no empuja"
+  ],
+  "block": [
+    "La explosión no afecta a los bloques"
+  ]
+}

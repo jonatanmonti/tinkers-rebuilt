@@ -6,6 +6,7 @@
     }
   ],
   "effects": [
+    "Adiciona 1 coração por nível",
     "Pode aplicar níveis progressivamente",
     "Máximo de 5 níveis",
     "Requer 1 slot de defesa por nível"

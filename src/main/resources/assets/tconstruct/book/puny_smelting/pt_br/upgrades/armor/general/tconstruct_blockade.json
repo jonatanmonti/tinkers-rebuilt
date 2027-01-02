@@ -1,0 +1,14 @@
+{
+  "modifier_id": "tconstruct:blockade",
+  "text": [
+    {
+      "text": "Vede seu escudo para impedir que o dano entre."
+    }
+  ],
+  "effects": [
+    "Aumenta a quantidade máxima bloqueada",
+    "Vários níveis, cada um aumenta mais a quantidade",
+    "Requer 1 slot de melhoria por nível",
+    "Requer bloquear ou aparar"
+  ]
+}

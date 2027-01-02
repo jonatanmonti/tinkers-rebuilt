@@ -2,14 +2,16 @@
   "modifier_id": "tconstruct:wetting",
   "text": [
     {
-      "text": "Tudo bem se você se molhaou um pouco quando se machucou. Espera aí, você não adicionou esse modificador na sua calça?"
+      "text": "Tudo bem se molhar um pouco. Espera, você não colocou isso na sua calça?"
+    },
+    {
+      "paragraph": true,
+      "text": "Clique direito em um tanque para enchê-la."
     }
   ],
   "effects": [
-    "Aplica efeitos de fluido quando danificado",
-    "Nível único",
-    "Requer 1 slot de habilidade",
-    "Use a ferramenta em um tanque para encher de fluido."
+    "Chance por nível de aplicar efeitos de fluido ao receber dano",
+    "Efeitos conforme o fluido, como cura ou força",
+    "Requer 1 slot de habilidade por nível"
   ]
 }
-

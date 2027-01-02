@@ -32,3 +32,5 @@ slotless.subtext=Estos modificadores no requieren espacios; puedes aplicarlos to
 slotless.group_slotless=General
 slotless.group_bonus_upgrades=Ranuras++
 slotless.group_cosmetic=Cosmético
+upgrades.group_ranged=A distancia
+upgrades.boots.tconstruct.feather_fall=Caída de pluma

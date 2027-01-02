@@ -1,0 +1,42 @@
+{
+  "variants": {
+    "hanging=false": {
+      "from": [
+        5.05,
+        1,
+        5.05
+      ],
+      "to": [
+        10.95,
+        6,
+        10.95
+      ],
+      "faces": {
+        "up": {},
+        "north": {},
+        "east": {},
+        "south": {},
+        "west": {}
+      }
+    },
+    "hanging=true": {
+      "from": [
+        5.05,
+        2,
+        5.05
+      ],
+      "to": [
+        10.95,
+        7,
+        10.95
+      ],
+      "faces": {
+        "up": {},
+        "north": {},
+        "east": {},
+        "south": {},
+        "west": {}
+      }
+    }
+  }
+}

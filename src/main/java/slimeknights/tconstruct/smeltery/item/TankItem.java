@@ -1,6 +1,6 @@
 package slimeknights.tconstruct.smeltery.item;
 
-import slimeknights.tconstruct.library.fluid.FluidTooltip;
+import slimeknights.mantle.fluid.tooltip.FluidTooltipHandler;
 import slimeknights.mantle.platform.common.TooltipList;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.Item.TooltipContext;
@@ -90,7 +90,7 @@ public class TankItem extends BlockTooltipItem {
         if (flag.isAdvanced()) {
           tooltip.add(Component.translatable(FLUID_ID, Loadables.FLUID.getKey(fluid.getFluid())).withStyle(ChatFormatting.DARK_GRAY));
         }
-        FluidTooltip.append(fluid, tooltip);
+        FluidTooltipHandler.appendMaterial(fluid, tooltip);
       }
     }
     else {
@@ -249,11 +249,8 @@ public class TankItem extends BlockTooltipItem {
 
   /** Creates a stack with the given fluid and amount, not validated. */
   private static ItemStack setTank(ItemLike item, Identifier fluid, int amount) {
-    CompoundTag tag = new CompoundTag();
-    tag.putString("FluidName", fluid.toString());
-    tag.putInt("Amount", amount);
     ItemStack stack = new ItemStack(item);
-    stack.getOrCreateTag().put(NBTTags.TANK, tag);
+    setTank(stack, new FluidStack(BuiltInRegistries.FLUID.getValue(fluid), amount));
     return stack;
   }
 
@@ -295,7 +292,7 @@ public class TankItem extends BlockTooltipItem {
   public static String getSubtype(ItemStack stack) {
     CompoundTag nbt = stack.getTag();
     if (nbt != null && nbt.contains(NBTTags.TANK)) {
-      return nbt.getCompoundOrEmpty(NBTTags.TANK).getStringOr("FluidName", "");
+      return nbt.getCompoundOrEmpty(NBTTags.TANK).getStringOr("id", "");
     }
     return "";
   }

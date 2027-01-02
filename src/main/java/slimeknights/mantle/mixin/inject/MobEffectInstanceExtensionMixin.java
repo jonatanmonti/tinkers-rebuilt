@@ -1,5 +1,6 @@
 package slimeknights.mantle.mixin.inject;
 
+import slimeknights.mantle.platform.inject.CustomEffect;
 import javax.annotation.Nullable;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.item.Item;
@@ -25,11 +26,17 @@ public class MobEffectInstanceExtensionMixin implements EffectExtension {
 
   @Override
   public boolean isCurativeItem(ItemStack stack) {
-    return this.mantle$curativeItems == null ? stack.is(Items.MILK_BUCKET) : this.mantle$curativeItems.contains(stack.getItem());
+    return getCurativeItems().stream().anyMatch(item -> item.is(stack.getItem()));
   }
 
   @Override
   public List<ItemStack> getCurativeItems() {
+    if (this.mantle$curativeItems == null && ((MobEffectInstance)(Object)this).getEffect().value() instanceof CustomEffect custom) {
+      List<ItemStack> items = custom.getCurativeItems();
+      if (items != null) {
+        return items;
+      }
+    }
     return (this.mantle$curativeItems == null ? List.of(Items.MILK_BUCKET) : this.mantle$curativeItems).stream().map(ItemStack::new).toList();
   }
 }

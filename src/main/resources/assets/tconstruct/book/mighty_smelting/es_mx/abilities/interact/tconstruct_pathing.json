@@ -9,5 +9,6 @@
     "Permite crear caminos con tus herramientas",
     "Nivel único",
     "Requiere 1 ranura de habilidad"
-  ]
+  ],
+  "tool_filter": "tconstruct:modifiable/interactable"
 }

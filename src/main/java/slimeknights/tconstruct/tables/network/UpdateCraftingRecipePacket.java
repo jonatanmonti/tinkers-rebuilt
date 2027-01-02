@@ -4,6 +4,7 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.item.crafting.CraftingRecipe;
+import slimeknights.mantle.network.codec.MantleStreamCodecs;
 import slimeknights.mantle.platform.network.IPayloadContext;
 import slimeknights.mantle.platform.legacy.BlockEntityPacket;
 import slimeknights.tconstruct.tables.block.entity.table.CraftingStationBlockEntity;
@@ -22,14 +23,14 @@ public class UpdateCraftingRecipePacket implements BlockEntityPacket<CraftingSta
 
   public UpdateCraftingRecipePacket(RegistryFriendlyByteBuf buffer) {
     this.pos = buffer.readBlockPos();
-    this.recipe = RecipeHolder.STREAM_CODEC.decode(buffer);
+    this.recipe = MantleStreamCodecs.RECIPE.decode(buffer);
   }
 
   @Override
   public void encode(RegistryFriendlyByteBuf buffer) {
     buffer.writeBlockPos(pos);
     // the client does not know the vanilla recipes, so send everything
-    RecipeHolder.STREAM_CODEC.encode(buffer, recipe);
+    MantleStreamCodecs.RECIPE.encode(buffer, recipe);
   }
 
   @Override

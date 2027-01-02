@@ -1,0 +1,15 @@
+{
+  "modifier_id": "tconstruct:trim",
+  "text": [
+    {
+      "text": "Una forma cara de lucir la armadura."
+    }
+  ],
+  "effects": [
+    "Agrega un espacio de defensa o mejora los rasgos",
+    "Agrega bordes decorativos a la armadura",
+    "El diseño depende del molde y del material",
+    "Intercambiable",
+    "No usa espacios"
+  ]
+}

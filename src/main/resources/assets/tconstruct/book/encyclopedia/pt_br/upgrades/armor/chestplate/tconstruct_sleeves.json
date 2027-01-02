@@ -1,0 +1,16 @@
+{
+  "modifier_id": "tconstruct:sleeves",
+  "text": [
+    {
+      "text": "Dá ao peitoral 3 slots de inventário por nível para guardar itens arremessáveis. Os itens nas mangas podem ser arremessados ao interagir com a mão vazia. Agache ao interagir para mudar o item selecionado."
+    },
+    {
+      "text": "O inventário pode ser acessado clicando com o botão direito no peitoral dentro de um inventário."
+    }
+  ],
+  "more_text_space": true,
+  "effects": [
+    "Máximo de 3 níveis",
+    "Requer 1 slot de melhoria por nível"
+  ]
+}

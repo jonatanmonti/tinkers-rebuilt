@@ -4,13 +4,12 @@
     {
       "text": "Saco de pancadas móvel."
     }
-   
   ],
   "more_text_space": true,
   "effects": [
-    "Diminui o dano em combate em geral", 
-    "Aumenta a velocidade de movimento ao usar escudos e arcos", 
-    "Múltiplos níveis, cada nível aumenta ainda mais os efeitos",
+    "Reduz o dano corpo a corpo",
+    "Vel. com escudo/arco",
+    "Vários níveis",
     "Requer 1 slot de defesa por nível"
   ]
 }

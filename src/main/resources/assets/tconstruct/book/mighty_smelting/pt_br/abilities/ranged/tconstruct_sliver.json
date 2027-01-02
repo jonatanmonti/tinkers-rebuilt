@@ -1,0 +1,14 @@
+{
+  "modifier_id": "tconstruct:sliver",
+  "text": [
+    {
+      "text": "Seja mais esperto que seus oponentes com tipos de dano surpreendentes!"
+    }
+  ],
+  "effects": [
+    "Cada nível adiciona 3 slots alternáveis de bolas de slime",
+    "Troque de slot ao interagir, configure na bancada",
+    "Requer 1 slot de habilidade por nível",
+    "Requer Bola de Slime"
+  ]
+}

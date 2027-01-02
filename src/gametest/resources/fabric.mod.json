@@ -5,6 +5,9 @@
   "name": "Tinkers tests",
   "environment": "*",
   "entrypoints": {
+    "server": [
+      "slimeknights.test.DedicatedTests"
+    ],
     "fabric-gametest": [
       "slimeknights.test.MantleTests",
       "slimeknights.test.LegacyTests",
@@ -14,10 +17,14 @@
       "slimeknights.test.CompatTests",
       "slimeknights.test.LevelTests"
     ],
+    "jei_mod_plugin": [
+      "slimeknights.test.JeiTests"
+    ],
     "fabric-client-gametest": [
       "slimeknights.test.ClientTests"
     ]
   },
+  "mixins": ["tconstruct-test.mixins.json"],
   "depends": {
     "tconstruct": "*"
   }

@@ -1,0 +1,19 @@
+{
+  "tool": "tconstruct:shuriken",
+  "text": [
+    {
+      "text": "As shurikens são uma munição rápida de uso único que pode ser arremessada sem outra ferramenta."
+    },
+    {
+      "text": "Isso as torna fáceis de usar, mas limita seu potencial.",
+      "paragraph": true
+    }
+  ],
+  "properties": [
+    "1.5 de Velocidade",
+    "1.5 de Dano de Projétil",
+    "Multiplicador de Dano de 200%",
+    "0.75 de Precisão",
+    "2 Traços de Ponta"
+  ]
+}

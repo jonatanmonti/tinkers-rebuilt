@@ -1,0 +1,26 @@
+{
+  "values": [
+    "tconstruct:venom",
+    "tconstruct:earth_slime",
+    "tconstruct:sky_slime",
+    "tconstruct:ender_slime",
+    "tconstruct:magma",
+    "tconstruct:ichor",
+    "tconstruct:honey",
+    "tconstruct:beetroot_soup",
+    "tconstruct:mushroom_stew",
+    "tconstruct:rabbit_stew",
+    "tconstruct:meat_soup",
+    "tconstruct:flowing_venom",
+    "tconstruct:flowing_earth_slime",
+    "tconstruct:flowing_sky_slime",
+    "tconstruct:flowing_ender_slime",
+    "tconstruct:flowing_magma",
+    "tconstruct:flowing_ichor",
+    "tconstruct:flowing_honey",
+    "tconstruct:flowing_beetroot_soup",
+    "tconstruct:flowing_mushroom_stew",
+    "tconstruct:flowing_rabbit_stew",
+    "tconstruct:flowing_meat_soup"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "modifier_id": "tconstruct:lure",
+  "text": [
+    {
+      "text": "Você sabia que o queijo é uma das iscas de pesca mais usadas?"
+    }
+  ],
+  "effects": [
+    "Reduz o tempo necessário para pescar",
+    "Níveis maiores reduzem ainda mais o tempo",
+    "Requer 1 slot de melhoria por nível"
+  ]
+}

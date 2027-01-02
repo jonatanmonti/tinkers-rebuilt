@@ -1,0 +1,19 @@
+{
+  "tool": "tconstruct:throwing_axe",
+  "text": [
+    {
+      "text": "Os machados de arremesso são um projétil que bate mais forte, mas tem alcance menor."
+    },
+    {
+      "text": "\n"
+    },
+    {
+      "text": "Os machados de arremesso também não podem receber modificadores, mas quem precisa deles?",
+      "paragraph": true
+    }
+  ],
+  "properties": [
+    "Opção rápida e descartável de longo alcance",
+    "Não requer outra ferramenta para disparar"
+  ]
+}

@@ -7,7 +7,9 @@
   ],
   "more_text_space": true,
   "effects": [
-    "Desactiva ataques cuerpo a cuerpo (combina con mejoras de ataque)",
+    "Desactiva los ataques cuerpo a cuerpo",
+    "Combina con mejoras de ataque",
+    "Nivel único",
     "Sin ranuras"
   ]
 }

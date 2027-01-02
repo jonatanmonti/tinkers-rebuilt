@@ -1,0 +1,10 @@
+{
+  "title": "Fragmentos de Aço",
+  "item": "tconstruct:steel_shard",
+  "text": [
+    {
+      "text": "Os fragmentos de aço são dropados por slimes-do-céu incomuns que têm um núcleo de aço. Às vezes também aparecem em geodos de slime-do-céu ou de slime-da-terra, embora não cresçam de novo. Fora da forma de fragmento, o aço também pode ser obtido como subproduto do minério de ferro, mas isso não permite recriar fragmentos de aço para pontas de flecha.",
+      "paragraph": true
+    }
+  ]
+}

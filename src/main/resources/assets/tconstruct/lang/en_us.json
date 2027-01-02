@@ -1,4 +1,5 @@
 {
+  "fluid.tconstruct.milk": "Milk",
   "tool_level.tconstruct.tooltip": "Level: %s (%s XP)",
   "tool_level.tconstruct.level_up": "%s reached level %s: +1 upgrade slot",
   "tool_level.tconstruct.level_up.ability": "%s reached level %s: +1 upgrade slot and +1 ability slot",

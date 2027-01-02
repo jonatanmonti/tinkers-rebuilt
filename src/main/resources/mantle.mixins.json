@@ -50,14 +50,33 @@
     "BlockLootEnchantmentMixin",
     "EntityLootEnchantmentMixin",
     "MobMixin",
-    "BlockStateUseMixin"
+    "BlockStateUseMixin",
+    "LevelChunkMixin",
+    "WalkNodeEvaluatorMixin",
+    "InventoryMixin",
+    "GrindstoneMenuMixin",
+    "AnvilMenuMixin",
+    "ClearAllEffectsMixin",
+    "ItemStackCodecMixin",
+    "EntityFluidMixin",
+    "LivingEntityFluidMixin",
+    "ItemEntityMixin",
+    "WanderingTraderMixin"
   ],
   "injectors": {
     "defaultRequire": 1
   },
   "client": [
     "MultiPlayerGameModeMixin",
+    "EffectsInInventoryMixin",
+    "HudMixin",
     "ModelManagerMixin",
-    "FluidStateModelSetMixin"
+    "FluidStateModelSetMixin",
+    "FogRendererMixin",
+    "ScreenEffectRendererMixin",
+    "LevelExtractorMixin",
+    "LevelRendererMixin",
+    "ClientCommandsMixin",
+    "LocalPlayerFluidMixin"
   ]
 }

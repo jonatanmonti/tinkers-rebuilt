@@ -1,0 +1,13 @@
+{
+  "modifier_id": "tconstruct:embossed",
+  "text": [
+    {
+      "text": "Sente-se poderoso depois de derrotar aquele chefe? Então pegue esse poder e coloque-o em suas ferramentas!"
+    }
+  ],
+  "effects": [
+    "Adiciona um slot de melhoria",
+    "Nível único",
+    "Sem slot"
+  ]
+}

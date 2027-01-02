@@ -1,0 +1,13 @@
+{
+  "modifier_id": "tconstruct:bounce",
+  "text": [
+    {
+      "text": "O melhor tiro de efeito. Atire em cantos ou por cima de obstáculos. Só cuidado para a flecha não voltar em você!"
+    }
+  ],
+  "effects": [
+    "Faz as flechas ricochetearem nos blocos",
+    "Vários níveis, cada nível adiciona mais ricochetes",
+    "Requer 1 slot de melhoria por nível"
+  ]
+}

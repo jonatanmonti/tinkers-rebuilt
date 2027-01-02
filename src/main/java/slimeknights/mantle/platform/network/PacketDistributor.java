@@ -2,11 +2,14 @@ package slimeknights.mantle.platform.network;
 
 import net.fabricmc.fabric.api.networking.v1.PlayerLookup;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.ChunkPos;
+
+import slimeknights.mantle.platform.legacy.WrittenPacket;
 
 import java.util.Collection;
 import java.util.List;
@@ -22,11 +25,20 @@ public class PacketDistributor {
   };
 
   private static void send(Collection<ServerPlayer> players, CustomPacketPayload payload, CustomPacketPayload... payloads) {
+    if (players.isEmpty()) {
+      return;
+    }
+    // same registries for everyone, so writing it once is enough
+    RegistryAccess access = players.iterator().next().registryAccess();
+    send(players, WrittenPacket.of(payload, access));
+    for (CustomPacketPayload extra : payloads) {
+      send(players, WrittenPacket.of(extra, access));
+    }
+  }
+
+  private static void send(Collection<ServerPlayer> players, CustomPacketPayload payload) {
     for (ServerPlayer player : players) {
       ServerPlayNetworking.send(player, payload);
-      for (CustomPacketPayload extra : payloads) {
-        ServerPlayNetworking.send(player, extra);
-      }
     }
   }
 

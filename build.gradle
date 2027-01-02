@@ -11,6 +11,10 @@ repositories {
         forRepository { maven { url = 'https://api.modrinth.com/maven' } }
         filter { includeGroup 'maven.modrinth' }
     }
+    exclusiveContent {
+        forRepository { maven { url = 'https://maven.blamejared.com' } }
+        filter { includeGroup 'mezz.jei'; includeGroup 'net.mezzdev.config' }
+    }
 }
 
 java { toolchain.languageVersion = JavaLanguageVersion.of(25) }
@@ -21,6 +25,8 @@ dependencies {
     implementation "net.fabricmc.fabric-api:fabric-api:$fabric_api_version"
     implementation 'maven.modrinth:forge-config-api-port:JpKvrr9J'
     include 'maven.modrinth:forge-config-api-port:JpKvrr9J'
+    // optional, only used when the player has it
+    compileOnly('mezz.jei:jei-26.3-fabric:31.24.0.132') { transitive = false }
     compileOnly 'com.electronwill.night-config:core:3.8.4'
     compileOnly 'com.electronwill.night-config:toml:3.8.4'
     compileOnly 'org.jetbrains:annotations:26.0.2'
@@ -55,6 +61,15 @@ processResources {
 }
 
 
+// tests also use JEI, which is added to the game with -Pjei
+dependencies {
+    gametestCompileOnly('mezz.jei:jei-26.3-fabric:31.24.0.132') { transitive = false }
+    if (providers.gradleProperty('jei').isPresent()) {
+        gametestRuntimeOnly('mezz.jei:jei-26.3-fabric:31.24.0.132') { transitive = false }
+        gametestRuntimeOnly('net.mezzdev.config:mezz_config-26.3-fabric:0.7.6') { transitive = false }
+    }
+}
+
 // runs the final jar as a launcher does, with the client tests and any extra mods in -PextraMods
 dependencies {
     productionRuntimeMods "net.fabricmc.fabric-api:fabric-api:$fabric_api_version"
@@ -81,6 +96,14 @@ tasks.register('runFinalJar', net.fabricmc.loom.task.prod.ClientProductionRunTas
     if (extra != null) {
         mods.from(fileTree(extra) { include '*.jar' })
     }
+}
+
+// runs a dedicated server with the final jar, see DedicatedTests. The EULA has to be accepted in its folder first
+tasks.register('runFinalServer', net.fabricmc.loom.task.prod.ServerProductionRunTask) {
+    installerVersion = '2.0.1'
+    runDir = layout.buildDirectory.dir('run/server')
+    mods.from(tasks.named('gametestJar'))
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(25) }
 }
 
 // opens a world with the final jar, or without it using -PwithoutMod, to know if a crash comes from the mod

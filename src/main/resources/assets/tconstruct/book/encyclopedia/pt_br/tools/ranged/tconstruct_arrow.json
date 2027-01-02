@@ -1,0 +1,13 @@
+{
+  "tool": "tconstruct:arrow",
+  "text": [
+    {
+      "text": "As flechas são um projétil de uso único disparado por arcos longos e bestas. Não podem ser usadas diretamente para atacar."
+    }
+  ],
+  "properties": [
+    "2.0 de Dano de Projétil",
+    "0.75 de Precisão",
+    "1 Traço de Ponta, 1 Traço de Haste"
+  ]
+}

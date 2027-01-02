@@ -1,5 +1,6 @@
 package slimeknights.tconstruct.common;
 
+import slimeknights.mantle.platform.inject.CustomEffect;
 import java.util.UUID;
 import slimeknights.mantle.platform.legacy.AttributeHelper;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -15,7 +16,7 @@ import java.util.function.Consumer;
 import java.util.function.Supplier;
 
 /** Effect extension with a few helpers */
-public class TinkerEffect extends MobEffect {
+public class TinkerEffect extends MobEffect implements CustomEffect {
   /** If true, effect is visible, false for hidden */
   private final boolean show;
   public TinkerEffect(MobEffectCategory typeIn, boolean show) {
@@ -35,6 +36,16 @@ public class TinkerEffect extends MobEffect {
 
   /** If false, the effect is not shown to the player */
   public boolean isVisible() {
+    return show;
+  }
+
+  @Override
+  public boolean isVisibleInInventory(MobEffectInstance effect) {
+    return show;
+  }
+
+  @Override
+  public boolean isVisibleInGui(MobEffectInstance effect) {
     return show;
   }
 

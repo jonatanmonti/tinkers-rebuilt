@@ -1,9 +1,12 @@
 {
   "tool": "tconstruct:travelers_leggings",
   "text": [
-    { "text": "Querida, onde estão minhas calçaaaaaaaaaaaaaas?" },
     {
-      "text": "Viajar pelo mundo sem calças não é uma ideia muito boa, então que tal levar um par de calças para te manter aquecido e ajudá-lo na viagem!", "paragraph": true
+      "text": "Querida, onde estão minhas calçaaaaaaaaaaaaaas?"
+    },
+    {
+      "text": "Viajar pelo mundo sem calças não é boa ideia, então leve um par para se aquecer e ajudar na viagem!",
+      "paragraph": true
     }
   ],
   "properties": [

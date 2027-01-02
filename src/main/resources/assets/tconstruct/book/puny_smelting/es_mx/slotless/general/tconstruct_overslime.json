@@ -6,8 +6,10 @@
     }
   ],
   "effects": [
-    "Escudo de slime que protege la durabilidad (recarga con slime)",
-    "Penaliza herramientas sin materiales babosos",
+    "Barra extra que se usa antes de la durabilidad",
+    "Se recarga con bolas o frascos de slime",
+    "Muchos materiales aumentan la capacidad",
+    "Penaliza herramientas sin slime",
     "Sin ranuras"
   ]
 }

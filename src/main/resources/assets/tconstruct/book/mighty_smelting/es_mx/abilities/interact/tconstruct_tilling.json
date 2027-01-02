@@ -9,5 +9,6 @@
     "Permite labrar la tierra con tu herramienta",
     "Nivel único",
     "Requiere 1 ranura de habilidad"
-  ]
+  ],
+  "tool_filter": "tconstruct:modifiable/interactable"
 }

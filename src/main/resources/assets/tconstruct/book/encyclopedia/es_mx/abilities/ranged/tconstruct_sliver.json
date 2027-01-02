@@ -1,0 +1,18 @@
+{
+  "modifier_id": "tconstruct:sliver",
+  "text": [
+    {
+      "text": "Le da al bastón 3 espacios internos por nivel, y en cada uno entran 32 bolas de slime."
+    },
+    {
+      "text": "Al interactuar se elige uno de los tres espacios, o ninguno. Se puede configurar en el banco de mejoras para que no choque con el disparo.",
+      "paragraph": true
+    }
+  ],
+  "more_text_space": true,
+  "effects": [
+    "Sin nivel máximo",
+    "Requiere 1 espacio de habilidad por nivel",
+    "Requiere Bola de slime"
+  ]
+}

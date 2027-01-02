@@ -1,0 +1,14 @@
+{
+  "title": "Troca de Material entre Ferramentas",
+  "image": {
+    "file": "tconstruct:book/images/material_swapping.png",
+    "width": 129,
+    "height": 62
+  },
+  "text": [
+    {
+      "text": "Você também pode trocar peças sacrificando outra ferramenta do mesmo tipo, desde que ela não tenha modificadores. O slot onde a ferramenta é colocada define qual material é trocado. Isso é útil para mudar os materiais de ferramentas que não podem ser fabricadas de outra forma.",
+      "paragraph": false
+    }
+  ]
+}

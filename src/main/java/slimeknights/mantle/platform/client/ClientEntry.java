@@ -19,6 +19,7 @@ import slimeknights.mantle.client.model.FluidContainerItemModel;
 import slimeknights.mantle.client.model.NbtKeyItemModel;
 import slimeknights.mantle.client.model.OverridesItemModel;
 import slimeknights.mantle.client.model.SpriteItemModel;
+import slimeknights.mantle.command.client.MantleClientCommand;
 import slimeknights.mantle.fluid.texture.FluidTextureManager;
 import slimeknights.tconstruct.shared.TinkerClient;
 
@@ -33,6 +34,7 @@ public class ClientEntry implements ClientModInitializer {
     ItemModels.ID_MAPPER.put(Mantle.getResource("nbt_key"), NbtKeyItemModel.Unbaked.MAP_CODEC);
     EarlyResources.register(FluidTextureManager.INSTANCE::onReloadSafe);
     TinkerClient.init();
+    MantleClientCommand.init();
     PacketDistributor.clientSender = ClientPlayNetworking::send;
     PayloadRegistrar.CLIENT_HANDLERS.forEach(ClientEntry::registerHandler);
   }

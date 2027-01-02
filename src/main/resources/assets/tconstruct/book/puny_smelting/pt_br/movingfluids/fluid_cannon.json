@@ -1,6 +1,6 @@
 {
   "title": "Tanque Proxy",
-  "item": "tconstruct:scorched_proxy_tank",
+  "item": "tconstruct:seared_fluid_cannon",
   "text": [
     {
       "text": "O tanque proxy é ótimo para encher ou esvaziar itens de fluido de tamanho variável, como ferramentas com tanques. Basta colocar a ferramenta no tanque e enchê-la usando itens de fluido, torneiras ou canais.",

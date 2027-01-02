@@ -1,0 +1,14 @@
+{
+  "modifier_id": "tconstruct:grapple",
+  "text": [
+    {
+      "text": "GANCHO!"
+    }
+  ],
+  "effects": [
+    "Permite que você se puxe em direção aos blocos fisgados",
+    "O anzol também pode se prender em paredes",
+    "Nível único",
+    "Requer 1 slot de habilidade"
+  ]
+}

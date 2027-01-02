@@ -1,0 +1,13 @@
+{
+  "modifier_id": "tconstruct:redirected",
+  "text": [
+    {
+      "text": "Direciona a flecha de volta para onde ela já estava indo."
+    }
+  ],
+  "effects": [
+    "Copia o traço da ponta",
+    "Nível único",
+    "Sem slot"
+  ]
+}

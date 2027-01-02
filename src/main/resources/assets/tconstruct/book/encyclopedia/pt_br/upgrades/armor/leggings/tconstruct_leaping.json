@@ -8,6 +8,7 @@
   "more_text_space": true,
   "effects": [
     "Máximo de 2 níveis",
-    "Requer 1 slot de melhoria por nível"
+    "Nível 1: 1 slot de melhoria",
+    "Nível 2: 1 slot de habilidade"
   ]
 }

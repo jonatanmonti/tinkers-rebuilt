@@ -5,7 +5,7 @@
       "text": "Permite que la herramienta recoja fluidos al usarla y los coloque al agacharse. También aumenta la capacidad del tanque de la herramienta en 1000 mb."
     },
     {
-      "text": "Las herramientas con cubeta tienen la capacidad de llenarse y vaciarse interactuando con bloques de tanques de fluido.",
+      "text": "Las herramientas con cubeta se llenan y vacían al interactuar con tanques.",
       "paragraph": true
     }
   ],

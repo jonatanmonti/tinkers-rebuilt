@@ -1,0 +1,15 @@
+{
+  "modifier_id": "tconstruct:slimeball",
+  "text": [
+    {
+      "text": "El arma clásica de un hechicero. Bueno, al menos se parece bastante."
+    }
+  ],
+  "effects": [
+    "Al interactuar dispara bolas de slime",
+    "Toma la munición del inventario",
+    "Efectos distintos según la bola de slime",
+    "Un solo nivel",
+    "Requiere 1 habilidad"
+  ]
+}

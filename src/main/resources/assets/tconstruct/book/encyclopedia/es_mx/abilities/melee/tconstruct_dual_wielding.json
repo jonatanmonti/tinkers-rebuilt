@@ -2,11 +2,7 @@
   "modifier_id": "tconstruct:dual_wielding",
   "text": [
     {
-      "text": "Permite el uso en ambas manos. Otorga 80% de velocidad y daño (90% vel. y 70% daño en armas a dos manos)."
-    },
-    {
-      "text": "Armas a dos manos requieren la mejora 'mano secundaria' previamente.",
-      "paragraph": true
+      "text": "Permite el uso en ambas manos. Las herramientas tienen 80% de velocidad de ataque y daño, o 90% de velocidad y 70% de daño si son a dos manos."
     }
   ],
   "more_text_space": true,

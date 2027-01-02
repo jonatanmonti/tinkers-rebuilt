@@ -7,7 +7,8 @@
   ],
   "more_text_space": true,
   "effects": [
-    "Nvl 1: Bloquea mano secundaria | Nvl 2: Bloqueo total",
+    "No interactúa si la otra mano está ocupada",
+    "El nivel 2 desactiva toda interacción",
     "Sin ranuras"
   ]
 }

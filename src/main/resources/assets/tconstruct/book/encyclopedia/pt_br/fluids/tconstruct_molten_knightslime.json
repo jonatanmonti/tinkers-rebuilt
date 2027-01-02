@@ -1,0 +1,11 @@
+{
+  "text": "Todo o estrondo e nenhuma das consequências.",
+  "entity": [
+    "Explosão de poder 1, +1 de poder por nível",
+    "Até 4 de Dano de Explosão por nível",
+    "Sem repulsão da explosão"
+  ],
+  "block": [
+    "A explosão ignora blocos"
+  ]
+}

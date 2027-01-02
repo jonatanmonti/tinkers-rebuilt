@@ -8,7 +8,6 @@
   "effects": [
     "Interaja para iniciar incêndios",
     "Nível único",
-    "Requer 1 Slot de Habilidade",
-    "Usar o Isqueiro do Tinker aumenta o raio, exigindo 1 slot de melhoria"
+    "Requer 1 slot de habilidade"
   ]
 }

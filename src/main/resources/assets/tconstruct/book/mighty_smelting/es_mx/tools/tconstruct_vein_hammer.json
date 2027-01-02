@@ -2,13 +2,19 @@
   "tool": "tconstruct:vein_hammer",
   "text": [
     {
-      "text": "Herramienta de minería amplia diseñada para recolectar vetas completas de un solo golpe."
+      "text": "Herramienta de minería amplia, que recolecta en vetas los bloques del mismo tipo."
     },
     {
       "text": "\n"
     },
     {
-      "text": "Descargo de responsabilidad: Industrias Thruul no se hace responsable de la minería de vetas masiva en propiedad privada."
+      "text": "Ideal para sacar todos los minerales de una veta de un golpe."
+    },
+    {
+      "text": "\n"
+    },
+    {
+      "text": "Aviso: Industrias Thruul no se hace responsable de los daños a la propiedad."
     }
   ],
   "properties": [

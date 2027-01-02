@@ -10,9 +10,10 @@
   ],
   "effects": [
     "Adiciona um slot de modificador",
-    "O tipo de slot é determinado pela receita",
+    "A receita decide o tipo",
     "Gananciosos são penalizados",
-    "Slime-do-ender adiciona um efeito especial",
-    "Nível único"
+    "Slime-do-ender adiciona um traço",
+    "Nível único",
+    "Sem slot"
   ]
 }

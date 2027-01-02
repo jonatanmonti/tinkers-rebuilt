@@ -1,0 +1,14 @@
+{
+  "modifier_id": "tconstruct:drill_attack",
+  "text": [
+    {
+      "text": "Atingir uma criatura no primeiro segundo de uma habilidade de movimento, como salto, arremesso ou gancho, faz com que ela seja atacada com a arma da mão principal."
+    }
+  ],
+  "more_text_space": true,
+  "effects": [
+    "Máximo de 1 nível",
+    "Requer 1 slot de habilidade",
+    "Requer salto, arremesso ou gancho"
+  ]
+}

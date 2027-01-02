@@ -1,0 +1,17 @@
+{
+  "modifier_id": "tconstruct:collecting",
+  "text": [
+    {
+      "text": "Permite puxar mais objetos com a vara de pesca. Itens, orbes de XP, flechas e ferramentas arremessadas podem ser fisgados e puxados."
+    },
+    {
+      "text": "Os objetos puxados com sucesso vão diretamente para o jogador.",
+      "paragraph": true
+    }
+  ],
+  "more_text_space": true,
+  "effects": [
+    "Nível único",
+    "Requer 1 slot de melhoria"
+  ]
+}

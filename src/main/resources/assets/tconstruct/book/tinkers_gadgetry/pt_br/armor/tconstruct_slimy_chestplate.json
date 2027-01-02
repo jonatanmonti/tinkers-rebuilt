@@ -1,0 +1,20 @@
+{
+  "tool": "tconstruct:slimy_chestplate",
+  "text": [
+    {
+      "text": "Torne-se o melhor boxeador derramando slime em uma caixa torácica em uma bacia!"
+    },
+    {
+      "text": "Fornece muitos traços corpo a corpo úteis para melhorar seus ataques desarmados.",
+      "paragraph": true
+    }
+  ],
+  "properties": [
+    "Armadura Baixa",
+    "0 Slots de Defesa",
+    "3 Slots de Melhoria",
+    "2 Slots de Habilidade",
+    "Ideal para o Combate Desarmado",
+    "Alcance"
+  ]
+}

@@ -6,8 +6,10 @@
     }
   ],
   "effects": [
-    "Lanza objetos con la mano vacía; agáchate para cambiar",
-    "Interactúa con el peto en el inventario para configurar",
-    "Añade más ranuras de guardado por nivel (requiere Mejora)"
+    "Lanza objetos con la mano vacía",
+    "Agáchate para cambiar el objeto",
+    "Clic derecho en el peto para abrirlo",
+    "Más ranuras por nivel",
+    "Requiere 1 ranura de mejora por nivel"
   ]
 }

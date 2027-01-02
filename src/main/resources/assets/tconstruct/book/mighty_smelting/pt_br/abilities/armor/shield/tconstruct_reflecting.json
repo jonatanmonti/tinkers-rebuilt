@@ -6,8 +6,8 @@
     }
   ],
   "effects": [
-    "Faz os projéteis ricochetearem em pouco tempo após o bloqueio",
-    "Múltiplos níveis, cada nível aumenta a janela de reflexão",
-    "Requer 1 slot de habilidade" 
+    "Ricocheteia projéteis por 2 segundos após bloquear",
+    "Vários níveis, cada um soma 2 segundos",
+    "Requer 1 slot de habilidade por nível"
   ]
 }

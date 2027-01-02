@@ -1,0 +1,20 @@
+{
+  "tool": "tconstruct:slimy_chestplate",
+  "text": [
+    {
+      "text": "El costillar de slime es el arma definitiva para pelear sin armas: los rasgos del costillar potencian los golpes."
+    },
+    {
+      "text": " Se crea al verter slime sobre un costillar."
+    }
+  ],
+  "properties": [
+    "Poca defensa",
+    "75% de ataque sin armas",
+    "3 espacios de mejora",
+    "0 espacios de defensa",
+    "2 espacios de habilidad",
+    "Rasgos: 1 de slime y 2 de costillar",
+    "Alcance"
+  ]
+}

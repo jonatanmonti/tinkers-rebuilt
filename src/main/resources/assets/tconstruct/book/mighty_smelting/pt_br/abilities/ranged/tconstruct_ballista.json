@@ -1,0 +1,14 @@
+{
+  "modifier_id": "tconstruct:ballista",
+  "text": [
+    {
+      "text": "Flechas comuns não bastam? Experimente a munição balística! Dispare apenas armas corpo a corpo da mais alta qualidade."
+    }
+  ],
+  "effects": [
+    "Permite que seu arco dispare armas corpo a corpo",
+    "A arma corpo a corpo deve estar na outra mão ou na aljava",
+    "Nível único",
+    "Requer 1 slot de habilidade"
+  ]
+}

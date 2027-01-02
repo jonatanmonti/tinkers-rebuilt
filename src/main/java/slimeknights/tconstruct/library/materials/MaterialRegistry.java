@@ -1,5 +1,7 @@
 package slimeknights.tconstruct.library.materials;
 
+import slimeknights.mantle.command.tags.TagSource;
+import slimeknights.tconstruct.shared.command.argument.MaterialTagSource;
 import slimeknights.mantle.platform.event.EventPriority;
 import com.google.common.annotations.VisibleForTesting;
 import net.minecraft.server.level.ServerPlayer;
@@ -280,5 +282,12 @@ public final class MaterialRegistry {
         sendPackets(player, packets);
       }
     }
+  }
+
+  /* Commands */
+
+  /** Gets the tag source for materials, used in the commands */
+  public static TagSource<IMaterial> getTagSource() {
+    return new MaterialTagSource(INSTANCE.materialManager);
   }
 }

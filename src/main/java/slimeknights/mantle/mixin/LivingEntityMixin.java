@@ -1,5 +1,7 @@
 package slimeknights.mantle.mixin;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
@@ -42,5 +44,11 @@ public abstract class LivingEntityMixin {
     if (!weapon.isEmpty() && weapon.getItem().hasStackBehavior()) {
       cir.setReturnValue(weapon.getItem().canDisableShield(weapon, ItemStack.EMPTY, self, self) ? 5f : 0f);
     }
+  }
+
+  /** Lets the item know that the stack in use was replaced */
+  @WrapOperation(method = "updatingUsingItem", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;isSameItem(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemStack;)Z"))
+  private boolean mantle$continueUsing(ItemStack held, ItemStack using, Operation<Boolean> original) {
+    return using.isEmpty() ? original.call(held, using) : original.call(held, using) && using.getItem().canContinueUsing(using, held);
   }
 }

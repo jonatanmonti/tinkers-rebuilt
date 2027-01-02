@@ -9,7 +9,7 @@
       "paragraph": true
     },
     {
-      "text": "3: Aqui é onde aparece o seu combustível. Se você tiver um aquecedor, ele será exibido como mostrado, e será possível inserir qualquer item que sirva como combustível. Se tiver um tanque chamuscado, será exibido uma barra com combustível líquido. Clicar com o botão esquerdo na barra com um item de fluido tentará enchê-lo a partir do tanque, enquanto clicar com o botão direito tentará despejar o fluido no tanque.",
+      "text": "3: Aqui é onde aparece o seu combustível. Com um aquecedor, ele aparece como mostrado, e aceita qualquer item que sirva como combustível. Se tiver um tanque chamuscado, será exibido uma barra com combustível líquido. Com um item de fluido, o clique esquerdo na barra o enche a partir do tanque, e o direito despeja o fluido no tanque.",
       "paragraph": true
     }
   ]

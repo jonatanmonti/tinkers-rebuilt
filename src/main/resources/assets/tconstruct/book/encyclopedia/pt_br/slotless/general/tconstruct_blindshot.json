@@ -7,8 +7,7 @@
   ],
   "more_text_space": true,
   "effects": [
-    "Multiúso",
-    "Sem slot",
-    "Sem nível máximo, embora a precisão mínima seja 0.1"
+    "Sem nível máximo, embora a precisão mínima seja 0.1",
+    "Sem slot"
   ]
 }

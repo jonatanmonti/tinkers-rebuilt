@@ -57,6 +57,13 @@ public class FileRepository extends BookRepository {
         if (this.resourceExists(res)) {
           return res;
         }
+        // the Spanish of the books is only made for Mexico, better than showing English to the rest
+        if (langPath.startsWith("es_")) {
+          res = this.location.withSuffix("/es_mx/" + path);
+          if (this.resourceExists(res)) {
+            return res;
+          }
+        }
       }
       res = this.location.withSuffix("/" + defaultLangPath + "/" + path);
       if (this.resourceExists(res)) {

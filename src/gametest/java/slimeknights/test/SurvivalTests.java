@@ -1,5 +1,7 @@
 package slimeknights.test;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
 import net.minecraft.core.BlockPos;
@@ -92,11 +94,54 @@ public class SurvivalTests extends Mouse {
       tests.command("tp @a %d %d %d 180 20".formatted(origin.getX(), origin.getY(), origin.getZ()));
       context.waitTicks(20);
       tests.shot("tanks_front");
+      tests.tankItems();
       tests.command("gamemode spectator @a");
       tests.command("tp @a %d %d %d 180 55".formatted(origin.getX(), origin.getY() + 3, origin.getZ() - 1));
       context.waitTicks(20);
       tests.shot("tanks_above");
     }
+  }
+
+  /** Items with different fluids and amounts, and lanterns in the world */
+  private void tankItems() {
+    String[] items = {"seared_fuel_tank", "seared_fuel_gauge", "seared_ingot_tank", "seared_ingot_gauge", "seared_casting_tank", "seared_lantern", "scorched_fuel_tank", "scorched_ingot_gauge", "scorched_lantern"};
+    String[] fluids = {"minecraft:water", "minecraft:lava", "tconstruct:molten_gold", "tconstruct:molten_diamond", "tconstruct:molten_ender", "tconstruct:molten_iron"};
+    int[] parts = {1, 2, 4, 1, 3, 10};
+    game.getServer().runOnServer(server -> {
+      var player = server.getPlayerList().getPlayers().getFirst();
+      var chest = new net.minecraft.world.SimpleContainer(54);
+      for (int row = 0; row < 6; row++) {
+        for (int i = 0; i < 9; i++) {
+          ItemStack stack = new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse("tconstruct:" + items[i])));
+          int capacity = slimeknights.tconstruct.smeltery.item.TankItem.getTank(stack, 1).getCapacity();
+          chest.setItem(row * 9 + i, slimeknights.tconstruct.smeltery.item.TankItem.setTank(stack, new slimeknights.mantle.platform.fluids.FluidStack(BuiltInRegistries.FLUID.getValue(Identifier.parse(fluids[row])), Math.max(1, capacity / parts[row]))));
+        }
+      }
+      for (int i = 0; i < 9; i++) player.getInventory().setItem(i, new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse("tconstruct:" + items[i]))));
+      player.openMenu(new net.minecraft.world.SimpleMenuProvider((id, inventory, p) -> net.minecraft.world.inventory.ChestMenu.sixRows(id, inventory, chest), net.minecraft.network.chat.Component.literal("Tanks")));
+      for (int i = 0; i < 6; i++) {
+        BlockPos pos = origin.offset(i - 1, i < 3 ? 0 : 2, 3);
+        if (i >= 3) server.overworld().setBlockAndUpdate(pos.above(), net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
+        var state = (i % 2 == 0 ? slimeknights.tconstruct.smeltery.TinkerSmeltery.searedLantern : slimeknights.tconstruct.smeltery.TinkerSmeltery.scorchedLantern).get().defaultBlockState().setValue(net.minecraft.world.level.block.LanternBlock.HANGING, i >= 3);
+        server.overworld().setBlockAndUpdate(pos, state);
+        var tank = ((ITankBlockEntity)server.overworld().getBlockEntity(pos)).getTank();
+        tank.fill(new slimeknights.mantle.platform.fluids.FluidStack(BuiltInRegistries.FLUID.getValue(Identifier.parse(fluids[i])), tank.getCapacity() / (i % 3 + 1)), slimeknights.mantle.platform.fluids.IFluidHandler.FluidAction.EXECUTE);
+        server.overworld().sendBlockUpdated(pos, state, state, 3);
+      }
+    });
+    context.waitTicks(20);
+    shot("tank_items");
+    game.getServer().runOnServer(server -> {
+      var player = server.getPlayerList().getPlayers().getFirst();
+      ItemStack held = player.containerMenu.getSlot(18).getItem().copy();
+      player.closeContainer();
+      player.getInventory().clearContent();
+      player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, held);
+    });
+    command("tp @a %d %d %d 0 5".formatted(origin.getX(), origin.getY(), origin.getZ()));
+    context.waitTicks(20);
+    shot("lanterns");
+    command("clear @a");
   }
 
   /** Entities that stay in the world have to be there after opening it again */

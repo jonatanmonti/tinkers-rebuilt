@@ -1,0 +1,14 @@
+{
+  "modifier_id": "tconstruct:minimap",
+  "text": [
+    {
+      "text": "Mostra o mapa na sua cabeça, sempre à vista."
+    }
+  ],
+  "effects": [
+    "Adiciona slots ao capacete, interaja para acessar",
+    "O capacete explora o mapa enquanto é usado",
+    "Troque de mapa com control + interação do capacete",
+    "Requer 1 slot de melhoria por nível"
+  ]
+}

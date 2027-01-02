@@ -7,8 +7,8 @@
   ],
   "more_text_space": true,
   "effects": [
-    "Desativa a interação da ferramenta quando a mão secundária está ocupada",
-    "O segundo nível desativa completamente as interações",
+    "Desativa a interação se a mão secundária está ocupada",
+    "O nível 2 desativa todas as interações",
     "Máximo de 2 níveis"
   ]
 }

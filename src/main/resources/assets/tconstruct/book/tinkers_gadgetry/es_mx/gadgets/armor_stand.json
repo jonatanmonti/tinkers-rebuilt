@@ -1,0 +1,13 @@
+{
+  "title": "Soportes para armadura decorativos",
+  "image": {
+    "file": "tconstruct:book/images/armor_stand.png",
+    "width": 140,
+    "height": 82
+  },
+  "text": [
+    {
+      "text": "Con otros tipos de madera y de huesos inventé nuevos soportes para armadura."
+    }
+  ]
+}

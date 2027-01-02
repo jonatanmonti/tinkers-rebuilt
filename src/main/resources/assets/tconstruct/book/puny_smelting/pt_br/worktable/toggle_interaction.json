@@ -7,7 +7,11 @@
   },
   "text": [
     {
-      "text": "Alavancas não servem apenas para ativar redstone — elas também permitem alternar modificadores de interação em cajados de slime, mudando de ativação ao usar o cajado para ativação ao atacar com ele."
+      "text": "Alavancas não servem apenas para ativar redstone: também alternam os modificadores de interação de cajados de slime e varas de pesca, entre ativar ao usar e ativar ao atacar."
+    },
+    {
+      "paragraph": true,
+      "text": "Nunca ouviu falar de um cajado de slime? Você terá que ler o livro daquele nerd do Melvin."
     }
   ]
 }

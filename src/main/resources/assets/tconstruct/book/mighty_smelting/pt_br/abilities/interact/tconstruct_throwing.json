@@ -1,0 +1,16 @@
+{
+  "modifier_id": "tconstruct:throwing",
+  "text": [
+    {
+      "text": "Quão eficaz é arremessar sua espada? Muito mais eficaz que arremessar seu arco!"
+    }
+  ],
+  "effects": [
+    "Arremessa ferramentas",
+    "Atinja monstros para causar dano!",
+    "Atingir blocos eficazes pode quebrá-los!",
+    "Recolha à mão",
+    "Nível único",
+    "Requer 1 slot de habilidade"
+  ]
+}

@@ -3,6 +3,7 @@ package slimeknights.mantle.platform.fluids;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.core.BlockPos;
 import lombok.Getter;
 import net.minecraft.network.chat.Component;
@@ -46,6 +47,14 @@ public class FluidType {
   private final int lightLevel, density, temperature, viscosity;
   private final Rarity rarity;
   private final Map<SoundAction,SoundEvent> sounds;
+  /** Strength of the current */
+  private final double motionScale;
+  /** If true, puts out entities on fire */
+  private final boolean canExtinguish;
+  /** If true, players can swim inside and mobs float */
+  private final boolean canSwim;
+  /** If true, entities run out of air inside */
+  private final boolean canDrown;
 
   public FluidType(Properties properties) {
     this.descriptionId = properties.descriptionId;
@@ -55,6 +64,15 @@ public class FluidType {
     this.viscosity = properties.viscosity;
     this.rarity = properties.rarity;
     this.sounds = Map.copyOf(properties.sounds);
+    this.motionScale = properties.motionScale;
+    this.canExtinguish = properties.canExtinguish;
+    this.canSwim = properties.canSwim;
+    this.canDrown = properties.canDrown;
+  }
+
+  /** Checks if the entity runs out of air inside this fluid */
+  public boolean canDrownIn(LivingEntity entity) {
+    return canDrown;
   }
 
   /** Gets the type for any fluid, including those from vanilla and other mods */
@@ -130,6 +148,8 @@ public class FluidType {
 
     double motionScale = 0.014;
     boolean canExtinguish = false;
+    boolean canSwim = true;
+    boolean canDrown = true;
     private Properties() {}
 
     public static Properties create() {
@@ -142,6 +162,8 @@ public class FluidType {
     public Properties temperature(int value) { this.temperature = value; return this; }
     public Properties viscosity(int value) { this.viscosity = value; return this; }
     public Properties motionScale(double value) { this.motionScale = value; return this; }
+    public Properties canSwim(boolean value) { this.canSwim = value; return this; }
+    public Properties canDrown(boolean value) { this.canDrown = value; return this; }
     public Properties canExtinguish(boolean value) { this.canExtinguish = value; return this; }
     public Properties rarity(Rarity value) { this.rarity = value; return this; }
     public Properties sound(SoundAction action, SoundEvent sound) { this.sounds.put(action, sound); return this; }

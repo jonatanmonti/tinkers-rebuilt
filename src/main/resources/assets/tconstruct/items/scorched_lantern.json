@@ -1,6 +1,21 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "tconstruct:item/scorched_lantern"
+    "type": "tconstruct:tank",
+    "base": "tconstruct:item/scorched_lantern",
+    "model": {
+      "type": "minecraft:model",
+      "model": "tconstruct:item/scorched_lantern"
+    },
+    "from": [
+      5.05,
+      1,
+      5.05
+    ],
+    "to": [
+      10.95,
+      6,
+      10.95
+    ],
+    "increments": 10
   }
 }

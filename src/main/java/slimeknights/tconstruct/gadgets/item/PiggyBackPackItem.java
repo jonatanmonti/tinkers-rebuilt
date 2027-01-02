@@ -167,6 +167,11 @@ public class PiggyBackPackItem extends TooltipItem {
     }
 
     @Override
+    public Identifier getIcon(MobEffectInstance effect) {
+      return TConstruct.getResource(effect.getAmplifier() <= 0 ? "mob_effect/carry" : effect.getAmplifier() == 1 ? "mob_effect/carry_2" : "mob_effect/carry_3");
+    }
+
+    @Override
     public boolean shouldApplyEffectTickThisTick(int duration, int amplifier) {
       return true; // check every tick
     }

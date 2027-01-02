@@ -1,0 +1,15 @@
+{
+  "modifier_id": "tconstruct:blunted",
+  "text": [
+    {
+      "text": "Para quem ama o combate à distância."
+    }
+  ],
+  "more_text_space": true,
+  "effects": [
+    "Impede ataques corpo a corpo",
+    "Combina com efeitos ao atacar",
+    "Nível único",
+    "Sem slot"
+  ]
+}

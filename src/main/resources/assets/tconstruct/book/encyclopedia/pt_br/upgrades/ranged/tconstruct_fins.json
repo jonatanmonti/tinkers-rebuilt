@@ -1,0 +1,17 @@
+{
+  "modifier_id": "tconstruct:fins",
+  "text": [
+    {
+      "text": "Permite que a ferramenta arremessada ou disparada com balista, assim como o fluido cuspido por ela, se mova a toda velocidade debaixo d'água em vez de 60% da velocidade."
+    },
+    {
+      "text": "Quando usado em arcos, não afeta as flechas disparadas. Os arcos só se beneficiam se eles mesmos forem o projétil."
+    }
+  ],
+  "more_text_space": true,
+  "effects": [
+    "Máximo de 1 nível",
+    "Requer 1 slot de melhoria",
+    "Requer arremesso ou um arco com balista"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "modifier_id": "tconstruct:banner",
+  "text": [
+    {
+      "text": "Permite hacer escudos siniestros."
+    }
+  ],
+  "effects": [
+    "Decora los escudos con estandartes",
+    "Se aplica otra vez para cambiar el diseño",
+    "El slime celestial vuelve transparente el fondo",
+    "No usa espacios"
+  ]
+}

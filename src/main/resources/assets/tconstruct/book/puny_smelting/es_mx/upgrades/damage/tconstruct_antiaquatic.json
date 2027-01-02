@@ -5,12 +5,12 @@
       "text": "Los enemigos del mar tiemblan ante quienes portan este rasgo."
     },
     {
-      "text": "Aviso: Eres una persona horrible si usas esto contra criaturas marinas pacíficas."
+      "text": " Aviso: es horrible usarlo contra criaturas pacíficas."
     },
-  {
-    "text": "No confundir con Empalamiento.",
-      "paragraph": true 
-  }
+    {
+      "text": "No confundir con Empalamiento.",
+      "paragraph": true
+    }
   ],
   "effects": [
     "Aumenta el daño a criaturas marinas",

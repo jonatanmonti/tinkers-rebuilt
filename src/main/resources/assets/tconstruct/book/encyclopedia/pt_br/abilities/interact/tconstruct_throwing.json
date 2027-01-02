@@ -1,0 +1,18 @@
+{
+  "modifier_id": "tconstruct:throwing",
+  "text": [
+    {
+      "text": "Arremessa armas ou ferramentas. Ignora os atributos do jogador; normalmente, -1 de dano corpo a corpo. Quebra blocos eficazes se minerá-los levar 1 segundo ou menos."
+    },
+    {
+      "text": "O arremesso usa a velocidade de ataque vezes a de puxada. A velocidade do projétil define a distância, o dano e a mineração.",
+      "paragraph": true
+    }
+  ],
+  "more_text_space": true,
+  "effects": [
+    "Máximo de 1 nível",
+    "Requer 1 slot de habilidade",
+    "Não requer munição para lançadores"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "modifier_id": "tconstruct:banner",
+  "text": [
+    {
+      "text": "Agrega el estandarte al frente del escudo."
+    },
+    {
+      "text": "El resultado puede ser un poco distinto del estandarte original.",
+      "paragraph": true
+    }
+  ],
+  "more_text_space": true,
+  "effects": [
+    "Se aplica otra vez para cambiar el estandarte",
+    "Con slime celestial se oculta el fondo liso",
+    "No usa espacios"
+  ]
+}

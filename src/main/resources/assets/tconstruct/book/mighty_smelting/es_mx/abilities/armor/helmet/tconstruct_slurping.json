@@ -5,7 +5,7 @@
       "text": "¡Él era el número uno!"
     }
   ],
-  "tool_filter": "tconstruct:modifiable/armor",
+  "tool_filter": "tconstruct:modifiable/armor/helmets",
   "effects": [
     "Bebe los fluidos almacenados en el casco",
     "Usa la tecla configurada para beber",

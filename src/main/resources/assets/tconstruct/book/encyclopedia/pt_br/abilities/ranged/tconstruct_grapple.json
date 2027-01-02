@@ -1,0 +1,17 @@
+{
+  "modifier_id": "tconstruct:grapple",
+  "text": [
+    {
+      "text": "Transforma a vara de pesca em um gancho, permitindo que você se puxe em direção ao bloco onde o anzol cai. Permite que o anzol se prenda na lateral dos blocos."
+    },
+    {
+      "text": "A velocidade do gancho é maior quanto mais longe você estiver do anzol ao recolhê-lo.",
+      "paragraph": true
+    }
+  ],
+  "more_text_space": true,
+  "effects": [
+    "Nível único",
+    "Requer 1 slot de habilidade"
+  ]
+}

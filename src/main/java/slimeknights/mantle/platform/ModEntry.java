@@ -100,5 +100,8 @@ public class ModEntry implements ModInitializer {
         builder.set(DataComponents.COOKING_FUEL, new CookingFuel(new ResolvableInt.Constant(time), ResolvableFloat.fromKey(ContextFloatProviders.COOKING_DEFAULT_SPEED_MULTIPLIER)));
       }
     }));
+    // 150% efficiency compared to lava bucket, compare to casting blaze rods, which cast into 120%
+    DefaultItemComponentEvents.MODIFY.register(context -> context.modify(item -> item == slimeknights.tconstruct.fluids.TinkerFluids.blazingBlood.asItem(), (builder, item) ->
+      builder.set(DataComponents.COOKING_FUEL, new CookingFuel(new ResolvableInt.Constant(30000), ResolvableFloat.fromKey(ContextFloatProviders.COOKING_DEFAULT_SPEED_MULTIPLIER)))));
   }
 }
